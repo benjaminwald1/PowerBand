@@ -47,7 +47,7 @@
         if(!ok||!(pv>0)||!P["^GSPC"])return;
         var dg=nv-pv,dp=dg/pv*100,sd=(D.spx/P["^GSPC"]-1)*100,tp=g/start*100,st=(D.spx/B.start-1)*100;
         function row(label,me,mine,idx){var diff=me-idx;return '<div class="cmprow"><span class="cmplabel">'+label+'</span><span class="'+cls(me)+'">You '+(mine||pct(me))+'</span><span class="'+cls(idx)+'">S&amp;P 500 '+pct(idx)+'</span><span class="cmpdiff '+cls(diff)+'">'+(diff>=0?"ahead by ":"behind by ")+Math.abs(diff).toFixed(2)+" pts</span></div>";}
-        el.innerHTML=row("Today",dp,(dg>=0?"+":"")+usd(dg)+" ("+pct(dp)+")",sd)+row("Since "+new Date(B.start_date+"T12:00:00Z").toLocaleDateString([],{month:"short",day:"numeric"}),tp,pct(tp),st);
+        el.innerHTML=(D.portfolios.some(function(p){return p.held.length;})?row("Today",dp,(dg>=0?"+":"")+usd(dg)+" ("+pct(dp)+")",sd):"")+row("Since "+new Date(B.start_date+"T12:00:00Z").toLocaleDateString([],{month:"short",day:"numeric"}),tp,pct(tp),st);
       })();
     }
     showTotal(true);
@@ -57,7 +57,7 @@
     })();
     if(D.pending&&D.pending.length)$("buytime").textContent+=(D.pending.some(function(x){return x.why==="new start";})?" The account restarted with $10,000. At the next open it will ":D.pending.some(function(x){return x.why==="new targets"||x.why==="new 13F";})?" The targets changed, so at the next open the account rebalances to them: ":" Reinvesting spare cash: at the next open the account adds ")+D.pending.map(function(x){return (x.dollars<0?"sell ":"buy ")+usd(Math.abs(x.dollars),0)+" of "+x.ticker;}).join(", ")+".";
     (function(){
-      var O=D.outlook,p=D.portfolios[0];if(!O)return;var c=p.cash;
+      var O=D.outlook,p=D.portfolios[0];if(!O)return;var c=Math.max(0,p.cash-(D.pending||[]).reduce(function(a,x){return a+Math.max(0,x.dollars);},0));   // cash already queued to buy is counted once
       $("ocards").innerHTML=card("12-month range, whole account",usd(O.portfolio.low+c,0)+" to "+usd(O.portfolio.high+c,0),"","A simple model using last year's price swings plus an assumed 8% a year of growth (about the long-run market average) puts about 8 in 10 outcomes here. A spread, not a forecast.")+card("Same mix, past 12 months",pct(O.portfolio.last_year_pct),cls(O.portfolio.last_year_pct),"what happened last year, not next")+card("Next change","None scheduled","","holds the fund; spare cash is reinvested");
       rows("exit",O.stocks.map(function(s){return "<tr><td><b>"+esc(s.ticker)+"</b></td><td class=n>"+usd(s.entry)+"</td><td class=n data-now=\""+esc(s.ticker)+"\"></td><td class='n up'>"+usd(s.take_profit_price)+"<small>+"+O.rules.take_profit_pct+"%</small></td><td class='n down'>"+usd(s.stop_price)+"<small>-"+O.rules.stop_loss_pct+"%</small></td><td class=n>"+usd(s.low,0)+" to "+usd(s.high,0)+"<small>yearly swing ±"+s.vol_pct+"%</small></td><td class='n "+cls(s.last_year_pct)+"'>"+pct(s.last_year_pct)+"</td></tr>";}).join(""));
       var pc=function(n){return n<1?"under 1%":n+"%";};
