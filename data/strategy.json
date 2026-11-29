@@ -1,28 +1,186 @@
 {
- "tested": "2026-11-23",
- "name": "Half Berkshire, half famous investors' momentum picks",
+ "tested": "2026-11-28",
+ "name": "Nasdaq 100 index fund (QQQ)",
  "rules": [
-  "Half the money: Berkshire Hathaway's top 5 stocks at Berkshire's own weights, from its newest 13F.",
-  "Half the money: take the 3 biggest holdings of each of 23 well-known investors (their newest 13F, if filed in the last 200 days), and hold the 5 whose price rose most from 12 months ago to 1 month ago, 10% each.",
-  "Rebuilt on the first trading day of every month. The account then rebalances to the new targets at the next open."
+  "All the money in one fund: the Invesco QQQ Trust, which holds the 100 biggest non-financial companies on the Nasdaq.",
+  "No stock picking and no timing. The only trades reinvest spare cash.",
+  "Chosen on 2026-11-28 after testing 10 fund strategies (sector rotation, trend rules, factor rotation, global momentum) year by year from 2011. All of them did worse than simply holding an index."
+ ],
+ "cols": [
+  [
+   "new",
+   "Nasdaq 100 (QQQ)"
+  ],
+  [
+   "spy",
+   "S&P 500"
+  ]
  ],
  "years": [
-  {"year": 2021, "new": 14.5, "old": 35.2, "spy": 30.5},
-  {"year": 2022, "new": 7.9, "old": -21.4, "spy": -18.6},
-  {"year": 2023, "new": 28.3, "old": 34.6, "spy": 26.7},
-  {"year": 2024, "new": 65.8, "old": 32.9, "spy": 25.6},
-  {"year": 2025, "new": 22.2, "old": 18.9, "spy": 18.0},
-  {"year": 2026, "new": 0.7, "old": 7.7, "spy": 6.8, "partial": true}
+  {
+   "year": 2000,
+   "new": -36.1,
+   "spy": -9.7
+  },
+  {
+   "year": 2001,
+   "new": -33.3,
+   "spy": -11.8
+  },
+  {
+   "year": 2002,
+   "new": -37.4,
+   "spy": -21.6
+  },
+  {
+   "year": 2003,
+   "new": 49.7,
+   "spy": 28.2
+  },
+  {
+   "year": 2004,
+   "new": 10.5,
+   "spy": 10.7
+  },
+  {
+   "year": 2005,
+   "new": 1.6,
+   "spy": 4.8
+  },
+  {
+   "year": 2006,
+   "new": 7.1,
+   "spy": 15.8
+  },
+  {
+   "year": 2007,
+   "new": 19.0,
+   "spy": 5.1
+  },
+  {
+   "year": 2008,
+   "new": -41.7,
+   "spy": -36.8
+  },
+  {
+   "year": 2009,
+   "new": 54.7,
+   "spy": 26.4
+  },
+  {
+   "year": 2010,
+   "new": 20.1,
+   "spy": 15.1
+  },
+  {
+   "year": 2011,
+   "new": 3.5,
+   "spy": 1.9
+  },
+  {
+   "year": 2012,
+   "new": 18.1,
+   "spy": 16.0
+  },
+  {
+   "year": 2013,
+   "new": 36.6,
+   "spy": 32.3
+  },
+  {
+   "year": 2014,
+   "new": 19.2,
+   "spy": 13.5
+  },
+  {
+   "year": 2015,
+   "new": 9.4,
+   "spy": 1.2
+  },
+  {
+   "year": 2016,
+   "new": 7.1,
+   "spy": 12.0
+  },
+  {
+   "year": 2017,
+   "new": 32.7,
+   "spy": 21.7
+  },
+  {
+   "year": 2018,
+   "new": -0.1,
+   "spy": -4.6
+  },
+  {
+   "year": 2019,
+   "new": 39.0,
+   "spy": 31.2
+  },
+  {
+   "year": 2020,
+   "new": 48.4,
+   "spy": 18.3
+  },
+  {
+   "year": 2021,
+   "new": 27.4,
+   "spy": 28.7
+  },
+  {
+   "year": 2022,
+   "new": -32.6,
+   "spy": -18.2
+  },
+  {
+   "year": 2023,
+   "new": 54.9,
+   "spy": 26.2
+  },
+  {
+   "year": 2024,
+   "new": 25.6,
+   "spy": 24.9
+  },
+  {
+   "year": 2025,
+   "new": 20.8,
+   "spy": 17.7
+  },
+  {
+   "year": 2026,
+   "new": 6.3,
+   "spy": 7.6,
+   "partial": true
+  }
  ],
- "per_year": {"new": 22.1, "old": 16.3, "spy": 13.7},
- "worst_drop": {"new": -28.9, "old": -25.1, "spy": -24.9},
- "beat_old_years": "3 of 6",
+ "summary": [
+  {
+   "label": "2011 to now, per year",
+   "new": 17.8,
+   "spy": 13.6
+  },
+  {
+   "label": "1999 to now, per year",
+   "new": 10.2,
+   "spy": 8.3
+  },
+  {
+   "label": "2000 to 2010, per year",
+   "new": -4.6,
+   "spy": 0.4
+  },
+  {
+   "label": "Worst drop since 1999",
+   "new": -83.0,
+   "spy": -55.2
+  }
+ ],
+ "takeaway": "Since 2000 the Nasdaq 100 beat the S&P 500 in 16 of 27 years and earned about 2 points a year more since 1999, but it swings much harder: it lost 83% from 2000 to 2002 and lost money over the whole decade to 2010. Its strong run since 2011 came from big tech, which may not repeat.",
  "caveats": [
-  "The settings (each investor's top 3, hold 5, 12-month move) were picked after looking at these same years, so the result is flattering. Picking them fresh each year from the 4 years before gave 21.7% a year for the momentum half alone, with a worst drop of 40%.",
-  "It is fragile: holding the top 8 momentum picks instead of 5 cut the result to about 17% a year, roughly the old strategy.",
-  "2024 (+66%) carries much of the gain. In 3 of 6 years it did worse than the old Berkshire-only plan.",
-  "About 11 to 17% of the investors' top holdings had no price history, often companies that were bought out or went bust. Leaving them out flatters a strategy that buys recent winners.",
-  "GameStop's January 2021 jump (+1,200%) is left out of these numbers; with it the test looks far better, which is luck, not skill.",
-  "Trading cost of 0.1% of every dollar traded is included. Taxes are not. Monthly rebalancing would create many short-term gains in a real taxable account."
+  "Picking this fund is itself a choice made after seeing how well big tech did since 2011.",
+  "It is concentrated: a handful of the largest companies make up much of the fund.",
+  "Returns are with dividends reinvested and before taxes. The fund's own fee (0.20% a year) is already in its price.",
+  "Past returns do not predict future ones."
  ]
 }

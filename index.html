@@ -24,7 +24,7 @@
   </section>
   <section class="hero">
     <h1>Today's plan: what the skills would do</h1>
-    <p class="lead">Eleven open-source skills read public SEC filings and build a portfolio from them: half Berkshire Hathaway's top 5 stocks, half the 5 stocks famous investors are betting most on that have risen most over the past year. They size every trade to a budget, check it against risk rules, and propose orders. On this page you can see all of it. <b>Nothing is ever placed.</b></p>
+    <p class="lead">One index fund, the Nasdaq 100 (QQQ), holds all the money. Open-source skills size the trade to the budget, check it against risk rules, track the account every day and compare it with the S&amp;P 500. On this page you can see all of it. <b>Nothing is ever placed.</b></p>
     <p class="status" id="status"></p>
   </section>
 
@@ -51,17 +51,15 @@
 
   <section class="panel" id="strategy"><h2>The strategy</h2>
     <ul class="notes" id="srules"></ul>
-    <h2 class="sub">This month's momentum picks</h2>
-    <p class="fine top0">Each comes from one or more famous investors' 3 biggest holdings. "Move" is the price change from 12 months ago to 1 month ago.</p>
-    <div class="tablewrap"><table id="spicks"><thead><tr><th>Stock</th><th>Held by</th><th class="n">Move</th><th class="n">Target</th></tr></thead><tbody></tbody></table></div>
-    <h2 class="sub">How it did on past years</h2>
-    <p class="fine top0">A backtest, not real results. Each investor's filing is used only after its public filing date.</p>
-    <div class="tablewrap"><table id="syears"><thead><tr><th>Year</th><th class="n">This strategy</th><th class="n">Berkshire top 5 only</th><th class="n">S&amp;P 500</th></tr></thead><tbody></tbody></table></div>
+    <h2 class="sub">How it did in past years</h2>
+    <p class="fine top0">Real past returns of the fund with dividends reinvested, not this account's results.</p>
+    <div class="tablewrap"><table id="syears"><thead><tr><th>Year</th></tr></thead><tbody></tbody></table></div>
     <p class="fine" id="stake"></p>
     <details class="inner"><summary>Why this result is weaker than it looks</summary><ul class="notes" id="scav"></ul></details>
   </section>
 
-  <section class="panel" id="learning"><h2>Sell rules and odds: what ten years of Berkshire history showed</h2>
+  <section class="panel" id="learning"><h2>Earlier research: sell rules tested on Berkshire's stocks</h2>
+    <p class="fine top0">From the account's earlier strategy. The odds corrections it learned still apply to the profit and stop alerts above.</p>
     <div class="note" id="ldecision"></div>
     <div class="cards" id="lcards"></div>
     <h2 class="sub">Year by year, on years it had not seen</h2>
@@ -121,9 +119,9 @@
       <ul class="notes">
         <li>No order goes anywhere. The pipeline ends at a proposal.</li>
         <li>Paper trading only. A live account would need three separate yeses: the risk check, a typed yes for each order, and the broker's own approval card.</li>
-        <li>Fully invested, no cash buffer and no cap per stock: half in Berkshire's top 5 at its own weights, half in 5 momentum picks at 10% each. Rebuilt monthly.</li>
+        <li>Fully invested in one index fund (QQQ), no cash buffer. The account restarted with $10,000 on 2026-11-28; the earlier accounts are kept in the site's git history.</li>
         <li id="srcnote"></li>
-        <li>A 13F shows only long US stocks, as of a quarter end, filed up to 45 days later. It is a firm's filing, not one person's trades, and the firm may have sold since.</li>
+        <li>An index fund spreads the money over 100 companies, but the biggest few make up a large share of it.</li>
       </ul></div>
   </section>
 </main>

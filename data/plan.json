@@ -1,196 +1,17 @@
 {
- "generated": "2026-11-28T03:28:31+00:00",
- "source": "Half Berkshire's top 5 (BERKSHIRE HATHAWAY INC 13F-HR, quarter ending 2026-09-30, filed 2026-11-16 (accession 0001193125-26-463399)), half the 5 famous-investor picks with the best 12-1 month price move (45 candidates from 22 investors' newest 13Fs, built 2026-11-23)",
- "as_of_13f": "2026-09-30",
- "targets_version": "2026-11",
+ "generated": "2026-11-29T02:51:15+00:00",
+ "source": "Nasdaq 100 index fund (Invesco QQQ Trust), 100% of the money",
+ "as_of_13f": "2026-11-28",
+ "targets_version": "qqq-2026-11-28",
  "strategy": {
-  "method": "50% Berkshire top 5 at its own weights + 50% momentum picks at 10% each, rebuilt on the first trading day of each month",
-  "built": "2026-11-23",
-  "berkshire": [
-   {
-    "ticker": "AAPL",
-    "name": "Apple",
-    "weight": 34.87
-   },
-   {
-    "ticker": "AXP",
-    "name": "American Express",
-    "weight": 21.19
-   },
-   {
-    "ticker": "GOOGL",
-    "name": "Alphabet",
-    "weight": 16.72
-   },
-   {
-    "ticker": "KO",
-    "name": "Coca Cola",
-    "weight": 15.82
-   },
-   {
-    "ticker": "BAC",
-    "name": "Bank of America",
-    "weight": 11.4
-   }
-  ],
-  "momentum": [
-   {
-    "ticker": "MU",
-    "name": "Micron Technology",
-    "held_by": [
-     {
-      "investor": "David Tepper",
-      "firm": "Appaloosa LP",
-      "pct_of_13f": 17.61,
-      "quarter": "2026-09-30"
-     },
-     {
-      "investor": "founded by Jim Simons",
-      "firm": "Renaissance Technologies LLC",
-      "pct_of_13f": 2.21,
-      "quarter": "2026-09-30"
-     },
-     {
-      "investor": "Philippe Laffont",
-      "firm": "Coatue Management LLC",
-      "pct_of_13f": 6.4,
-      "quarter": "2026-09-30"
-     }
-    ],
-    "move_12_1": 336.3
-   },
-   {
-    "ticker": "INTC",
-    "name": "Intel",
-    "held_by": [
-     {
-      "investor": "George Soros (family office)",
-      "firm": "Soros Fund Management LLC",
-      "pct_of_13f": 4.0,
-      "quarter": "2026-09-30"
-     }
-    ],
-    "move_12_1": 158.7
-   },
-   {
-    "ticker": "AMD",
-    "name": "Advanced Micro Devices",
-    "held_by": [
-     {
-      "investor": "founded by Jim Simons",
-      "firm": "Renaissance Technologies LLC",
-      "pct_of_13f": 1.64,
-      "quarter": "2026-09-30"
-     }
-    ],
-    "move_12_1": 150.8
-   },
-   {
-    "ticker": "PSX",
-    "name": "Phillips 66",
-    "held_by": [
-     {
-      "investor": "founded by Paul Singer",
-      "firm": "Elliott Investment Management L.P.",
-      "pct_of_13f": 17.16,
-      "quarter": "2026-09-30"
-     }
-    ],
-    "move_12_1": 119.0
-   },
-   {
-    "ticker": "TRMD",
-    "name": "Torm",
-    "held_by": [
-     {
-      "investor": "Howard Marks",
-      "firm": "Oaktree Capital Management LP",
-      "pct_of_13f": 7.28,
-      "quarter": "2026-06-30"
-     }
-    ],
-    "move_12_1": 104.5
-   }
-  ],
-  "runners_up": [
-   {
-    "ticker": "SU",
-    "name": "Suncor Energy",
-    "held_by": [
-     {
-      "investor": "founded by Paul Singer",
-      "firm": "Elliott Investment Management L.P.",
-      "pct_of_13f": 6.98,
-      "quarter": "2026-09-30"
-     }
-    ],
-    "move_12_1": 81.4
-   },
-   {
-    "ticker": "NTRA",
-    "name": "Natera",
-    "held_by": [
-     {
-      "investor": "Stanley Druckenmiller",
-      "firm": "Duquesne Family Office LLC",
-      "pct_of_13f": 29.22,
-      "quarter": "2026-09-30"
-     }
-    ],
-    "move_12_1": 79.1
-   },
-   {
-    "ticker": "CVI",
-    "name": "Cvr Energy",
-    "held_by": [
-     {
-      "investor": "Carl Icahn",
-      "firm": "Icahn Carl C",
-      "pct_of_13f": 38.51,
-      "quarter": "2026-09-30"
-     }
-    ],
-    "move_12_1": 70.4
-   },
-   {
-    "ticker": "RIG",
-    "name": "Transocean",
-    "held_by": [
-     {
-      "investor": "Mohnish Pabrai",
-      "firm": "Dalal Street, LLC",
-      "pct_of_13f": 41.21,
-      "quarter": "2026-09-30"
-     }
-    ],
-    "move_12_1": 66.9
-   },
-   {
-    "ticker": "LRCX",
-    "name": "Lam Research",
-    "held_by": [
-     {
-      "investor": "founded by Ray Dalio",
-      "firm": "Bridgewater Associates, LP",
-      "pct_of_13f": 1.51,
-      "quarter": "2026-09-30"
-     }
-    ],
-    "move_12_1": 65.6
-   }
-  ]
+  "method": "Hold the Nasdaq 100 index fund (QQQ) with all the money. No stock picking; the only trades reinvest spare cash.",
+  "built": null,
+  "berkshire": null,
+  "momentum": null,
+  "runners_up": null
  },
  "names": {
-  "AAPL": "Apple",
-  "AXP": "American Express",
-  "GOOGL": "Alphabet",
-  "KO": "Coca Cola",
-  "BAC": "Bank of America",
-  "AMD": "Advanced Micro Devices",
-  "INTC": "Intel",
-  "MU": "Micron Technology",
-  "PSX": "Phillips 66",
-  "TRMD": "Torm"
+  "QQQ": "Invesco QQQ Trust (Nasdaq 100)"
  },
  "portfolios": [
   {
@@ -201,240 +22,33 @@
    "cap_pct": 100,
    "buys": [
     {
-     "ticker": "AAPL",
-     "name": "Apple",
-     "dollars": 1743.0,
-     "price": 358.54,
-     "shares": 4.8614,
-     "weight": 17.43,
-     "capped": false,
-     "verdict": "PASS",
-     "reasons": []
-    },
-    {
-     "ticker": "AXP",
-     "name": "American Express",
-     "dollars": 1060.0,
-     "price": 316.4,
-     "shares": 3.3502,
-     "weight": 10.6,
-     "capped": false,
-     "verdict": "PASS",
-     "reasons": []
-    },
-    {
-     "ticker": "MU",
-     "name": "Micron Technology",
-     "dollars": 1000.0,
-     "price": 646.95,
-     "shares": 1.5457,
-     "weight": 10.0,
-     "capped": false,
-     "verdict": "PASS",
-     "reasons": []
-    },
-    {
-     "ticker": "INTC",
-     "name": "Intel",
-     "dollars": 1000.0,
-     "price": 57.4,
-     "shares": 17.4216,
-     "weight": 10.0,
-     "capped": false,
-     "verdict": "PASS",
-     "reasons": []
-    },
-    {
-     "ticker": "AMD",
-     "name": "Advanced Micro Devices",
-     "dollars": 1000.0,
-     "price": 424.54,
-     "shares": 2.3555,
-     "weight": 10.0,
-     "capped": false,
-     "verdict": "PASS",
-     "reasons": []
-    },
-    {
-     "ticker": "PSX",
-     "name": "Phillips 66",
-     "dollars": 1000.0,
-     "price": 242.12,
-     "shares": 4.1302,
-     "weight": 10.0,
-     "capped": false,
-     "verdict": "PASS",
-     "reasons": []
-    },
-    {
-     "ticker": "TRMD",
-     "name": "Torm",
-     "dollars": 1000.0,
-     "price": 33.76,
-     "shares": 29.6209,
-     "weight": 10.0,
-     "capped": false,
-     "verdict": "PASS",
-     "reasons": []
-    },
-    {
-     "ticker": "GOOGL",
-     "name": "Alphabet",
-     "dollars": 836.0,
-     "price": 274.96,
-     "shares": 3.0404,
-     "weight": 8.36,
-     "capped": false,
-     "verdict": "PASS",
-     "reasons": []
-    },
-    {
-     "ticker": "KO",
-     "name": "Coca Cola",
-     "dollars": 791.0,
-     "price": 97.4,
-     "shares": 8.1211,
-     "weight": 7.91,
-     "capped": false,
-     "verdict": "PASS",
-     "reasons": []
-    },
-    {
-     "ticker": "BAC",
-     "name": "Bank of America",
-     "dollars": 570.0,
-     "price": 49.07,
-     "shares": 11.6161,
-     "weight": 5.7,
+     "ticker": "QQQ",
+     "name": "Invesco QQQ Trust (Nasdaq 100)",
+     "dollars": 10000.0,
+     "price": 650.99,
+     "shares": 15.3612,
+     "weight": 100.0,
      "capped": false,
      "verdict": "PASS",
      "reasons": []
     }
    ],
    "risk_summary": {
-    "passed": 10,
+    "passed": 1,
     "blocked": 0
    },
    "rebalance": {
     "band": 5.0,
     "rows": [
      {
-      "ticker": "AAPL",
-      "shares": 5.091,
-      "price": 358.54,
-      "value": 1825.33,
-      "current_pct": 18.41,
-      "target_pct": 17.43,
-      "drift": 0.98,
-      "target_usd": 1728.56,
-      "tracked": true,
-      "action": "hold"
-     },
-     {
-      "ticker": "AXP",
-      "shares": 3.3023,
-      "price": 316.4,
-      "value": 1044.85,
-      "current_pct": 10.54,
-      "target_pct": 10.6,
-      "drift": -0.06,
-      "target_usd": 1051.22,
-      "tracked": true,
-      "action": "hold"
-     },
-     {
-      "ticker": "AMD",
-      "shares": 2.2075,
-      "price": 424.54,
-      "value": 937.17,
-      "current_pct": 9.45,
-      "target_pct": 10.0,
-      "drift": -0.55,
-      "target_usd": 991.71,
-      "tracked": true,
-      "action": "hold"
-     },
-     {
-      "ticker": "INTC",
-      "shares": 16.8379,
-      "price": 57.4,
-      "value": 966.5,
-      "current_pct": 9.75,
-      "target_pct": 10.0,
-      "drift": -0.25,
-      "target_usd": 991.71,
-      "tracked": true,
-      "action": "hold"
-     },
-     {
-      "ticker": "MU",
-      "shares": 1.4131,
-      "price": 646.95,
-      "value": 914.21,
-      "current_pct": 9.22,
-      "target_pct": 10.0,
-      "drift": -0.78,
-      "target_usd": 991.71,
-      "tracked": true,
-      "action": "hold"
-     },
-     {
-      "ticker": "PSX",
-      "shares": 4.2211,
-      "price": 242.12,
-      "value": 1022.01,
-      "current_pct": 10.31,
-      "target_pct": 10.0,
-      "drift": 0.31,
-      "target_usd": 991.71,
-      "tracked": true,
-      "action": "hold"
-     },
-     {
-      "ticker": "TRMD",
-      "shares": 30.4692,
-      "price": 33.76,
-      "value": 1028.64,
-      "current_pct": 10.37,
-      "target_pct": 10.0,
-      "drift": 0.37,
-      "target_usd": 991.71,
-      "tracked": true,
-      "action": "hold"
-     },
-     {
-      "ticker": "GOOGL",
-      "shares": 2.9356,
-      "price": 274.96,
-      "value": 807.17,
-      "current_pct": 8.14,
-      "target_pct": 8.36,
-      "drift": -0.22,
-      "target_usd": 829.07,
-      "tracked": true,
-      "action": "hold"
-     },
-     {
-      "ticker": "KO",
-      "shares": 8.268,
-      "price": 97.4,
-      "value": 805.3,
-      "current_pct": 8.12,
-      "target_pct": 7.91,
-      "drift": 0.21,
-      "target_usd": 784.45,
-      "tracked": true,
-      "action": "hold"
-     },
-     {
-      "ticker": "BAC",
-      "shares": 11.5338,
-      "price": 49.07,
-      "value": 565.96,
-      "current_pct": 5.71,
-      "target_pct": 5.7,
-      "drift": 0.01,
-      "target_usd": 565.28,
+      "ticker": "QQQ",
+      "shares": 15.3612,
+      "price": 650.99,
+      "value": 9999.99,
+      "current_pct": 100.0,
+      "target_pct": 100.0,
+      "drift": 0.0,
+      "target_usd": 9999.99,
       "tracked": true,
       "action": "hold"
      }
@@ -448,226 +62,28 @@
    "tax": {
     "lots": [
      {
-      "ticker": "AAPL",
-      "id": "AAPL-1",
-      "date": "2026-11-28",
-      "shares": 5.091,
-      "cost": 1743.0,
-      "price": 358.54,
-      "value": 1825.33,
-      "gain": 82.33,
+      "ticker": "QQQ",
+      "id": "QQQ-1",
+      "date": "2026-11-29",
+      "shares": 15.3612,
+      "cost": 10000.0,
+      "price": 650.99,
+      "value": 9999.99,
+      "gain": -0.01,
       "term": "short",
-      "long_term_on": "2027-11-29"
-     },
-     {
-      "ticker": "AMD",
-      "id": "AMD-1",
-      "date": "2026-11-28",
-      "shares": 2.2075,
-      "cost": 1000.0,
-      "price": 424.54,
-      "value": 937.17,
-      "gain": -62.83,
-      "term": "short",
-      "long_term_on": "2027-11-29"
-     },
-     {
-      "ticker": "AXP",
-      "id": "AXP-1",
-      "date": "2026-11-28",
-      "shares": 3.3023,
-      "cost": 1060.0,
-      "price": 316.4,
-      "value": 1044.85,
-      "gain": -15.15,
-      "term": "short",
-      "long_term_on": "2027-11-29"
-     },
-     {
-      "ticker": "BAC",
-      "id": "BAC-1",
-      "date": "2026-11-28",
-      "shares": 11.5338,
-      "cost": 570.0,
-      "price": 49.07,
-      "value": 565.96,
-      "gain": -4.04,
-      "term": "short",
-      "long_term_on": "2027-11-29"
-     },
-     {
-      "ticker": "GOOGL",
-      "id": "GOOGL-1",
-      "date": "2026-11-28",
-      "shares": 2.9356,
-      "cost": 836.0,
-      "price": 274.96,
-      "value": 807.17,
-      "gain": -28.83,
-      "term": "short",
-      "long_term_on": "2027-11-29"
-     },
-     {
-      "ticker": "INTC",
-      "id": "INTC-1",
-      "date": "2026-11-28",
-      "shares": 16.8379,
-      "cost": 1000.0,
-      "price": 57.4,
-      "value": 966.5,
-      "gain": -33.5,
-      "term": "short",
-      "long_term_on": "2027-11-29"
-     },
-     {
-      "ticker": "KO",
-      "id": "KO-1",
-      "date": "2026-11-28",
-      "shares": 8.268,
-      "cost": 791.0,
-      "price": 97.4,
-      "value": 805.3,
-      "gain": 14.3,
-      "term": "short",
-      "long_term_on": "2027-11-29"
-     },
-     {
-      "ticker": "MU",
-      "id": "MU-1",
-      "date": "2026-11-28",
-      "shares": 1.4131,
-      "cost": 1000.0,
-      "price": 646.95,
-      "value": 914.21,
-      "gain": -85.79,
-      "term": "short",
-      "long_term_on": "2027-11-29"
-     },
-     {
-      "ticker": "PSX",
-      "id": "PSX-1",
-      "date": "2026-11-28",
-      "shares": 4.2211,
-      "cost": 1000.0,
-      "price": 242.12,
-      "value": 1022.01,
-      "gain": 22.01,
-      "term": "short",
-      "long_term_on": "2027-11-29"
-     },
-     {
-      "ticker": "TRMD",
-      "id": "TRMD-1",
-      "date": "2026-11-28",
-      "shares": 30.4692,
-      "cost": 1000.0,
-      "price": 33.76,
-      "value": 1028.64,
-      "gain": 28.64,
-      "term": "short",
-      "long_term_on": "2027-11-29"
+      "long_term_on": "2027-11-30"
      }
     ],
     "positions": [
      {
-      "ticker": "AAPL",
-      "shares": 5.091,
-      "cost": 1743.0,
-      "value": 1825.33,
-      "short": 82.33,
+      "ticker": "QQQ",
+      "shares": 15.3612,
+      "cost": 10000.0,
+      "value": 9999.99,
+      "short": -0.01,
       "long": 0.0,
-      "gain": 82.33,
-      "pct": 4.72
-     },
-     {
-      "ticker": "AMD",
-      "shares": 2.2075,
-      "cost": 1000.0,
-      "value": 937.17,
-      "short": -62.83,
-      "long": 0.0,
-      "gain": -62.83,
-      "pct": -6.28
-     },
-     {
-      "ticker": "AXP",
-      "shares": 3.3023,
-      "cost": 1060.0,
-      "value": 1044.85,
-      "short": -15.15,
-      "long": 0.0,
-      "gain": -15.15,
-      "pct": -1.43
-     },
-     {
-      "ticker": "BAC",
-      "shares": 11.5338,
-      "cost": 570.0,
-      "value": 565.96,
-      "short": -4.04,
-      "long": 0.0,
-      "gain": -4.04,
-      "pct": -0.71
-     },
-     {
-      "ticker": "GOOGL",
-      "shares": 2.9356,
-      "cost": 836.0,
-      "value": 807.17,
-      "short": -28.83,
-      "long": 0.0,
-      "gain": -28.83,
-      "pct": -3.45
-     },
-     {
-      "ticker": "INTC",
-      "shares": 16.8379,
-      "cost": 1000.0,
-      "value": 966.5,
-      "short": -33.5,
-      "long": 0.0,
-      "gain": -33.5,
-      "pct": -3.35
-     },
-     {
-      "ticker": "KO",
-      "shares": 8.268,
-      "cost": 791.0,
-      "value": 805.3,
-      "short": 14.3,
-      "long": 0.0,
-      "gain": 14.3,
-      "pct": 1.81
-     },
-     {
-      "ticker": "MU",
-      "shares": 1.4131,
-      "cost": 1000.0,
-      "value": 914.21,
-      "short": -85.79,
-      "long": 0.0,
-      "gain": -85.79,
-      "pct": -8.58
-     },
-     {
-      "ticker": "PSX",
-      "shares": 4.2211,
-      "cost": 1000.0,
-      "value": 1022.01,
-      "short": 22.01,
-      "long": 0.0,
-      "gain": 22.01,
-      "pct": 2.2
-     },
-     {
-      "ticker": "TRMD",
-      "shares": 30.4692,
-      "cost": 1000.0,
-      "value": 1028.64,
-      "short": 28.64,
-      "long": 0.0,
-      "gain": 28.64,
-      "pct": 2.86
+      "gain": -0.01,
+      "pct": 0.0
      }
     ],
     "missing_prices": [],
@@ -681,383 +97,59 @@
   }
  ],
  "prices": {
-  "AAPL": 358.54,
-  "AXP": 316.4,
-  "MU": 646.95,
-  "INTC": 57.4,
-  "AMD": 424.54,
-  "PSX": 242.12,
-  "TRMD": 33.76,
-  "GOOGL": 274.96,
-  "KO": 97.4,
-  "BAC": 49.07
+  "QQQ": 650.99
  },
- "prices_as_of": "2026-11-28T03:28:31Z",
- "market": "New York 2026-11-27 22:28 (Friday): NYSE closed, after the close. Today's session: 09:30 to 13:00 (early close: day after Thanksgiving). Next open: 2026-11-30 09:30 New York.",
+ "prices_as_of": "2026-11-29T02:51:15Z",
+ "market": "New York 2026-11-28 21:51 (Saturday): NYSE closed, weekend. Next open: 2026-11-30 09:30 New York.",
  "next_open": "2026-11-30 09:30 New York",
  "market_open_now": false,
  "entry": {
-  "AAPL": 342.37,
-  "AXP": 320.99,
-  "MU": 707.65,
-  "INTC": 59.39,
-  "AMD": 453.01,
-  "PSX": 236.905,
-  "TRMD": 32.82,
-  "GOOGL": 284.78,
-  "KO": 95.67,
-  "BAC": 49.42
+  "QQQ": 650.99
  },
- "entry_note": "Simulated buys at the 2026-11-06 closing prices",
+ "entry_note": "Account restarted with $10,000 on 2026-11-28; bought at the next open",
  "outlook": {
   "horizon_days": 252,
   "portfolio": {
-   "vol_pct": 25.7,
-   "low": 7797.03,
-   "high": 15050.75,
+   "vol_pct": 23.5,
+   "low": 8017.88,
+   "high": 14636.18,
    "invested": 10000.0,
-   "last_year_pct": 40.2
+   "last_year_pct": 5.1
   },
   "stocks": [
    {
     "odds": {
      "profit": [
       0,
-      7,
-      37
-     ],
-     "stop": [
-      5,
-      16,
-      52
-     ]
-    },
-    "odds_raw": {
-     "profit": [
-      0,
-      7,
-      37
-     ],
-     "stop": [
-      2,
-      19,
-      52
-     ]
-    },
-    "ticker": "AAPL",
-    "vol_pct": 25.0,
-    "last_year_pct": 28.6,
-    "entry": 345.56021591655286,
-    "take_profit_price": 431.95,
-    "stop_price": 293.73,
-    "low": 271.62,
-    "high": 515.9
-   },
-   {
-    "odds": {
-     "profit": [
-      0,
-      8,
-      39
-     ],
-     "stop": [
-      5,
-      17,
-      53
-     ]
-    },
-    "odds_raw": {
-     "profit": [
-      0,
-      8,
-      39
-     ],
-     "stop": [
-      3,
-      21,
-      53
-     ]
-    },
-    "ticker": "AXP",
-    "vol_pct": 25.9,
-    "last_year_pct": -13.4,
-    "entry": 320.4126648242798,
-    "take_profit_price": 400.52,
-    "stop_price": 272.35,
-    "low": 249.05,
-    "high": 483.74
-   },
-   {
-    "odds": {
-     "profit": [
-      19,
-      61,
-      80
-     ],
-     "stop": [
-      11,
-      26,
-      85
-     ]
-    },
-    "odds_raw": {
-     "profit": [
-      37,
-      61,
-      80
-     ],
-     "stop": [
-      52,
-      71,
-      85
-     ]
-    },
-    "ticker": "MU",
-    "vol_pct": 87.0,
-    "last_year_pct": 173.6,
-    "entry": 669.3900146484375,
-    "take_profit_price": 836.74,
-    "stop_price": 568.98,
-    "low": 237.92,
-    "high": 2210.13
-   },
-   {
-    "odds": {
-     "profit": [
-      19,
-      61,
-      80
-     ],
-     "stop": [
-      11,
-      26,
-      85
-     ]
-    },
-    "odds_raw": {
-     "profit": [
-      38,
-      61,
-      80
-     ],
-     "stop": [
-      52,
-      71,
-      85
-     ]
-    },
-    "ticker": "INTC",
-    "vol_pct": 87.4,
-    "last_year_pct": 41.5,
-    "entry": 57.29999923706055,
-    "take_profit_price": 71.62,
-    "stop_price": 48.7,
-    "low": 20.26,
-    "high": 190.17
-   },
-   {
-    "odds": {
-     "profit": [
-      16,
-      55,
-      77
-     ],
-     "stop": [
-      10,
-      25,
-      83
-     ]
-    },
-    "odds_raw": {
-     "profit": [
-      31,
-      55,
-      77
-     ],
-     "stop": [
-      46,
-      67,
-      83
-     ]
-    },
-    "ticker": "AMD",
-    "vol_pct": 75.5,
-    "last_year_pct": 95.2,
-    "entry": 425.1300048828125,
-    "take_profit_price": 531.41,
-    "stop_price": 361.36,
-    "low": 174.9,
-    "high": 1212.64
-   },
-   {
-    "odds": {
-     "profit": [
-      1,
-      18,
-      50
-     ],
-     "stop": [
-      7,
-      19,
-      63
-     ]
-    },
-    "odds_raw": {
-     "profit": [
-      2,
-      18,
-      50
-     ],
-     "stop": [
-      9,
-      33,
-      63
-     ]
-    },
-    "ticker": "PSX",
-    "vol_pct": 33.5,
-    "last_year_pct": 76.8,
-    "entry": 236.10000610351562,
-    "take_profit_price": 295.13,
-    "stop_price": 200.69,
-    "low": 166.55,
-    "high": 392.77
-   },
-   {
-    "odds": {
-     "profit": [
-      3,
-      29,
-      59
-     ],
-     "stop": [
-      8,
-      21,
-      70
-     ]
-    },
-    "odds_raw": {
-     "profit": [
       6,
-      29,
-      59
+      34
      ],
      "stop": [
-      18,
-      44,
-      70
-     ]
-    },
-    "ticker": "TRMD",
-    "vol_pct": 41.9,
-    "last_year_pct": 57.7,
-    "entry": 33.334999084472656,
-    "take_profit_price": 41.67,
-    "stop_price": 28.33,
-    "low": 21.12,
-    "high": 61.75
-   },
-   {
-    "odds": {
-     "profit": [
-      1,
-      19,
-      51
-     ],
-     "stop": [
-      7,
-      19,
-      63
-     ]
-    },
-    "odds_raw": {
-     "profit": [
-      2,
-      19,
-      51
-     ],
-     "stop": [
-      10,
-      34,
-      63
-     ]
-    },
-    "ticker": "GOOGL",
-    "vol_pct": 33.8,
-    "last_year_pct": -14.1,
-    "entry": 284.5507358909315,
-    "take_profit_price": 355.69,
-    "stop_price": 241.87,
-    "low": 199.84,
-    "high": 475.46
-   },
-   {
-    "odds": {
-     "profit": [
-      0,
-      2,
-      24
-     ],
-     "stop": [
-      1,
-      14,
-      39
-     ]
-    },
-    "odds_raw": {
-     "profit": [
-      0,
-      2,
-      24
-     ],
-     "stop": [
-      0,
-      9,
-      39
-     ]
-    },
-    "ticker": "KO",
-    "vol_pct": 19.1,
-    "last_year_pct": 33.2,
-    "entry": 95.89082871320223,
-    "take_profit_price": 119.86,
-    "stop_price": 81.51,
-    "low": 81.35,
-    "high": 132.64
-   },
-   {
-    "odds": {
-     "profit": [
-      0,
       5,
-      33
-     ],
-     "stop": [
-      4,
-      15,
-      47
+      16,
+      49
      ]
     },
     "odds_raw": {
      "profit": [
       0,
-      5,
-      33
+      6,
+      34
      ],
      "stop": [
-      1,
-      15,
-      47
+      2,
+      17,
+      49
      ]
     },
-    "ticker": "BAC",
-    "vol_pct": 22.7,
-    "last_year_pct": -8.5,
-    "entry": 49.4727843822527,
-    "take_profit_price": 61.84,
-    "stop_price": 42.05,
-    "low": 40.07,
-    "high": 71.68
+    "ticker": "QQQ",
+    "vol_pct": 23.5,
+    "last_year_pct": 5.1,
+    "entry": 650.99,
+    "take_profit_price": 813.74,
+    "stop_price": 553.34,
+    "low": 521.96,
+    "high": 952.8
    }
   ],
   "rules": {
@@ -1074,312 +166,36 @@
    "stop_1"
   ],
   "next_13f": {
-   "quarter_end": "2026-12-31",
-   "deadline": "2027-02-15"
+   "quarter_end": "2027-02-28",
+   "deadline": "2027-04-14"
   },
   "auto_exit": false
  },
  "auto_exit": false,
- "analyst": [
-  {
-   "ticker": "AAPL",
-   "name": "Apple Inc.",
-   "period_end": "2026-09-26",
-   "revenue_ttm": 478834000000,
-   "net_income_ttm": 132175000000,
-   "eps_ttm": 8.98,
-   "revenue_growth_yoy": 11.7,
-   "eps_growth_yoy": 14.7,
-   "gross_margin": 47.9,
-   "operating_margin": 31.1,
-   "net_margin": 26.8
-  },
-  {
-   "ticker": "AMD",
-   "name": "ADVANCED MICRO DEVICES INC",
-   "period_end": "2026-09-26",
-   "revenue_ttm": 45436000000,
-   "net_income_ttm": 7619000000,
-   "eps_ttm": 4.6,
-   "revenue_growth_yoy": 44.7,
-   "eps_growth_yoy": 94.7,
-   "gross_margin": 53.9,
-   "operating_margin": 21.2,
-   "net_margin": 18.2
-  },
-  {
-   "ticker": "AXP",
-   "name": "AMERICAN EXPRESS CO",
-   "period_end": "2026-09-30",
-   "revenue_ttm": 43903000000,
-   "net_income_ttm": 12255000000,
-   "eps_ttm": 17.75,
-   "revenue_growth_yoy": 7.8,
-   "eps_growth_yoy": 30.9,
-   "gross_margin": null,
-   "operating_margin": null,
-   "net_margin": 33.0
-  },
-  {
-   "ticker": "BAC",
-   "name": "BANK OF AMERICA CORP",
-   "period_end": "2026-09-30",
-   "revenue_ttm": 120155000000,
-   "net_income_ttm": 32238000000,
-   "eps_ttm": 4.21,
-   "revenue_growth_yoy": 3.2,
-   "eps_growth_yoy": -12.5,
-   "gross_margin": null,
-   "operating_margin": null,
-   "net_margin": 23.1
-  },
-  {
-   "ticker": "GOOGL",
-   "name": "Alphabet Inc.",
-   "period_end": "2026-09-30",
-   "revenue_ttm": 471097000000,
-   "net_income_ttm": 235694000000,
-   "eps_ttm": 19.16,
-   "revenue_growth_yoy": 24.7,
-   "eps_growth_yoy": -26.1,
-   "gross_margin": 59.7,
-   "operating_margin": 31.8,
-   "net_margin": 20.7
-  },
-  {
-   "ticker": "INTC",
-   "name": "INTEL CORP",
-   "period_end": "2026-09-26",
-   "revenue_ttm": 59892000000,
-   "net_income_ttm": -12032000000,
-   "eps_ttm": -2.39,
-   "revenue_growth_yoy": 20.9,
-   "eps_growth_yoy": -33.3,
-   "gross_margin": 43.0,
-   "operating_margin": 15.3,
-   "net_margin": 20.1
-  },
-  {
-   "ticker": "KO",
-   "name": "COCA COLA CO",
-   "period_end": "2026-10-02",
-   "revenue_ttm": 51054000000,
-   "net_income_ttm": 14629000000,
-   "eps_ttm": 3.4,
-   "revenue_growth_yoy": 7.4,
-   "eps_growth_yoy": 8.1,
-   "gross_margin": 63.2,
-   "operating_margin": 33.4,
-   "net_margin": 30.0
-  },
-  {
-   "ticker": "MU",
-   "name": "MICRON TECHNOLOGY INC",
-   "period_end": "2026-09-03",
-   "revenue_ttm": 133188000000,
-   "net_income_ttm": 84969000000,
-   "eps_ttm": 74.33,
-   "revenue_growth_yoy": 379.3,
-   "eps_growth_yoy": 1065.7,
-   "gross_margin": 86.8,
-   "operating_margin": 80.7,
-   "net_margin": 69.5
-  },
-  {
-   "ticker": "PSX",
-   "name": "Phillips 66",
-   "period_end": "2026-09-30",
-   "revenue_ttm": 168192000000,
-   "net_income_ttm": 12576000000,
-   "eps_ttm": 31.28,
-   "revenue_growth_yoy": 46.4,
-   "eps_growth_yoy": 4300.0,
-   "gross_margin": 19.2,
-   "operating_margin": null,
-   "net_margin": 11.1
-  }
- ],
- "screen": {
-  "name": "Growing, profitable, not priced for perfection",
-  "rules": [
-   {
-    "metric": "revenue_growth_yoy",
-    "op": ">=",
-    "value": 10
-   },
-   {
-    "metric": "operating_margin",
-    "op": ">=",
-    "value": 25
-   },
-   {
-    "metric": "eps_ttm",
-    "op": ">",
-    "value": 0
-   },
-   {
-    "metric": "pe",
-    "op": "<=",
-    "value": 35
-   }
-  ],
-  "passed": [
-   {
-    "ticker": "MU",
-    "name": "MICRON TECHNOLOGY INC",
-    "score": 1.0,
-    "why": [
-     "revenue_growth_yoy 379.3 >= 10",
-     "operating_margin 80.7 >= 25",
-     "eps_ttm 74.33 > 0",
-     "pe 8.7 <= 35"
-    ],
-    "skipped": []
-   },
-   {
-    "ticker": "GOOGL",
-    "name": "Alphabet Inc.",
-    "score": 0.0,
-    "why": [
-     "revenue_growth_yoy 24.7 >= 10",
-     "operating_margin 31.8 >= 25",
-     "eps_ttm 19.16 > 0",
-     "pe 14.4 <= 35"
-    ],
-    "skipped": []
-   }
-  ],
-  "failed": [
-   {
-    "ticker": "AAPL",
-    "why": [
-     "pe 39.9, needs <= 35"
-    ]
-   },
-   {
-    "ticker": "KO",
-    "why": [
-     "revenue_growth_yoy 7.4, needs >= 10"
-    ]
-   },
-   {
-    "ticker": "PSX",
-    "why": [
-     "operating_margin is missing"
-    ]
-   },
-   {
-    "ticker": "AMD",
-    "why": [
-     "operating_margin 21.2, needs >= 25",
-     "pe 92.3, needs <= 35"
-    ]
-   },
-   {
-    "ticker": "AXP",
-    "why": [
-     "revenue_growth_yoy 7.8, needs >= 10",
-     "operating_margin is missing"
-    ]
-   },
-   {
-    "ticker": "BAC",
-    "why": [
-     "revenue_growth_yoy 3.2, needs >= 10",
-     "operating_margin is missing"
-    ]
-   },
-   {
-    "ticker": "INTC",
-    "why": [
-     "operating_margin 15.3, needs >= 25",
-     "eps_ttm -2.39, needs > 0",
-     "pe is missing"
-    ]
-   }
-  ]
- },
+ "analyst": [],
  "news": [
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "AAPL",
-   "title": "Apple Is Beating the Rest of the \"Magnificent Seven\" in 2026. Can It Do It Again in 2027?",
-   "link": "https://www.fool.com/investing/2026/11/27/apple-is-beating-the-rest-of-the-magnificent-seven-in-2026-can-it-do-it-again-in-2027/?.tsrc=rss",
-   "time": "2026-11-28T01:19:10+00:00",
+   "ticker": "QQQ",
+   "title": "Nasdaq 100 Shakeup Coming: Anthropic, GM In; CoreWeave Out. What About Strategy?",
+   "link": "https://finance.yahoo.com/m/43ef927e-4aea-3539-8018-bdf5c43fc34a/nasdaq-100-shakeup-coming%3A.html?.tsrc=rss",
+   "time": "2026-11-28T16:31:53+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "AAPL",
-   "title": "Vanguard's Growth ETF Has 3 Stocks Making Up More Than a Third of It. Only 1 Has Held Up in the Tech Sell-Off.",
-   "link": "https://www.fool.com/investing/2026/11/27/vanguard-s-growth-etf-has-3-stocks-making-up-more-than-a-third-of-it-only-1-has-held-up-in-the-tech-sell-off/?.tsrc=rss",
-   "time": "2026-11-28T01:09:02+00:00",
+   "ticker": "QQQ",
+   "title": "VGT vs. QQQ: Which Tech ETF Is the Better Buy for 2027?",
+   "link": "https://www.fool.com/investing/2026/11/28/vgt-vs-qqq-which-tech-etf-is-the-better-buy-for-2027/?.tsrc=rss",
+   "time": "2026-11-28T13:34:02+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "AAPL",
-   "title": "OpenAI says a spy handed Apple secret plans for AI devices that could 'outcompete' the iPhone maker on its 'own turf'",
-   "link": "https://finance.yahoo.com/technology/ai/articles/openai-says-spy-handed-apple-010000370.html?.tsrc=rss",
-   "time": "2026-11-28T01:00:00+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "MU",
-   "title": "A 60-Year-Old Who Bought 1,000 Micron Shares at $192 Just Watched Jim Cramer\u2019s Investing Club Call It \u2018Comically Cheap.\u2019 Here\u2019s What\u2019s Left of His $1 Million Gain",
-   "link": "https://247wallst.com/investing/2026/11/27/a-60-year-old-who-bought-1000-micron-shares-at-192-just-watched-jim-cramers-investing-club-call-it-comically-cheap-heres-whats-left-of-his-1-million-gain/?.tsrc=rss",
-   "time": "2026-11-28T00:41:00+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "AAPL",
-   "title": "2027 smartphone market outlook: Apple to outperform as shipments fall 5%",
-   "link": "https://finance.yahoo.com/technology/articles/2027-smartphone-market-outlook-apple-003322633.html?.tsrc=rss",
-   "time": "2026-11-28T00:33:22+00:00",
-   "tags": [
-    "analyst"
-   ]
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "GOOGL",
-   "title": "Plot Twist: Nvidia\u2019s Vera Rubin Gets 2-6.5x GB300\u2019s Tokens per Dollar. Amazon\u2019s Trainium Edge Was Against the Old Chip",
-   "link": "https://www.tikr.com/blog/plot-twist-nvidias-vera-rubin-gets-2-6-5x-gb300s-tokens-per-dollar-amazons-trainium-edge-was-against-the-old-chip?ref=yahoofinance&tlnk=yf-261127-2mxwqf36&.tsrc=rss",
-   "time": "2026-11-27T23:23:55+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "GOOGL",
-   "title": "Amazon Hits Its Lowest P/E Ever. Jim Cramer Predicts It Will \u201cProve to Be the Winner\u201d",
-   "link": "https://www.tikr.com/blog/amazon-hits-its-lowest-p-e-ever-jim-cramer-predicts-it-will-prove-to-be-the-winner?ref=yahoofinance&tlnk=yf-261127-6f785p32&.tsrc=rss",
-   "time": "2026-11-27T23:22:41+00:00",
-   "tags": [
-    "earnings"
-   ]
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "GOOGL",
-   "title": "Warning for Alphabet Investors: MScience Data Show Q4 Search Revenue Tracking Below Consensus",
-   "link": "https://www.tikr.com/blog/warning-for-alphabet-investors-mscience-data-show-q4-search-revenue-tracking-below-consensus?ref=yahoofinance&tlnk=yf-261127-64qqmx2j&.tsrc=rss",
-   "time": "2026-11-27T23:21:23+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "AAPL",
+   "ticker": "QQQ",
    "title": "S&P 500, Nasdaq End Best Week In Over A Year As AI Optimism Makes Comeback \u2014 VZ, ANT, ADBE, TSLA In Focus",
    "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-end-best-week-in-over-a-year-as-ai-optimism-makes-comeback/cNb6EtcR9VK?.tsrc=rss",
    "time": "2026-11-27T21:29:46+00:00",
@@ -1388,50 +204,100 @@
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "BAC",
-   "title": "5 Best Tech Stocks to Buy for 2027 According to Hedge Funds",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/5-best-tech-stocks-buy-030856400.html?.tsrc=rss",
-   "time": "2026-11-27T21:28:56+00:00",
+   "ticker": "QQQ",
+   "title": "Exchange-Traded Funds Higher as US Equities Advance in Friday Trading",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-higher-us-172712881.html?.tsrc=rss",
+   "time": "2026-11-27T17:27:12+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "AMD",
-   "title": "Jensen Huang Is Back. Nvidia\u2019s (NVDA) Bull Case Remains",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-back-nvidia-nvda-210600721.html?.tsrc=rss",
-   "time": "2026-11-27T21:06:00+00:00",
-   "tags": [
-    "earnings"
-   ]
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "AAPL",
-   "title": "AI Chip Stocks Swung Wildly\u2014While Warren Buffett\u2019s Apple Climbed 26%",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/ai-chip-stocks-swung-wildly-204129003.html?.tsrc=rss",
-   "time": "2026-11-27T20:41:29+00:00",
+   "ticker": "QQQ",
+   "title": "I Tested More Than 100 Trading Strategies With AI. Most Of Them Failed, And The Reasons Why Were More Interesting Than The Winners",
+   "link": "https://finance.yahoo.com/markets/options/articles/tested-more-100-trading-strategies-171507159.html?.tsrc=rss",
+   "time": "2026-11-27T17:15:07+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "GOOGL",
-   "title": "Alphabet Down Nearly 20%: What Would Its CEO Say?",
-   "link": "https://www.trefis.com/stock/googl/articles/629198/alphabet-down-nearly-20-what-would-its-ceo-say/2026-11-27?.tsrc=rss",
-   "time": "2026-11-27T20:25:13+00:00",
-   "tags": [
-    "people"
-   ]
+   "ticker": "QQQ",
+   "title": "Stock Market Today: Markets Off to a Strong Black Friday Start",
+   "link": "https://247wallst.com/investing/2026/11/27/stock-market-today-markets-off-to-a-strong-black-friday-start/?.tsrc=rss",
+   "time": "2026-11-27T15:03:13+00:00",
+   "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "AAPL",
-   "title": "OpenAI Reportedly Fires Back At Apple Over Trade Secrets And Hardware Suppliers",
-   "link": "https://stocktwits.com/news-articles/markets/equity/open-ai-reportedly-fires-back-at-apple-over-trade-secrets-and-hardware-suppliers/cNb65s2R9Vi?.tsrc=rss",
-   "time": "2026-11-27T20:13:53+00:00",
+   "ticker": "QQQ",
+   "title": "The Nasdaq Needs Two Huge Days to Dodge Its Worst November Since 2008",
+   "link": "https://247wallst.com/investing/2026/11/27/the-nasdaq-needs-two-huge-days-to-dodge-its-worst-november-since-2008/?.tsrc=rss",
+   "time": "2026-11-27T14:52:33+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Goldman Sachs Drops Stark Take on Year-End Stock Rally",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-drops-stark-end-143631746.html?.tsrc=rss",
+   "time": "2026-11-27T14:36:31+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Pre-Markets Up Ahead of Shortened Trading Session",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/pre-markets-ahead-shortened-trading-141400040.html?.tsrc=rss",
+   "time": "2026-11-27T14:14:00+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Friday Amid Technology Stock Rebound",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-140653942.html?.tsrc=rss",
+   "time": "2026-11-27T14:06:53+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Stock Futures Rip on Thanksgiving Night as S&P 500 Futures Top 7,300",
+   "link": "https://247wallst.com/investing/2026/11/27/stock-futures-rip-on-thanksgiving-night-as-sp-500-futures-top-7300/?.tsrc=rss",
+   "time": "2026-11-27T12:02:38+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "What INVESCO QQQ Trust (QQQ) Bought: Apple Leads on Wednesday",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/invesco-qqq-trust-qqq-bought-110329959.html?.tsrc=rss",
+   "time": "2026-11-27T11:03:29+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "ETFs Bought $58.9 Million of Gilead Sciences (GILD) on Wednesday",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/etfs-bought-58-9-million-110149350.html?.tsrc=rss",
+   "time": "2026-11-27T11:01:49+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "44 ETFs Add to PepsiCo (PEP) on Nov. 25",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/44-etfs-add-pepsico-pep-110144979.html?.tsrc=rss",
+   "time": "2026-11-27T11:01:44+00:00",
    "tags": []
   }
  ],

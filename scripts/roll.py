@@ -2,7 +2,7 @@
 """Daily paper-trading roll (stdlib only). After each market close:
  1. fill yesterday's queued orders at today's OPEN price: sells first, then buys with the cash there is,
  2. mark the account to today's CLOSE (cash + shares * close) and record it,
- 3. queue tomorrow's orders. When the targets change (scripts/targets.py rebuilds them each month), rebalance every
+ 3. queue tomorrow's orders. When the targets in data/seed/targets.json change version, rebalance every
     stock to its new target weight (sell what is over, buy what is under), as the backtest does.
     Otherwise only top each stock up toward its target with cash above the buffer. No sells on price.
 Shares are tracked in FIFO tax lots; each sell records its cost basis, gain and short or long term.

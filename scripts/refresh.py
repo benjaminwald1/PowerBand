@@ -142,8 +142,9 @@ with tempfile.TemporaryDirectory() as tmp:
         keep = ("ticker", "name", "period_end", "revenue_ttm", "net_income_ttm", "eps_ttm", "revenue_growth_yoy", "eps_growth_yoy", "gross_margin", "operating_margin", "net_margin")
         plan["analyst"] = [{k: c.get(k) for k in keep} for c in m["companies"]]
         rules = seed("rules.json")
-        sc = jrun("trader-screener", "screen.py", ["trader/metrics.json", "--rules", os.path.join(ROOT, "data", "seed", "rules.json"), "--prices", "trader/prices.json", "--json"], tmp)
-        plan["screen"] = {"name": rules["name"], "rules": rules["rules"], "passed": sc["passed"], "failed": sc["failed"]}
+        if m["companies"]:   # an index fund has no company earnings, so there is nothing to screen
+            sc = jrun("trader-screener", "screen.py", ["trader/metrics.json", "--rules", os.path.join(ROOT, "data", "seed", "rules.json"), "--prices", "trader/prices.json", "--json"], tmp)
+            plan["screen"] = {"name": rules["name"], "rules": rules["rules"], "passed": sc["passed"], "failed": sc["failed"]}
         try:
             nw = jrun("trader-news", "news.py", ["--user-agent", ua, "--json", "--dry-run", "--hours", "72", "--tickers", *tickers], tmp, ok=(0,))
             plan["news"] = [{k: i.get(k) for k in ("source", "kind", "ticker", "title", "link", "time", "tags")} for i in nw["items"][:14]]
