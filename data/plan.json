@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T21:08:12+00:00",
+ "generated": "2026-12-04T10:46:44+00:00",
  "source": "Nasdaq 100 index fund (Invesco QQQ Trust), 100% of the money",
  "as_of_13f": "2026-11-28",
  "targets_version": "qqq-2026-11-28",
@@ -64,14 +64,14 @@
      {
       "ticker": "QQQ",
       "id": "QQQ-1",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "shares": 15.3612,
       "cost": 10000.0,
       "price": 672.16,
       "value": 10325.18,
       "gain": 325.18,
       "term": "short",
-      "long_term_on": "2027-12-04"
+      "long_term_on": "2027-12-05"
      }
     ],
     "positions": [
@@ -99,8 +99,8 @@
  "prices": {
   "QQQ": 672.16
  },
- "prices_as_of": "2026-12-03T21:08:12Z",
- "market": "New York 2026-12-03 16:08 (Thursday): NYSE closed, after the close. Today's session: 09:30 to 16:00. Next open: 2026-12-04 09:30 New York.",
+ "prices_as_of": "2026-12-04T10:46:44Z",
+ "market": "New York 2026-12-04 05:46 (Friday): NYSE closed, before the open. Today's session: 09:30 to 16:00. Next open: 2026-12-04 09:30 New York.",
  "next_open": "2026-12-04 09:30 New York",
  "market_open_now": false,
  "entry": {
@@ -174,6 +174,26 @@
  "auto_exit": false,
  "analyst": [],
  "news": [
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Vanguard's Growth ETF Charges a Fraction of Invesco QQQ's Fee. Here's the One I Think Is the Better 20-Year Holding.",
+   "link": "https://www.fool.com/investing/2026/12/03/vanguard-s-growth-etf-charges-a-fraction-of-invesco-qqq-s-fee-here-s-the-one-i-think-is-the-better-20-year-holding/?.tsrc=rss",
+   "time": "2026-12-04T04:17:02+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "S&P 500, Nasdaq End Higher As Investors Digest Jensen Huang\u2019s Public Testimony \u2014  NVDA, COIN, AI, TSLA In Focus",
+   "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-end-higher-as-investors-digest-jensen-huang-s-public-testimony-nvda-coin-ai-tsla-in-focus/cN5ddSUR9Ap?.tsrc=rss",
+   "time": "2026-12-03T23:08:27+00:00",
+   "tags": [
+    "people"
+   ]
+  },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
@@ -285,24 +305,6 @@
    "title": "Russell 2000 Today: What Small-Cap Investors Need to Know Before the Opening Bell",
    "link": "https://247wallst.com/investing/2026/12/02/russell-2000-today-what-small-cap-investors-need-to-know-before-the-opening-bell/?.tsrc=rss",
    "time": "2026-12-02T14:15:35+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "Exchange-Traded Funds, Equity Futures Mixed Pre-Bell Wednesday as Investors Reassess AI Stocks",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-140305948.html?.tsrc=rss",
-   "time": "2026-12-02T14:03:05+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "Can You Wait Years For Nvidia To Recover?",
-   "link": "https://www.trefis.com/stock/nvda/articles/630387/can-you-wait-years-for-nvidia-to-recover/2026-12-02?.tsrc=rss",
-   "time": "2026-12-02T13:33:54+00:00",
    "tags": []
   }
  ],
