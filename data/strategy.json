@@ -1,14 +1,19 @@
 {
- "tested": "2026-11-28",
- "name": "Nasdaq 100 index fund (QQQ)",
+ "tested": "2026-12-04",
+ "name": "Nasdaq 100 with a volatility target (up to 3x)",
  "rules": [
-  "All the money in one fund: the Invesco QQQ Trust, which holds the 100 biggest non-financial companies on the Nasdaq.",
-  "No stock picking and no timing. The only trades reinvest spare cash.",
-  "Chosen on 2026-11-28 after testing 10 fund strategies (sector rotation, trend rules, factor rotation, global momentum) year by year from 2011. All of them did worse than simply holding an index."
+  "Once a week, measure how much the Nasdaq 100 (QQQ) swung over the last 63 trading days, as a yearly figure.",
+  "Hold 30% divided by that swing in Nasdaq 100 exposure, never more than 3x. If QQQ swung 15%, that is 2x; if it swung 40%, 0.75x.",
+  "Above 1x it borrows through the 2x (QLD) and 3x (TQQQ) Nasdaq 100 funds; below 1x the rest sits in Treasury bills (SGOV).",
+  "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002."
  ],
  "cols": [
   [
    "new",
+   "Vol target (up to 3x)"
+  ],
+  [
+   "qqq",
    "Nasdaq 100 (QQQ)"
   ],
   [
@@ -19,168 +24,199 @@
  "years": [
   {
    "year": 2000,
-   "new": -36.1,
+   "new": -23.9,
+   "qqq": -36.1,
    "spy": -9.7
   },
   {
    "year": 2001,
-   "new": -33.3,
+   "new": -15.9,
+   "qqq": -33.3,
    "spy": -11.8
   },
   {
    "year": 2002,
-   "new": -37.4,
+   "new": -28.8,
+   "qqq": -37.4,
    "spy": -21.6
   },
   {
    "year": 2003,
-   "new": 49.7,
+   "new": 55.7,
+   "qqq": 49.7,
    "spy": 28.2
   },
   {
    "year": 2004,
-   "new": 10.5,
+   "new": 13.0,
+   "qqq": 10.5,
    "spy": 10.7
   },
   {
    "year": 2005,
-   "new": 1.6,
+   "new": -5.1,
+   "qqq": 1.6,
    "spy": 4.8
   },
   {
    "year": 2006,
-   "new": 7.1,
+   "new": 0.2,
+   "qqq": 7.1,
    "spy": 15.8
   },
   {
    "year": 2007,
-   "new": 19.0,
+   "new": 27.5,
+   "qqq": 19.0,
    "spy": 5.1
   },
   {
    "year": 2008,
-   "new": -41.7,
+   "new": -42.0,
+   "qqq": -41.7,
    "spy": -36.8
   },
   {
    "year": 2009,
-   "new": 54.7,
+   "new": 69.2,
+   "qqq": 54.7,
    "spy": 26.4
   },
   {
    "year": 2010,
-   "new": 20.1,
+   "new": 27.5,
+   "qqq": 20.1,
    "spy": 15.1
   },
   {
    "year": 2011,
-   "new": 3.5,
+   "new": -3.7,
+   "qqq": 3.5,
    "spy": 1.9
   },
   {
    "year": 2012,
-   "new": 18.1,
+   "new": 12.7,
+   "qqq": 18.1,
    "spy": 16.0
   },
   {
    "year": 2013,
-   "new": 36.6,
+   "new": 94.1,
+   "qqq": 36.6,
    "spy": 32.3
   },
   {
    "year": 2014,
-   "new": 19.2,
+   "new": 33.6,
+   "qqq": 19.2,
    "spy": 13.5
   },
   {
    "year": 2015,
-   "new": 9.4,
+   "new": 6.4,
+   "qqq": 9.4,
    "spy": 1.2
   },
   {
    "year": 2016,
-   "new": 7.1,
+   "new": 2.5,
+   "qqq": 7.1,
    "spy": 12.0
   },
   {
    "year": 2017,
-   "new": 32.7,
+   "new": 102.3,
+   "qqq": 32.7,
    "spy": 21.7
   },
   {
    "year": 2018,
-   "new": -0.1,
+   "new": -3.0,
+   "qqq": -0.1,
    "spy": -4.6
   },
   {
    "year": 2019,
-   "new": 39.0,
+   "new": 49.4,
+   "qqq": 39.0,
    "spy": 31.2
   },
   {
    "year": 2020,
-   "new": 48.4,
+   "new": 31.0,
+   "qqq": 48.4,
    "spy": 18.3
   },
   {
    "year": 2021,
-   "new": 27.4,
+   "new": 41.9,
+   "qqq": 27.4,
    "spy": 28.7
   },
   {
    "year": 2022,
-   "new": -32.6,
+   "new": -37.7,
+   "qqq": -32.6,
    "spy": -18.2
   },
   {
    "year": 2023,
-   "new": 54.9,
+   "new": 75.9,
+   "qqq": 54.9,
    "spy": 26.2
   },
   {
    "year": 2024,
-   "new": 25.6,
+   "new": 35.1,
+   "qqq": 25.6,
    "spy": 24.9
   },
   {
    "year": 2025,
-   "new": 20.8,
+   "new": 11.7,
+   "qqq": 20.8,
    "spy": 17.7
   },
   {
    "year": 2026,
-   "new": 6.3,
+   "new": 0.5,
+   "qqq": 6.9,
    "spy": 7.6,
    "partial": true
   }
  ],
  "summary": [
   {
-   "label": "2011 to now, per year",
-   "new": 17.8,
-   "spy": 13.6
+   "label": "2003 to now, per year",
+   "new": 19.7,
+   "qqq": 15.6,
+   "spy": 11.2
   },
   {
    "label": "1999 to now, per year",
-   "new": 10.2,
+   "new": 16.0,
+   "qqq": 10.3,
    "spy": 8.3
   },
   {
-   "label": "2000 to 2010, per year",
-   "new": -4.6,
-   "spy": 0.4
+   "label": "2000 to 2002, per year",
+   "new": -23.1,
+   "qqq": -35.8,
+   "spy": -14.6
   },
   {
    "label": "Worst drop since 1999",
-   "new": -83.0,
+   "new": -65.0,
+   "qqq": -83.0,
    "spy": -55.2
   }
  ],
- "takeaway": "Since 2000 the Nasdaq 100 beat the S&P 500 in 16 of 27 years and earned about 2 points a year more since 1999, but it swings much harder: it lost 83% from 2000 to 2002 and lost money over the whole decade to 2010. Its strong run since 2011 came from big tech, which may not repeat.",
+ "takeaway": "Since 2003 it earned about 4 points a year more than QQQ, but it beat QQQ in only 12 of 24 years. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would still hurt.",
  "caveats": [
-  "Picking this fund is itself a choice made after seeing how well big tech did since 2011.",
-  "It is concentrated: a handful of the largest companies make up much of the fund.",
-  "Returns are with dividends reinvested and before taxes. The fund's own fee (0.20% a year) is already in its price.",
+  "The 2000 to 2026 figures are a model: QQQ's daily returns times the exposure, minus borrowing cost (T-bill rate + 0.5%), the 2x and 3x funds' 0.95% fee and 0.1% per dollar traded. The model matches the real QLD and TQQQ within 0.2% a year.",
+  "The settings were picked with hindsight on this same record, so expect less in the future.",
+  "Leveraged funds reset every day and lose ground in choppy markets.",
   "Past returns do not predict future ones."
  ]
 }

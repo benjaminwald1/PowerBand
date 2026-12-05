@@ -2,7 +2,7 @@
 Data: ~/clones/PowerBand/.local/learn/lev (QQQ, SPY, 13-week T-bill rate ^IRX, real QLD and TQQQ) since 1999.
 Leveraged exposure is rebuilt from QQQ's daily returns: L x QQQ - (L-1) x (T-bill + SPREAD) - FEE, reset daily,
 which is how QLD (2x) and TQQQ (3x) work. check() compares that model with the real funds.
-Usage: python3 scripts/research/leverage.py [check|walk|stress]"""
+Usage: python3 scripts/research/leverage.py [check|walk|page]   (page writes data/strategy.json for the live strategy)"""
 import json, math, os, statistics, sys
 D = os.path.expanduser("~/clones/PowerBand/.local/learn/lev")
 P = {t: json.load(open(os.path.join(D, t + ".json"))) for t in ("QQQ", "SPY", "IRX", "QLD", "TQQQ")}
@@ -63,6 +63,31 @@ if __name__ == "__main__":
             m = run(const(L))
             print(f"{t}: real {((real[-1] / real[0]) ** (252 / (b - a - 1)) - 1) * 100:.1f}%/yr, model {stats(m, a, b)['cagr'] * 100:.1f}%/yr since {dates[a]}")
         sys.exit()
+    if mode == "page":   # the live strategy (scripts/exposure.py): 30% target, up to 3x, 63-day swing, weekly
+        cv = {"new": run(voltarget(0.30, 3, 63), 5), "qqq": run(const(1))}
+        cv["spy"] = [1.0]
+        for i in range(1, len(dates)): cv["spy"].append(cv["spy"][-1] * (1 + rs[i]))
+        r1 = lambda x: round(x * 100, 1)
+        years = []
+        for Y in range(2000, int(dates[-1][:4]) + 1):
+            I = [i for i, x in enumerate(dates) if x[:4] == str(Y)]
+            years.append({"year": Y, **{k: r1(c[I[-1]] / c[I[0] - 1] - 1) for k, c in cv.items()}, **({"partial": True} if Y == int(dates[-1][:4]) else {})})
+        span = lambda lab, a, b: {"label": lab, **{k: r1(stats(c, idx(a) - 1, idx(b) if b else len(dates))["cagr"]) for k, c in cv.items()}}
+        beat = sum(y["new"] > y["qqq"] for y in years if y["year"] >= 2003)
+        json.dump({"tested": dates[-1], "name": "Nasdaq 100 with a volatility target (up to 3x)",
+            "rules": ["Once a week, measure how much the Nasdaq 100 (QQQ) swung over the last 63 trading days, as a yearly figure.",
+                      "Hold 30% divided by that swing in Nasdaq 100 exposure, never more than 3x. If QQQ swung 15%, that is 2x; if it swung 40%, 0.75x.",
+                      "Above 1x it borrows through the 2x (QLD) and 3x (TQQQ) Nasdaq 100 funds; below 1x the rest sits in Treasury bills (SGOV).",
+                      "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002."],
+            "cols": [["new", "Vol target (up to 3x)"], ["qqq", "Nasdaq 100 (QQQ)"], ["spy", "S&P 500"]], "years": years,
+            "summary": [span("2003 to now, per year", "2003-01-02", None), span("1999 to now, per year", "1999-03-11", None), span("2000 to 2002, per year", "2000-01-03", "2003-01-02"),
+                        {"label": "Worst drop since 1999", **{k: r1(stats(c, 1, len(dates))["dd"]) for k, c in cv.items()}}],
+            "takeaway": f"Since 2003 it earned about 4 points a year more than QQQ, but it beat QQQ in only {beat} of {len(years) - 3} years. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would still hurt.",
+            "caveats": ["The 2000 to 2026 figures are a model: QQQ's daily returns times the exposure, minus borrowing cost (T-bill rate + 0.5%), the 2x and 3x funds' 0.95% fee and 0.1% per dollar traded. The model matches the real QLD and TQQQ within 0.2% a year.",
+                        "The settings were picked with hindsight on this same record, so expect less in the future.",
+                        "Leveraged funds reset every day and lose ground in choppy markets.",
+                        "Past returns do not predict future ones."]}, open(os.path.join(os.path.dirname(D), "..", "..", "data", "strategy.json"), "w"), indent=1)
+        sys.exit("wrote data/strategy.json")
     FAM = {
         "QQQ (now)": {"1x": const(1)},
         "S&P 500": {"spy": None},

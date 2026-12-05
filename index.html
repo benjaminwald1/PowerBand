@@ -24,7 +24,7 @@
   </section>
   <section class="hero">
     <h1>Today's plan: what the skills would do</h1>
-    <p class="lead">One index fund, the Nasdaq 100 (QQQ), holds all the money. Open-source skills size the trade to the budget, check it against risk rules, track the account every day and compare it with the S&amp;P 500. On this page you can see all of it. <b>Nothing is ever placed.</b></p>
+    <p class="lead">The account tracks the Nasdaq 100 with a volatility target: each week it holds more of the index when markets are calm (up to 3&times;, through 2&times; and 3&times; funds) and less when they are rough, with the rest in Treasury bills. Open-source skills size the trade to the budget, check it against risk rules, track the account every day and compare it with the S&amp;P 500. On this page you can see all of it. <b>Nothing is ever placed.</b></p>
     <p class="status" id="status"></p>
   </section>
 
@@ -52,7 +52,7 @@
   <section class="panel" id="strategy"><h2>The strategy</h2>
     <ul class="notes" id="srules"></ul>
     <h2 class="sub">How it did in past years</h2>
-    <p class="fine top0">Real past returns of the fund with dividends reinvested, not this account's results.</p>
+    <p class="fine top0">A model built from QQQ's real daily returns, with borrowing costs, fund fees and trading costs taken out. Not this account's results.</p>
     <div class="tablewrap"><table id="syears"><thead><tr><th>Year</th></tr></thead><tbody></tbody></table></div>
     <p class="fine" id="stake"></p>
     <details class="inner"><summary>Why this result is weaker than it looks</summary><ul class="notes" id="scav"></ul></details>
@@ -119,9 +119,9 @@
       <ul class="notes">
         <li>No order goes anywhere. The pipeline ends at a proposal.</li>
         <li>Paper trading only. A live account would need three separate yeses: the risk check, a typed yes for each order, and the broker's own approval card.</li>
-        <li>Fully invested in one index fund (QQQ), no cash buffer. The account restarted with $10,000 on 2026-11-28; the earlier accounts are kept in the site's git history.</li>
+        <li>Up to 3&times; exposure through the 2&times; (QLD) and 3&times; (TQQQ) Nasdaq 100 funds. These never borrow on the account itself, so it cannot owe more than it has, but they can lose most of their value in a crash. The account restarted with $10,000 on 2026-11-28 and switched to this rule on 2026-12-05; the earlier accounts are kept in the site's git history.</li>
         <li id="srcnote"></li>
-        <li>An index fund spreads the money over 100 companies, but the biggest few make up a large share of it.</li>
+        <li>The Nasdaq 100 spreads the money over 100 companies, but the biggest few make up a large share of it.</li>
       </ul></div>
   </section>
 </main>
