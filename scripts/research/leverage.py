@@ -1,0 +1,101 @@
+"""Round 4 (2026-12-05): can leverage on the Nasdaq 100 earn much more, and at what risk?
+Data: ~/clones/PowerBand/.local/learn/lev (QQQ, SPY, 13-week T-bill rate ^IRX, real QLD and TQQQ) since 1999.
+Leveraged exposure is rebuilt from QQQ's daily returns: L x QQQ - (L-1) x (T-bill + SPREAD) - FEE, reset daily,
+which is how QLD (2x) and TQQQ (3x) work. check() compares that model with the real funds.
+Usage: python3 scripts/research/leverage.py [check|walk|stress]"""
+import json, math, os, statistics, sys
+D = os.path.expanduser("~/clones/PowerBand/.local/learn/lev")
+P = {t: json.load(open(os.path.join(D, t + ".json"))) for t in ("QQQ", "SPY", "IRX", "QLD", "TQQQ")}
+dates = [d for d in sorted(P["QQQ"]) if d in P["SPY"]]
+def fill(t):
+    last, out = None, []
+    for d in dates: last = P[t].get(d, last); out.append(last)
+    return out
+Q, S, IRX = fill("QQQ"), fill("SPY"), fill("IRX")
+rq = [0.0] + [Q[i] / Q[i - 1] - 1 for i in range(1, len(Q))]
+rs = [0.0] + [S[i] / S[i - 1] - 1 for i in range(1, len(S))]
+rf = [(x or 0) / 100 / 252 for x in IRX]   # daily T-bill return
+FEE, SPREAD, COST = 0.0095 / 252, 0.005 / 252, 0.001   # fund fee 0.95%/yr, borrowing 0.5%/yr above T-bills, 0.1% per dollar traded
+
+def lev_day(L, i): return L * rq[i] - (L - 1) * (rf[i] + SPREAD) - (FEE if L > 1 else 0) if L >= 1 else L * rq[i] + (1 - L) * rf[i]
+
+def run(exposure, every=1):
+    """exposure(i) -> how many dollars of QQQ per $1 (0..3), decided with data up to the close of day i-1."""
+    eq, v, e = [1.0], 1.0, None
+    for i in range(1, len(dates)):
+        if e is None or i % every == 0:
+            ne = exposure(i - 1)
+            if e is not None: v *= 1 - abs(ne - e) * COST
+            e = ne
+        v *= 1 + lev_day(e, i); eq.append(v)
+        if v <= 0: eq += [0.0] * (len(dates) - len(eq)); break
+    return eq
+
+def vol(i, n): return statistics.pstdev(rq[i - n + 1:i + 1]) * math.sqrt(252) if i >= n else None
+def ma(i, n): return statistics.mean(Q[i - n + 1:i + 1]) if i >= n else None
+const = lambda L: (lambda i: L)
+def voltarget(target, maxL, n):
+    def e(i):
+        v = vol(i, n)
+        return 1.0 if v is None else max(0.0, min(maxL, target / v))
+    return e
+def trendlev(L, n, off):
+    def e(i):
+        m = ma(i, n)
+        return 1.0 if m is None else (L if Q[i] >= m else off)
+    return e
+
+def stats(eq, a, b):
+    seg = eq[a:b]
+    if seg[0] <= 0: return {"cagr": -1, "dd": -1, "ret": -1}
+    yrs = (b - a - 1) / 252; tot = seg[-1] / seg[0]
+    peak, dd = seg[0], 0
+    for x in seg: peak = max(peak, x); dd = min(dd, x / peak - 1 if peak > 0 else -1)
+    return {"cagr": (tot ** (1 / yrs) - 1) if tot > 0 else -1, "dd": dd, "ret": tot - 1}
+idx = lambda d: next(i for i, x in enumerate(dates) if x >= d)
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "walk"
+    if mode == "check":   # does the model match the real QLD and TQQQ?
+        for t, L in (("QLD", 2), ("TQQQ", 3)):
+            a = idx(min(P[t])) + 1; b = len(dates)
+            real = [P[t].get(d) for d in dates[a:b]]
+            m = run(const(L))
+            print(f"{t}: real {((real[-1] / real[0]) ** (252 / (b - a - 1)) - 1) * 100:.1f}%/yr, model {stats(m, a, b)['cagr'] * 100:.1f}%/yr since {dates[a]}")
+        sys.exit()
+    FAM = {
+        "QQQ (now)": {"1x": const(1)},
+        "S&P 500": {"spy": None},
+        "Constant leverage": {f"{L}x": const(L) for L in (1.5, 2, 3)},
+        "Volatility target": {f"t{t}/max{m}/{n}d": voltarget(t, m, n) for t in (0.15, 0.20, 0.25, 0.30) for m in (1.5, 2, 3) for n in (21, 63)},
+        "Trend + leverage": {f"{L}x/ma{n}/off{o}": trendlev(L, n, o) for L in (1.5, 2, 3) for n in (100, 200) for o in (0, 1)},
+    }
+    spy_eq = [1.0]
+    for i in range(1, len(dates)): spy_eq.append(spy_eq[-1] * (1 + rs[i]))
+    curves = {}
+    for f, d in FAM.items():
+        for k, fn in d.items():
+            curves[(f, k)] = spy_eq if fn is None else run(fn, every=5 if f != "Constant leverage" and f != "QQQ (now)" else 1)
+    yr = lambda y: [i for i, x in enumerate(dates) if x[:4] == str(y)]
+    Y0 = int(sys.argv[2]) if len(sys.argv) > 2 else 2003
+    YEARS = list(range(Y0, int(dates[-1][:4]) + 1))
+    def walk(keys):
+        chain, rows, eqo = 1.0, [], [1.0]
+        for Y in YEARS:
+            te = yr(Y); tr = [i for i, x in enumerate(dates) if str(Y - 4) <= x[:4] < str(Y)]
+            best = max(keys, key=lambda k: stats(curves[k], tr[0], tr[-1] + 1)["cagr"])
+            c = curves[best]; r = stats(c, te[0] - 1, te[-1] + 1)["ret"]; chain *= 1 + r; rows.append((Y, best[1], round(r * 100, 1)))
+            for j in te: eqo.append(eqo[-1] * (c[j] / c[j - 1] if c[j - 1] > 0 else 0))
+        n = sum(len(yr(Y)) for Y in YEARS) / 252; peak, dd = 1, 0
+        for v in eqo: peak = max(peak, v); dd = min(dd, v / peak - 1 if peak > 0 else -1)
+        return {"cagr": round(((chain ** (1 / n)) - 1) * 100 if chain > 0 else -100, 1), "dd": round(dd * 100, 1), "worst": min(rows, key=lambda r: r[2]), "years": rows, "end": chain}
+    res = {f: walk([(f, k) for k in d]) for f, d in FAM.items()}
+    print(f"Walk-forward {Y0} to now (settings picked each year on the 4 years before; $10,000 grows to):")
+    for f, o in sorted(res.items(), key=lambda x: -x[1]["cagr"]):
+        print(f'  {o["cagr"]:6.1f}%/yr  worst drop {o["dd"]:6.1f}%  worst year {o["worst"][0]} {o["worst"][2]:+.1f}%  ${10000 * o["end"]:>12,.0f}  {f}')
+        if "-v" in sys.argv: print("      " + "  ".join(f"{y}:{p}[{b}]" for y, b, p in o["years"]))
+    print("\nEvery fixed setting, whole record 1999-now, including the dot-com crash (hindsight, for context):")
+    a = 1
+    for k, c in sorted(curves.items(), key=lambda x: -stats(x[1], a, len(dates))["cagr"])[:12]:
+        s = stats(c, a, len(dates)); s0 = stats(c, a, idx("2003-01-02"))
+        print(f'  {s["cagr"]*100:6.1f}%/yr  worst drop {s["dd"]*100:6.1f}%  1999-2002 {s0["ret"]*100:+6.1f}%  {k[0]} [{k[1]}]')
