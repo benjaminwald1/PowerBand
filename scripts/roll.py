@@ -7,18 +7,20 @@
     Otherwise only top each stock up toward its target with cash above the buffer. No sells on price.
 Shares are tracked in FIFO tax lots; each sell records its cost basis, gain and short or long term.
 State lives in data/ledger.json. Safe to re-run: a day already rolled is skipped."""
-import json, math, sys, time, datetime, urllib.request
+import json, math, sys, time, datetime, urllib.parse, urllib.request
 LG = json.load(open("data/ledger.json")); plan = json.load(open("data/plan.json"))
 rows = {r["ticker"]: r["target_pct"] / 100 for r in plan["portfolios"][0]["rebalance"]["rows"]}
 buffer = plan["portfolios"][0]["cash_buffer_pct"] / 100
 MIN = 5   # smallest order worth placing, dollars
 LG.setdefault("lots", []); LG.setdefault("sells", [])
 tickers = sorted(set(rows) | set(LG["positions"]))   # include stocks still held that a new filing dropped, so they can be sold
+BENCH = LG["bench"]["symbol"]
+restart = any(o.get("why") == "new start" for o in LG["pending"])   # a fresh account: start the index comparison at its first buy
 bars = {}
-for t in tickers:
+for t in tickers + ([BENCH] if restart else []):
     for host in ("query1", "query2"):
         try:
-            r = urllib.request.Request(f"https://{host}.finance.yahoo.com/v8/finance/chart/{t}?range=1mo&interval=1d",
+            r = urllib.request.Request(f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(t)}?range=1mo&interval=1d",
                                        headers={"User-Agent": "Mozilla/5.0"})
             d = json.load(urllib.request.urlopen(r, timeout=20))["chart"]["result"][0]
             off = d["meta"].get("gmtoffset", -18000); q = d["indicators"]["quote"][0]
@@ -67,6 +69,8 @@ for d in todo:
     for o in buys:
         dollars = math.floor(o["dollars"] * k * 100) / 100   # round down so cash never dips below zero
         if dollars >= 1: buy(o["ticker"], dollars, bars[o["ticker"]][d][0], d)
+    if restart and buys:   # same moment for both: the account's first fill and the index, at this open
+        LG["bench"].update(start=round(bars[BENCH][d][0], 4), start_date=d); restart = False
     LG["pending"] = []
     val = {t: h["shares"] * bars[t][d][1] for t, h in LG["positions"].items()}   # 2) mark to the close
     equity = LG["cash"] + sum(val.values())
