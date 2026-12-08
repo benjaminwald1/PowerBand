@@ -1,10 +1,10 @@
 {
- "version": "vt-2026-W49",
- "as_of": "2026-12-04",
+ "version": "vt-2026-W50",
+ "as_of": "2026-12-07",
  "source": "Nasdaq 100 with a volatility target: 0.96x exposure this week",
- "method": "Each week, aim for 30% yearly swings: exposure = 30% / QQQ's last-63-day swing (31.2%), capped at 3x. Above 1x it borrows through the 2x and 3x Nasdaq 100 funds; below 1x the rest sits in Treasury bills.",
- "exposure": 0.96,
- "vol_pct": 31.2,
+ "method": "Each week, aim for 30% yearly swings: exposure = 30% / QQQ's last-63-day swing (31.4%), capped at 3x. Above 1x it borrows through the 2x and 3x Nasdaq 100 funds; below 1x the rest sits in Treasury bills.",
+ "exposure": 0.956,
+ "vol_pct": 31.4,
  "target_vol_pct": 30.0,
  "max_exposure": 3.0,
  "lookback_days": 63,
@@ -12,12 +12,12 @@
   {
    "ticker": "QQQ",
    "name": "Invesco QQQ Trust (Nasdaq 100)",
-   "weight": 96.0
+   "weight": 95.6
   },
   {
    "ticker": "SGOV",
    "name": "iShares 0-3 Month Treasury Bond ETF (cash)",
-   "weight": 4.0
+   "weight": 4.4
   }
  ],
  "caveats": [
