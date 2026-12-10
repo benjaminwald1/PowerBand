@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T06:02:25+00:00",
+ "generated": "2026-12-10T09:55:34+00:00",
  "source": "Nasdaq 100 with a volatility target: 0.96x exposure this week",
  "as_of_13f": "2026-12-07",
  "targets_version": "vt-2026-W50",
@@ -26,8 +26,8 @@
      "ticker": "QQQ",
      "name": "Invesco QQQ Trust (Nasdaq 100)",
      "dollars": 9560.0,
-     "price": 649.73,
-     "shares": 14.7138,
+     "price": 653.69,
+     "shares": 14.6247,
      "weight": 95.6,
      "capped": false,
      "verdict": "PASS",
@@ -55,12 +55,12 @@
      {
       "ticker": "QQQ",
       "shares": 14.6853,
-      "price": 649.73,
-      "value": 9541.48,
-      "current_pct": 95.59,
+      "price": 653.69,
+      "value": 9599.63,
+      "current_pct": 95.62,
       "target_pct": 95.6,
-      "drift": -0.01,
-      "target_usd": 9542.38,
+      "drift": 0.02,
+      "target_usd": 9597.97,
       "tracked": true,
       "action": "hold"
      },
@@ -69,10 +69,10 @@
       "shares": 4.3794,
       "price": 100.49,
       "value": 440.09,
-      "current_pct": 4.41,
+      "current_pct": 4.38,
       "target_pct": 4.4,
-      "drift": 0.01,
-      "target_usd": 439.19,
+      "drift": -0.02,
+      "target_usd": 441.75,
       "tracked": true,
       "action": "hold"
      }
@@ -88,26 +88,26 @@
      {
       "ticker": "QQQ",
       "id": "QQQ-1",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "shares": 14.6853,
       "cost": 9560.0,
-      "price": 649.73,
-      "value": 9541.48,
-      "gain": -18.52,
+      "price": 653.69,
+      "value": 9599.63,
+      "gain": 39.63,
       "term": "short",
-      "long_term_on": "2027-12-10"
+      "long_term_on": "2027-12-11"
      },
      {
       "ticker": "SGOV",
       "id": "SGOV-1",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "shares": 4.3794,
       "cost": 440.0,
       "price": 100.49,
       "value": 440.09,
       "gain": 0.09,
       "term": "short",
-      "long_term_on": "2027-12-10"
+      "long_term_on": "2027-12-11"
      }
     ],
     "positions": [
@@ -115,11 +115,11 @@
       "ticker": "QQQ",
       "shares": 14.6853,
       "cost": 9560.0,
-      "value": 9541.48,
-      "short": -18.52,
+      "value": 9599.63,
+      "short": 39.63,
       "long": 0.0,
-      "gain": -18.52,
-      "pct": -0.19
+      "gain": 39.63,
+      "pct": 0.41
      },
      {
       "ticker": "SGOV",
@@ -143,12 +143,12 @@
   }
  ],
  "prices": {
-  "QQQ": 649.73,
+  "QQQ": 653.69,
   "SGOV": 100.49
  },
- "prices_as_of": "2026-12-09T06:02:26Z",
- "market": "New York 2026-12-09 01:02 (Wednesday): NYSE closed, before the open. Today's session: 09:30 to 16:00. Next open: 2026-12-09 09:30 New York.",
- "next_open": "2026-12-09 09:30 New York",
+ "prices_as_of": "2026-12-10T09:55:34Z",
+ "market": "New York 2026-12-10 04:55 (Thursday): NYSE closed, before the open. Today's session: 09:30 to 16:00. Next open: 2026-12-10 09:30 New York.",
+ "next_open": "2026-12-10 09:30 New York",
  "market_open_now": false,
  "entry": {
   "QQQ": 650.99,
@@ -160,11 +160,11 @@
  "outlook": {
   "horizon_days": 252,
   "portfolio": {
-   "vol_pct": 22.7,
-   "low": 8093.54,
-   "high": 14499.36,
+   "vol_pct": 22.8,
+   "low": 8093.12,
+   "high": 14500.1,
    "invested": 10000.0,
-   "last_year_pct": 3.8
+   "last_year_pct": 4.0
   },
   "stocks": [
    {
@@ -194,12 +194,12 @@
     },
     "ticker": "QQQ",
     "vol_pct": 23.8,
-    "last_year_pct": 3.9,
-    "entry": 655.7899780273438,
+    "last_year_pct": 4.2,
+    "entry": 655.7899780265482,
     "take_profit_price": 819.74,
     "stop_price": 557.42,
-    "low": 523.67,
-    "high": 963.74
+    "low": 523.64,
+    "high": 963.8
    },
    {
     "odds": {
@@ -229,11 +229,11 @@
     "ticker": "SGOV",
     "vol_pct": 1.0,
     "last_year_pct": 0.0,
-    "entry": 100.47,
-    "take_profit_price": 125.59,
-    "stop_price": 85.4,
-    "low": 107.44,
-    "high": 110.26
+    "entry": 100.48999786376952,
+    "take_profit_price": 125.61,
+    "stop_price": 85.42,
+    "low": 107.46,
+    "high": 110.28
    }
   ],
   "rules": {
@@ -258,6 +258,62 @@
  "auto_exit": false,
  "analyst": [],
  "news": [
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Exchange-Traded Funds Mixed as US Equities Fall After Midday",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-mixed-us-180918769.html?.tsrc=rss",
+   "time": "2026-12-09T18:09:18+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "VIX Today: What Wall Street\u2019s Fear Gauge Is Telling Investors After the Opening Bell",
+   "link": "https://247wallst.com/investing/2026/12/09/vix-today-what-wall-streets-fear-gauge-is-telling-investors-after-the-opening-bell-2/?.tsrc=rss",
+   "time": "2026-12-09T15:44:07+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "SGOV",
+   "title": "A Couple With $750,000 Will Split It Into Three Buckets: Cash, Bonds and Dividend Payers. Here\u2019s the Monthly Paycheck Each Bucket Delivers",
+   "link": "https://247wallst.com/personal-finance/2026/12/09/a-couple-with-750000-will-split-it-into-three-buckets-cash-bonds-and-dividend-payers-heres-the-monthly-paycheck-each-bucket-delivers/?.tsrc=rss",
+   "time": "2026-12-09T14:52:38+00:00",
+   "tags": [
+    "capital"
+   ]
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Fed Expected to Hike Rates +25bps Today",
+   "link": "https://finance.yahoo.com/economy/policy/articles/fed-expected-hike-rates-25bps-142200963.html?.tsrc=rss",
+   "time": "2026-12-09T14:22:00+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Wednesday Ahead of Fed Policy Decision",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-142048229.html?.tsrc=rss",
+   "time": "2026-12-09T14:20:48+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "This Stock Market Is a Muddle. How to Profit Anyway.",
+   "link": "https://finance.yahoo.com/m/a18b4bba-b46d-3610-b38e-dd464caf61a4/this-stock-market-is-a.html?.tsrc=rss",
+   "time": "2026-12-09T10:30:00+00:00",
+   "tags": []
+  },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
@@ -330,60 +386,6 @@
    "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
    "link": "https://247wallst.com/investing/2026/12/08/sp-500-today-what-investors-need-to-know-before-the-stock-market-opens-3/?.tsrc=rss",
    "time": "2026-12-08T14:21:11+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Tuesday as Chip Stocks Rebound",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-141030673.html?.tsrc=rss",
-   "time": "2026-12-08T14:10:30+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "QQQ vs. SPY: Which ETF Could Turn $10,000 Into More by 2030?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/qqq-vs-spy-etf-could-133008539.html?.tsrc=rss",
-   "time": "2026-12-08T13:30:08+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "Meta Adds a Scam Alert to WhatsApp. Here\u2019s What Matters for Investors",
-   "link": "https://247wallst.com/investing/2026/12/08/meta-adds-a-scam-alert-to-whatsapp-heres-what-matters-for-investors/?.tsrc=rss",
-   "time": "2026-12-08T12:39:23+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "What Is Going On With Applied Materials Stock On Tuesday?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/going-applied-materials-stock-tuesday-114144626.html?.tsrc=rss",
-   "time": "2026-12-08T11:41:44+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "A Monthly Paycheck Is Good. QDTE Pays Weekly. Here\u2019s What a $200,000 Position Collected in November",
-   "link": "https://247wallst.com/investing/etf/2026/12/07/a-monthly-paycheck-is-good-qdte-pays-weekly-heres-what-a-200000-position-collected-in-november/?.tsrc=rss",
-   "time": "2026-12-07T21:33:31+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "Exchange-Traded Funds Lower as US Equities Decline After Midday",
-   "link": "https://finance.yahoo.com/markets/articles/exchange-traded-funds-lower-us-181714291.html?.tsrc=rss",
-   "time": "2026-12-07T18:17:14+00:00",
    "tags": []
   }
  ],

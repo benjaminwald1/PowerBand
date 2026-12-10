@@ -95,9 +95,14 @@
    "date": "2026-12-08",
    "equity": 9905.25,
    "cash": 0.0
+  },
+  {
+   "date": "2026-12-09",
+   "equity": 9962.99,
+   "cash": 0.0
   }
  ],
- "last_roll": "2026-12-08",
+ "last_roll": "2026-12-09",
  "note": "Paper money. Rolled daily by scripts/roll.py. Restarted with $10,000 on 2026-11-28 for the Nasdaq 100 strategy; the earlier account is in git history.",
  "bench": {
   "symbol": "^GSPC",
