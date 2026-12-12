@@ -24,28 +24,69 @@ async function analyse(fens, mode = 'fast') {
 }
 
 // ======================= Puzzles =======================
-const P = { board: null, p: null, g: null, k: 0, me: 'w', failed: false, settled: false, done: false, msg: null, ready: 0, busy: false, wrong: null };
+const P = { board: null, p: null, g: null, k: 0, me: 'w', misses: 0, hinted: false, settled: false, redo: false, done: false, msg: null, ready: 0, busy: false, wrong: null };
 const rating = () => Number(localStorage.getItem('puzzleRating') || 1200);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+// How a puzzle went, as a score for the rating: clean solve 1, solved on the 2nd try 1/2, 3rd try 1/4, later or with a hint 0.
+const scoreOf = (misses, hinted) => (hinted ? 0 : [1, 0.5, 0.25][misses] ?? 0);
+const TRIES = ['first try', 'second try', 'third try'];
+
+// Your chess.com rating sets where puzzles start, and when it moves, your puzzle rating moves half as far with it.
+// Uses your best current rating of rapid, blitz, bullet and daily (the username comes from the Games page).
+async function followChesscom() {
+  const user = (localStorage.getItem('user') || '').trim().toLowerCase();
+  if (!/^[a-z0-9_-]{2,40}$/.test(user)) return;
+  try {
+    const st = await (await fetch(`https://api.chess.com/pub/player/${user}/stats`)).json();
+    const now = Math.max(...['chess_rapid', 'chess_blitz', 'chess_bullet', 'chess_daily'].map(k => st[k]?.last?.rating || 0));
+    if (!now) return;
+    const was = load('chesscomRating', null);
+    if (localStorage.getItem('puzzleRating') == null || was?.user !== user) localStorage.setItem('puzzleRating', now);
+    else if (now !== was.rating) localStorage.setItem('puzzleRating', Math.round(rating() + (now - was.rating) / 2));
+    save('chesscomRating', { user, rating: now });
+  } catch { /* offline or no such player: keep the puzzle rating as it is */ }
+}
+
+// Where the next puzzle is aimed: your rating, pushed up after a run of clean solves and down after a run of misses.
+function target() {
+  const last = load('puzzleHistory', []).filter(h => !h.redo).slice(-6);
+  if (!last.length) return rating();
+  const avg = last.reduce((a, h) => a + h.score, 0) / last.length;
+  return Math.round(rating() + (avg - 0.5) * 300);
+}
+
+// Puzzles you didn't solve cleanly come back once, 8 puzzles later.
+function dueRedo() {
+  const q = load('puzzleRedo', []), n = load('puzzleHistory', []).length;
+  const i = q.findIndex(x => x.due <= n);
+  if (i < 0) return null;
+  const [x] = q.splice(i, 1); save('puzzleRedo', q);
+  return x.p;
+}
 
 export function openPuzzles() {
   if (!P.board) {
     P.board = new Board($('pzBoard'), (from, to) => puzzleMove(from, to));
     $('pzNext').onclick = () => nextPuzzle();
-    $('pzHint').onclick = () => { if (!P.p || P.done) return; settle(false); P.board.set({ arrows: [[P.p.moves[P.k], '#81b64c']] }); };
+    $('pzHint').onclick = () => { if (!P.p || P.done) return; P.hinted = true; P.board.set({ arrows: [[P.p.moves[P.k], '#81b64c']] }); };
     $('pzRetry').onclick = () => { if (P.p) startPuzzle(P.p, true); };
   }
-  if (!P.p) nextPuzzle(); else renderPuzzle();
+  if (!P.p) followChesscom().then(nextPuzzle); else renderPuzzle();
 }
 
 async function nextPuzzle() {
   if (P.busy) return;
+  if (P.p && !P.done && (P.misses || P.hinted)) settle(false);   // skipped after trying: counts as not solved
   P.busy = true; P.p = null;
+  const again = dueRedo();
+  if (again) { P.busy = false; return startPuzzle(again, false, true); }
   P.msg = { title: 'Finding a puzzle…', body: '', mood: 'neutral' };
   renderPuzzle();
   try {
     for (let tries = 0; ; tries++) {
       const user = localStorage.getItem('user') || '';
-      const r = await api.puzzle(rating(), user);
+      const r = await api.puzzle(target(), user);
       if (r.puzzle) { P.ready = r.ready; startPuzzle(r.puzzle); break; }
       P.msg = { title: 'Stockfish is making puzzles…', body: `It's scanning real games for positions with one winning move. The first ones take a minute or two; after that a stock is kept ready.${tries > 20 ? ' Still looking — this is slower while a game review is running.' : ''}`, mood: 'hmm' };
       renderPuzzle();
@@ -55,10 +96,11 @@ async function nextPuzzle() {
   } finally { P.busy = false; }
 }
 
-async function startPuzzle(p, again = false) {
-  Object.assign(P, { p, g: new Chess(p.fen), k: 0, done: false, wrong: null, ...(again ? {} : { failed: false, settled: false }) });
+async function startPuzzle(p, again = false, redo = false) {
+  Object.assign(P, { p, g: new Chess(p.fen), k: 0, done: false, wrong: null, ...(again ? {} : { misses: 0, hinted: false, settled: false, redo }) });
   P.me = P.g.turn() === 'w' ? 'b' : 'w';
-  P.msg = { title: `${P.me === 'w' ? 'White' : 'Black'} to move`, body: p.mate ? `Find mate in ${(p.mate + 1) / 2}.` : 'Find the best move.', mood: 'neutral' };
+  const goal = p.mate ? `Find mate in ${(p.mate + 1) / 2}.` : 'Find the best move.';
+  P.msg = { title: `${P.me === 'w' ? 'White' : 'Black'} to move`, body: P.redo && !again ? `You missed this one earlier. ${goal}` : goal, mood: 'neutral' };
   P.board.set({ fen: P.g.fen(), flipped: P.me === 'b', last: null, arrows: [], tint: null, badge: null, movable: null });
   renderPuzzle();
   await wait(600);
@@ -70,15 +112,21 @@ function opponent() {
   P.board.animate(m);
 }
 
-// The first slip (a wrong move or a hint) counts the puzzle as failed for the rating; a clean solve is a win.
-function settle(won) {
+// Settled once per puzzle, when it's solved (scored by tries and hints) or abandoned (score 0). The rating moves by
+// how the score compares with what was expected at your rating. A puzzle coming back for a second go doesn't count.
+function settle(solved) {
   if (P.settled) return;
   P.settled = true;
+  const score = solved ? scoreOf(P.misses, P.hinted) : 0;
+  const hist = load('puzzleHistory', []);
+  hist.push({ id: P.p.id, rating: P.p.rating, misses: P.misses, hinted: P.hinted, solved, score, redo: P.redo, t: Date.now() });
+  save('puzzleHistory', hist.slice(-500));
+  if (score < 1 && !P.redo) { const q = load('puzzleRedo', []); q.push({ p: P.p, due: hist.length + 8 }); save('puzzleRedo', q.slice(-50)); }
+  if (P.redo) return;
   const r = rating(), exp = 1 / (1 + 10 ** ((P.p.rating - r) / 400));
-  const nr = Math.round(r + 24 * ((won ? 1 : 0) - exp));
+  const nr = Math.round(r + 24 * (score - exp));
   localStorage.setItem('puzzleRating', nr);
   P.delta = nr - r;
-  if (!won) P.failed = true;
 }
 
 function puzzleMove(from, to) {
@@ -95,15 +143,18 @@ function puzzleMove(from, to) {
     P.board.animate(m);
     if (last) {
       P.done = true;
-      if (!P.failed) settle(true);
+      const first = !P.settled;
+      settle(true);
       playSound('win');
-      P.msg = { title: P.failed ? 'Solved' : 'Correct!', body: `${P.failed ? 'You got there.' : 'Clean solve.'} Puzzle rating ${P.p.rating}.`, mood: P.failed ? 'happy' : 'excited' };
+      const clean = !P.misses && !P.hinted;
+      const how = P.hinted ? 'Solved with a hint' : `Solved on the ${TRIES[P.misses] || `${P.misses + 1}th try`}`;
+      P.msg = { title: clean ? 'Correct!' : 'Solved', body: `${clean ? 'Clean solve, first try.' : how + '.'} Puzzle rating ${P.p.rating}.${P.redo && first ? " This one was a second go, so your rating didn't change." : ''}${!clean && !P.redo && first ? " It'll come back in a few puzzles." : ''}`, mood: clean ? 'excited' : 'happy' };
     } else {
       P.msg = { title: 'Best move!', body: 'Keep going.', mood: 'happy' };
       setTimeout(opponent, 450);
     }
   } else {
-    settle(false);
+    P.misses++;
     P.wrong = true;
     P.board.set({ fen: trial.fen(), last: m, tint: CLASSES.blunder.color, badge: { sq: to, color: CLASSES.blunder.color, html: CLASSES.blunder.sym }, movable: null, arrows: [] });
     P.board.animate(m);
@@ -117,7 +168,11 @@ function renderPuzzle() {
   const r = rating(), d = P.delta;
   $('pzRating').innerHTML = `${r}${d ? ` <small class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${d}</small>` : ''}`;
   $('pzCoach').innerHTML = P.msg ? bubble(esc(P.msg.title), esc(P.msg.body), P.msg.mood) : '';
-  $('pzInfo').innerHTML = P.p ? `Puzzle rating ${P.p.rating}${P.p.mate ? ' · mate' : ''} · from <a href="${esc(P.p.game)}" target="_blank" rel="noopener">a real game</a>${P.ready ? ` · ${P.ready} more ready` : ''}` : '';
+  const last = load('puzzleHistory', []).filter(h => !h.redo).slice(-20), clean = last.filter(h => h.score === 1).length;
+  const cc = load('chesscomRating', null);
+  $('pzInfo').innerHTML = (P.p ? `Puzzle rating ${P.p.rating}${P.p.mate ? ' · mate' : ''} · from <a href="${esc(P.p.game)}" target="_blank" rel="noopener">a real game</a>${P.ready ? ` · ${P.ready} more ready` : ''}` : '')
+    + (last.length ? `<br>First-try solves: ${clean} of your last ${last.length}` : '')
+    + (cc ? ` · follows your chess.com rating (${cc.rating})` : '<br>Load your games on the Games page and puzzles will start at your chess.com rating.');
   $('pzHint').disabled = $('pzRetry').disabled = !P.p || P.done;
   $('pzNext').textContent = P.done ? 'Next puzzle ›' : 'Skip ›';
   P.delta = 0;
