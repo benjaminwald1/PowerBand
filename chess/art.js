@@ -1,4 +1,4 @@
-// Original artwork for Second Look: move-label icons and the owl coach.
+// Original artwork for Plus: move-label icons and the owl coach.
 
 // ---------- Move-label icons (24×24, white glyph drawn on the label's colour) ----------
 const W = 'fill="#fff"';
