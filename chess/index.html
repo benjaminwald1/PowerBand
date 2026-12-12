@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look · Game Review</title>
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<nav class="sidebar">
+  <a class="brand" href="./"><img src="./logo.svg" alt=""><span>Second Look</span></a>
+  <a class="navItem" href="https://www.chess.com/play/online" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8.3v7.4l5.8-3.7z" fill="currentColor"/></svg><span>Play</span><svg class="ext" viewBox="0 0 12 12"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+    <a class="navItem" href="https://www.chess.com/lessons" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11v4.5c3 2.6 8 2.6 11 0V11M21.5 9v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Learn</span><svg class="ext" viewBox="0 0 12 12"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+  <a class="navItem" href="https://www.chess.com/watch" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 20.5h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 8.7v5.6l4.4-2.8z" fill="currentColor"/></svg><span>Watch</span><svg class="ext" viewBox="0 0 12 12"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+  <div class="navSep"></div>
+  <button class="navItem on" id="navGames"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Games</span></button>
+  <button class="navItem" id="navReview" disabled><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 15l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Review</span></button>
+  <button class="navItem" id="navPuzzles"><svg viewBox="0 0 24 24"><path d="M5 8h3.2a2.3 2.3 0 1 1 4.6 0H16v3.2a2.3 2.3 0 1 1 0 4.6V19H5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Puzzles</span></button>
+  <button class="navItem" id="navCoach"><svg viewBox="0 0 24 24"><path d="M4 18.5c0-3.6 3.6-5.5 8-5.5s8 1.9 8 5.5V20H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="7.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Coach</span></button>
+  <div class="navFill"></div>
+  <button class="navItem small" id="navSettings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Settings</span></button>
+  <button class="navItem small" id="navCollapse"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Collapse</span></button>
+</nav>
+<div class="settings" id="settings" hidden>
+  <h4>Pieces</h4>
+  <div class="setPieces" id="setPieces"></div>
+  <label class="setRow"><input type="checkbox" id="setSound"> Move sounds</label>
+</div>
+
+<main id="home">
+  <div class="archive">
+    <div class="archiveHead">
+      <h1>Games</h1>
+      <form id="userForm" class="toolbar">
+        <label class="search"><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="user" placeholder="Username" autocomplete="off" spellcheck="false" required></label>
+        <select id="mode" title="Analysis depth">
+          <option value="fast">Fast</option>
+          <option value="standard" selected>Standard</option>
+          <option value="deep">Deep</option>
+        </select>
+        <button class="primary small">Load</button>
+        <button type="button" class="ghost small" id="pgnToggle">Paste PGN</button>
+      </form>
+    </div>
+    <div class="pgnBox" id="pgnBox" hidden>
+      <textarea id="pgn" rows="5" placeholder="Paste a PGN here"></textarea>
+      <button id="pgnBtn" class="primary small">Review</button>
+    </div>
+    <div class="table">
+      <div class="thead"><span></span><span>Players</span><span>Result</span><span>Accuracy</span><span>Moves</span><span>Date</span><span></span></div>
+      <div id="games"></div>
+    </div>
+    <p class="fine">Finished games only. Engine help during a live game breaks chess.com's fair-play rules.</p>
+  </div>
+</main>
+
+<main id="review" class="stage" hidden>
+  <div class="boardCol">
+    <div class="player" id="pTop"></div>
+    <div class="boardWrap">
+      <div class="evalbar" id="evalbar"><div class="evalFill" id="evalFill"></div><span class="evalTxt" id="evalTxt"></span></div>
+      <div class="boardBox">
+        <div class="board" id="board"></div>
+        <svg class="arrows" id="arrows" viewBox="0 0 8 8"></svg>
+      </div>
+    </div>
+    <div class="player" id="pBottom"></div>
+  </div>
+
+  <aside class="panel">
+    <div class="panelHead"><img class="headIcon" src="./logo.svg" alt=""> Game Review</div>
+    <div class="tabs">
+      <button data-tab="report" class="on">Report</button>
+      <button data-tab="moves">Moves</button>
+      <button data-tab="retry">Retry mistakes</button>
+    </div>
+    <div id="progress" class="progress"><div class="bar"><div id="progFill"></div></div><span id="progTxt">Analyzing…</span></div>
+    <div class="tab" id="tab-report"></div>
+    <div class="tab" id="tab-moves" hidden>
+      <div class="coachRow"><div class="coachAvatar" id="coachFace"></div><div id="coach" class="bubble"></div></div>
+      <div class="coachActions" id="coachActions"></div>
+      <svg id="graph" class="graph" preserveAspectRatio="none"></svg>
+      <div id="movelist" class="movelist"></div>
+    </div>
+    <div class="tab" id="tab-retry" hidden></div>
+    <div class="startBar" id="startBar" hidden><button class="primary" id="startReview">Start Review</button></div>
+    <div class="nav">
+      <button id="first" title="Start (Home)">⏮</button>
+      <button id="prev" title="Back (←)">◀</button>
+      <button id="next" title="Forward (→)">▶</button>
+      <button id="last" title="End (End)">⏭</button>
+      <button id="flip" title="Flip board (F)">⇅</button>
+      <button id="snd" title="Sound on/off">🔊</button>
+      <button id="back" class="ghost">New game</button>
+    </div>
+  </aside>
+</main>
+
+<main id="puzzles" class="stage" hidden>
+  <div class="boardCol"><div class="player"></div><div class="boardWrap"><div id="pzBoard"></div></div><div class="player"></div></div>
+  <aside class="panel">
+    <div class="panelHead"><img class="headIcon" src="./logo.svg" alt=""> Puzzles</div>
+    <div class="tab">
+      <div class="pzRate"><span class="lab">Your puzzle rating</span><b id="pzRating"></b></div>
+      <div id="pzCoach"></div>
+      <p class="muted pzInfo" id="pzInfo"></p>
+      <div class="coachActions pzBtns"><button class="ghost" id="pzHint">Hint</button><button class="ghost" id="pzRetry">Restart</button><button class="primary" id="pzNext">Skip ›</button></div>
+      <p class="engineNote">Every puzzle is made by Stockfish from a real chess.com game: a position where, after the other side's mistake, exactly one move wins.</p>
+    </div>
+  </aside>
+</main>
+
+<main id="coachPage" class="stage" hidden>
+  <div class="boardCol"><div class="player"><span class="avatar b">S</span><span class="pname">Stockfish</span></div>
+    <div class="boardWrap"><div class="evalbar"><div class="evalFill" id="coEvalFill"></div><span class="evalTxt" id="coEvalTxt"></span></div><div id="coBoard"></div></div>
+    <div class="player"><span class="avatar w">Y</span><span class="pname">You</span><span class="coStatus" id="coStatus"></span></div></div>
+  <aside class="panel">
+    <div class="panelHead"><img class="headIcon" src="./logo.svg" alt=""> Coach</div>
+    <div class="coSetup">
+      <label>Play as <select id="coSide"><option value="w">White</option><option value="b">Black</option><option value="random">Random</option></select></label>
+      <label class="coStrength">Stockfish <input type="range" id="coElo" min="400" max="3000" step="100"> <b id="coEloTxt"></b></label>
+      <button class="primary small" id="coNew">New game</button>
+    </div>
+    <div class="tab coTab">
+      <div id="coCoach"></div>
+      <div class="coachActions"><button class="ghost" id="coHint">Hint</button><button class="ghost" id="coBack">Take back</button><button class="ghost" id="coReview">Review game</button></div>
+      <div class="movelist" id="coMoves"></div>
+    </div>
+  </aside>
+</main>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
