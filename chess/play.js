@@ -99,8 +99,7 @@ async function nextPuzzle() {
   renderPuzzle();
   try {
     for (let tries = 0; ; tries++) {
-      const user = localStorage.getItem('user') || '';
-      const r = await api.puzzle(target(), user);
+      const r = await api.puzzle(target());
       if (r.puzzle) { P.ready = r.ready; startPuzzle(r.puzzle); break; }
       P.msg = { title: 'Stockfish is making puzzles…', body: `It's scanning real games for positions with one winning move. The first ones take a minute or two; after that a stock is kept ready.${tries > 20 ? ' Still looking — this is slower while a game review is running.' : ''}`, mood: 'hmm' };
       renderPuzzle();

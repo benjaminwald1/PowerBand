@@ -140,11 +140,16 @@ export async function play(fen, elo) {
 }
 
 // ---------- Puzzles ----------
+// Two sets, both static files: puzzles.json (made by Stockfish on the Mac from chess.com games, republished as it
+// grows) and puzzles-lichess.json (a balanced sample of the Lichess puzzle database, rated by real players' results,
+// about 1,000 at each 200-point level from 400 to 2800). The one closest to the wanted rating that you haven't seen wins.
 let bank = null;
-export async function puzzle(rating, user) {
-  if (LOCAL) return (await fetch(`/api/puzzle?rating=${rating}&user=${encodeURIComponent(user)}`)).json();
-  bank ||= fetch(new URL('./puzzles.json', import.meta.url)).then(r => r.json());
-  const all = await bank, seen = new Set(JSON.parse(localStorage.getItem('puzzlesSeen') || '[]'));
+const set = f => fetch(new URL(f, import.meta.url)).then(r => (r.ok ? r.json() : [])).catch(() => []);
+export async function puzzle(rating) {
+  bank ||= Promise.all([set('./puzzles.json'), set('./puzzles-lichess.json')]).then(a => a.flat());
+  const all = await bank;
+  if (!all.length) return { pending: true };
+  const seen = new Set(JSON.parse(localStorage.getItem('puzzlesSeen') || '[]'));
   let left = all.filter(p => !seen.has(p.id));
   if (!left.length) { seen.clear(); left = all; }   // every puzzle done: start the set again
   const p = left.reduce((a, b) => (Math.abs(b.rating - rating) < Math.abs(a.rating - rating) ? b : a));
