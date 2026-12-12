@@ -104,6 +104,17 @@
     <div class="panelHead"><img class="headIcon" src="./logo.svg" alt=""> Puzzles</div>
     <div class="tab">
       <div class="pzRate"><span class="lab">Your puzzle rating</span><b id="pzRating"></b></div>
+      <label class="pzSort">Follow my chess.com
+        <select id="pzSort">
+          <option value="best">best rating</option>
+          <option value="rapid">rapid</option>
+          <option value="blitz">blitz</option>
+          <option value="bullet">bullet</option>
+          <option value="daily">daily</option>
+          <option value="tactics">puzzle rating</option>
+          <option value="average">average of my games</option>
+          <option value="off">nothing (my own rating)</option>
+        </select></label>
       <div id="pzCoach"></div>
       <p class="muted pzInfo" id="pzInfo"></p>
       <div class="coachActions pzBtns"><button class="ghost" id="pzHint">Hint</button><button class="ghost" id="pzRetry">Restart</button><button class="primary" id="pzNext">Skip ›</button></div>

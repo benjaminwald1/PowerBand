@@ -32,19 +32,31 @@ const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const scoreOf = (misses, hinted) => (hinted ? 0 : [1, 0.5, 0.25][misses] ?? 0);
 const TRIES = ['first try', 'second try', 'third try'];
 
-// Your chess.com rating sets where puzzles start, and when it moves, your puzzle rating moves half as far with it.
-// Uses your best current rating of rapid, blitz, bullet and daily (the username comes from the Games page).
+// Which chess.com rating your puzzles follow (picked on the Puzzles page). It sets where puzzles start, and when it
+// moves, your puzzle rating moves half as far with it. "tactics" is chess.com's own puzzle rating (its best);
+// "off" leaves your puzzle rating to your solves alone. The username comes from the Games page.
+const SORTS = {
+  rapid: st => st.chess_rapid?.last?.rating, blitz: st => st.chess_blitz?.last?.rating,
+  bullet: st => st.chess_bullet?.last?.rating, daily: st => st.chess_daily?.last?.rating,
+  tactics: st => st.tactics?.highest?.rating,
+};
+const GAMES = ['rapid', 'blitz', 'bullet', 'daily'];
+SORTS.best = st => Math.max(0, ...GAMES.map(k => SORTS[k](st) || 0)) || null;
+SORTS.average = st => { const r = GAMES.map(k => SORTS[k](st)).filter(Boolean); return r.length ? Math.round(r.reduce((a, b) => a + b) / r.length) : null; };
+const sort = () => localStorage.getItem('ratingSort') || 'best';
+
 async function followChesscom() {
-  const user = (localStorage.getItem('user') || '').trim().toLowerCase();
-  if (!/^[a-z0-9_-]{2,40}$/.test(user)) return;
+  const user = (localStorage.getItem('user') || '').trim().toLowerCase(), kind = sort();
+  if (kind === 'off' || !/^[a-z0-9_-]{2,40}$/.test(user)) return;
   try {
     const st = await (await fetch(`https://api.chess.com/pub/player/${user}/stats`)).json();
-    const now = Math.max(...['chess_rapid', 'chess_blitz', 'chess_bullet', 'chess_daily'].map(k => st[k]?.last?.rating || 0));
-    if (!now) return;
+    const now = SORTS[kind](st);
+    if (!now) { save('chesscomRating', { user, kind, rating: null }); return; }
     const was = load('chesscomRating', null);
-    if (localStorage.getItem('puzzleRating') == null || was?.user !== user) localStorage.setItem('puzzleRating', now);
+    // a new player or a newly picked rating: start from it; the same one moving: follow half the move
+    if (localStorage.getItem('puzzleRating') == null || was?.user !== user || was?.kind !== kind || !was?.rating) localStorage.setItem('puzzleRating', now);
     else if (now !== was.rating) localStorage.setItem('puzzleRating', Math.round(rating() + (now - was.rating) / 2));
-    save('chesscomRating', { user, rating: now });
+    save('chesscomRating', { user, kind, rating: now });
   } catch { /* offline or no such player: keep the puzzle rating as it is */ }
 }
 
@@ -71,6 +83,8 @@ export function openPuzzles() {
     $('pzNext').onclick = () => nextPuzzle();
     $('pzHint').onclick = () => { if (!P.p || P.done) return; P.hinted = true; P.board.set({ arrows: [[P.p.moves[P.k], '#81b64c']] }); };
     $('pzRetry').onclick = () => { if (P.p) startPuzzle(P.p, true); };
+    $('pzSort').value = sort();
+    $('pzSort').onchange = async () => { localStorage.setItem('ratingSort', $('pzSort').value); await followChesscom(); renderPuzzle(); };
   }
   if (!P.p) followChesscom().then(nextPuzzle); else renderPuzzle();
 }
@@ -172,7 +186,8 @@ function renderPuzzle() {
   const cc = load('chesscomRating', null);
   $('pzInfo').innerHTML = (P.p ? `Puzzle rating ${P.p.rating}${P.p.mate ? ' · mate' : ''} · from <a href="${esc(P.p.game)}" target="_blank" rel="noopener">a real game</a>${P.ready ? ` · ${P.ready} more ready` : ''}` : '')
     + (last.length ? `<br>First-try solves: ${clean} of your last ${last.length}` : '')
-    + (cc ? ` · follows your chess.com rating (${cc.rating})` : '<br>Load your games on the Games page and puzzles will start at your chess.com rating.');
+    + (sort() === 'off' ? '' : cc?.user && cc.kind === sort() ? (cc.rating ? ` · following your chess.com ${$('pzSort').selectedOptions[0].text} (${cc.rating})` : `<br>No chess.com ${$('pzSort').selectedOptions[0].text} yet for ${esc(cc.user)}: pick another.`)
+      : '<br>Load your games on the Games page and puzzles will start at your chess.com rating.');
   $('pzHint').disabled = $('pzRetry').disabled = !P.p || P.done;
   $('pzNext').textContent = P.done ? 'Next puzzle ›' : 'Skip ›';
   P.delta = 0;
