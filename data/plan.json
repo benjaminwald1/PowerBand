@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T09:35:54+00:00",
+ "generated": "2026-12-17T01:53:24+00:00",
  "source": "Nasdaq 100 with a volatility target: 0.93x exposure this week",
  "as_of_13f": "2026-12-15",
  "targets_version": "vt-2026-W51",
@@ -26,8 +26,8 @@
      "ticker": "QQQ",
      "name": "Invesco QQQ Trust (Nasdaq 100)",
      "dollars": 9340.0,
-     "price": 626.53,
-     "shares": 14.9075,
+     "price": 638.94,
+     "shares": 14.618,
      "weight": 93.4,
      "capped": false,
      "verdict": "PASS",
@@ -37,8 +37,8 @@
      "ticker": "SGOV",
      "name": "iShares 0-3 Month Treasury Bond ETF (cash)",
      "dollars": 660.0,
-     "price": 100.57,
-     "shares": 6.5626,
+     "price": 100.58,
+     "shares": 6.5619,
      "weight": 6.6,
      "capped": false,
      "verdict": "PASS",
@@ -55,24 +55,24 @@
      {
       "ticker": "QQQ",
       "shares": 14.3474,
-      "price": 626.53,
-      "value": 8989.08,
-      "current_pct": 93.15,
+      "price": 638.94,
+      "value": 9167.13,
+      "current_pct": 93.28,
       "target_pct": 93.4,
-      "drift": -0.25,
-      "target_usd": 9012.85,
+      "drift": -0.12,
+      "target_usd": 9179.21,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "SGOV",
       "shares": 6.5691,
-      "price": 100.57,
-      "value": 660.65,
-      "current_pct": 6.85,
+      "price": 100.58,
+      "value": 660.72,
+      "current_pct": 6.72,
       "target_pct": 6.6,
-      "drift": 0.25,
-      "target_usd": 636.88,
+      "drift": 0.12,
+      "target_usd": 648.64,
       "tracked": true,
       "action": "hold"
      }
@@ -83,20 +83,20 @@
     "candidates": [
      {
       "ticker": "QQQ",
-      "price": 626.53,
+      "price": 638.94,
       "shares": 14.3474,
       "lots": [
        "QQQ-1"
       ],
       "all_lots": true,
       "fifo_same": true,
-      "loss": -350.92,
-      "pct": -3.76,
-      "short": -350.92,
+      "loss": -172.87,
+      "pct": -1.85,
+      "short": -172.87,
       "long": 0.0,
       "wash": [],
       "disallowed": 0.0,
-      "rebuy_on_or_after": "2027-01-16"
+      "rebuy_on_or_after": "2027-01-17"
      }
     ],
     "orders": [
@@ -106,7 +106,7 @@
       "qty": "14.3474",
       "type": "market",
       "time_in_force": "day",
-      "why": "tax-loss harvest proposal: sell lots QQQ-1 for an estimated -$350.92 loss (-$350.92 short term, $0.00 long term). Do not buy QQQ again before 2027-01-16 (wash sale). Not tax advice."
+      "why": "tax-loss harvest proposal: sell lots QQQ-1 for an estimated -$172.87 loss (-$172.87 short term, $0.00 long term). Do not buy QQQ again before 2027-01-17 (wash sale). Not tax advice."
      }
     ]
    },
@@ -115,26 +115,26 @@
      {
       "ticker": "QQQ",
       "id": "QQQ-1",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "shares": 14.3474,
       "cost": 9340.0,
-      "price": 626.53,
-      "value": 8989.08,
-      "gain": -350.92,
+      "price": 638.94,
+      "value": 9167.13,
+      "gain": -172.87,
       "term": "short",
-      "long_term_on": "2027-12-17"
+      "long_term_on": "2027-12-18"
      },
      {
       "ticker": "SGOV",
       "id": "SGOV-1",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "shares": 6.5691,
       "cost": 660.0,
-      "price": 100.57,
-      "value": 660.65,
-      "gain": 0.65,
+      "price": 100.58,
+      "value": 660.72,
+      "gain": 0.72,
       "term": "short",
-      "long_term_on": "2027-12-17"
+      "long_term_on": "2027-12-18"
      }
     ],
     "positions": [
@@ -142,21 +142,21 @@
       "ticker": "QQQ",
       "shares": 14.3474,
       "cost": 9340.0,
-      "value": 8989.08,
-      "short": -350.92,
+      "value": 9167.13,
+      "short": -172.87,
       "long": 0.0,
-      "gain": -350.92,
-      "pct": -3.76
+      "gain": -172.87,
+      "pct": -1.85
      },
      {
       "ticker": "SGOV",
       "shares": 6.5691,
       "cost": 660.0,
-      "value": 660.65,
-      "short": 0.65,
+      "value": 660.72,
+      "short": 0.72,
       "long": 0.0,
-      "gain": 0.65,
-      "pct": 0.1
+      "gain": 0.72,
+      "pct": 0.11
      }
     ],
     "missing_prices": [],
@@ -170,12 +170,12 @@
   }
  ],
  "prices": {
-  "QQQ": 626.53,
-  "SGOV": 100.57
+  "QQQ": 638.94,
+  "SGOV": 100.58
  },
- "prices_as_of": "2026-12-16T09:35:54Z",
- "market": "New York 2026-12-16 04:35 (Wednesday): NYSE closed, before the open. Today's session: 09:30 to 16:00. Next open: 2026-12-16 09:30 New York.",
- "next_open": "2026-12-16 09:30 New York",
+ "prices_as_of": "2026-12-17T01:53:24Z",
+ "market": "New York 2026-12-16 20:53 (Wednesday): NYSE closed, after the close. Today's session: 09:30 to 16:00. Next open: 2026-12-17 09:30 New York.",
+ "next_open": "2026-12-17 09:30 New York",
  "market_open_now": false,
  "entry": {
   "QQQ": 650.99,
@@ -187,11 +187,11 @@
  "outlook": {
   "horizon_days": 252,
   "portfolio": {
-   "vol_pct": 22.5,
-   "low": 8122.3,
-   "high": 14448.02,
+   "vol_pct": 22.4,
+   "low": 8128.09,
+   "high": 14437.72,
    "invested": 10000.0,
-   "last_year_pct": 3.1
+   "last_year_pct": 4.1
   },
   "stocks": [
    {
@@ -220,13 +220,13 @@
      ]
     },
     "ticker": "QQQ",
-    "vol_pct": 24.1,
-    "last_year_pct": 3.3,
+    "vol_pct": 24.0,
+    "last_year_pct": 4.4,
     "entry": 655.7899780265482,
     "take_profit_price": 819.74,
     "stop_price": 557.42,
-    "low": 521.89,
-    "high": 967.03
+    "low": 522.29,
+    "high": 966.29
    },
    {
     "odds": {
@@ -289,129 +289,128 @@
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "The WSJ Found a 55-Year-Old With 80% in Stocks. At 55 You Can Ride Out an AI Crash. At 63 You Can\u2019t",
-   "link": "https://247wallst.com/investing/2026/12/15/the-wsj-found-a-55-year-old-with-80-in-stocks-at-55-you-can-ride-out-an-ai-crash-at-63-you-cant/?.tsrc=rss",
-   "time": "2026-12-15T21:19:46+00:00",
+   "title": "Microsoft Was the One Stock Retirees Never Worried About. It Just Fell 23% in Six Weeks",
+   "link": "https://247wallst.com/investing/2026/12/16/microsoft-was-the-one-stock-retirees-never-worried-about-it-just-fell-23-in-six-weeks/?.tsrc=rss",
+   "time": "2026-12-16T20:37:48+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "Nasdaq-100 Flashes 'Death Cross' Signal. Is It Time To Flee The Stock Market?",
-   "link": "https://finance.yahoo.com/m/588b7ec3-d7e5-377b-a3d4-c2bdf8d7237c/nasdaq-100-flashes-%27death.html?.tsrc=rss",
-   "time": "2026-12-15T18:35:43+00:00",
+   "title": "QQQ Holders Start Owning Anthropic on Dec. 21, After the Stock Already Ran 62.2% Above Its $83 IPO Price",
+   "link": "https://247wallst.com/investing/etf/2026/12/16/qqq-holders-start-owning-anthropic-on-dec-21-after-the-stock-already-ran-62-2-above-its-83-ipo-price/?.tsrc=rss",
+   "time": "2026-12-16T20:33:35+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "Exchange-Traded Funds Fall as US Equities Decline After Midday",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-fall-us-181653315.html?.tsrc=rss",
-   "time": "2026-12-15T18:16:53+00:00",
+   "title": "The Dow and Nasdaq Have Now Wiped Out All of Their 2026 Gains",
+   "link": "https://247wallst.com/investing/2026/12/16/the-dow-and-nasdaq-have-now-wiped-out-all-of-their-2026-gains/?.tsrc=rss",
+   "time": "2026-12-16T19:43:22+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "SGOV",
+   "title": "Dollar Breakout Above 106? These ETFs Could Benefit From a Hawkish Fed and a Stronger Greenback in 2027",
+   "link": "https://finance.yahoo.com/markets/currencies/articles/dollar-breakout-above-106-etfs-193007393.html?.tsrc=rss",
+   "time": "2026-12-16T19:30:07+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "The S&P 500 Fell 1.1% Monday. Here\u2019s What That Cost a Retiree With $500,000 in an Index Fund",
-   "link": "https://247wallst.com/investing/etf/2026/12/15/the-sp-500-fell-1-1-monday-heres-what-that-cost-a-retiree-with-500000-in-an-index-fund/?.tsrc=rss",
-   "time": "2026-12-15T16:43:34+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "Nvidia Just Introduced Buy Now, Pay Later to the AI Boom. That\u2019s Not a Good Sign for Wall Street.",
-   "link": "https://247wallst.com/investing/2026/12/15/nvidia-just-introduced-buy-now-pay-later-to-the-ai-boom-thats-not-a-good-sign-for-wall-street/?.tsrc=rss",
-   "time": "2026-12-15T16:41:09+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "Coinbase Launches U.S. Stock Perps, Taking On Traditional Exchange Operators",
-   "link": "https://www.cryptoprowl.com/releases/coinbase-launches-us-stock-perps-taking-on-traditional-exchange-operators-8400?.tsrc=rss",
-   "time": "2026-12-15T16:13:00+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "Cybersecurity Is Defying the Tech Sell-Off: 3 Ways to Play It in 2027",
-   "link": "https://www.marketbeat.com/articles/cybersecurity-is-defying-the-tech-sell-off-3-ways-to-play-it-in-2027/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
-   "time": "2026-12-15T15:35:00+00:00",
+   "title": "56% of Fund Managers Now Expect Big Tech to Cut AI Spending",
+   "link": "https://247wallst.com/investing/2026/12/16/56-of-fund-managers-now-expect-big-tech-to-cut-ai-spending/?.tsrc=rss",
+   "time": "2026-12-16T19:20:24+00:00",
    "tags": [
-    "earnings",
-    "analyst"
+    "earnings"
    ]
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "VIX Today: What Wall Street\u2019s Fear Gauge Is Telling Investors at the Opening Bell",
-   "link": "https://247wallst.com/investing/2026/12/15/vix-today-what-wall-streets-fear-gauge-is-telling-investors-at-the-opening-bell/?.tsrc=rss",
-   "time": "2026-12-15T14:34:32+00:00",
+   "title": "Dario Amodei\u2019s Anthropic Joins the Nasdaq-100 on December 21. Why QQQ Owners Already Have More ANT Exposure Than They Think.",
+   "link": "https://www.barchart.com/story/news/9315529/dario-amodeis-anthropic-joins-the-nasdaq-100-on-december-21-why-qqq-owners-already-have-more-ant-exposure-than-they-think?.tsrc=rss",
+   "time": "2026-12-16T18:30:10+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "PPI Advances Slower, Empire State Stronger",
-   "link": "https://finance.yahoo.com/economy/articles/ppi-advances-slower-empire-state-142400786.html?.tsrc=rss",
-   "time": "2026-12-15T14:24:00+00:00",
+   "title": "Exchange-Traded Funds Higher as US Equities Advance After Midday",
+   "link": "https://finance.yahoo.com/markets/articles/exchange-traded-funds-higher-us-181026417.html?.tsrc=rss",
+   "time": "2026-12-16T18:10:26+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "Stock Market Today: Oracle Dampens Stocks\u2019 Inflation Fears Before the Opening Bell",
-   "link": "https://247wallst.com/investing/2026/12/15/stock-market-today-oracle-dampens-stocks-inflation-fears-before-the-opening-bell/?.tsrc=rss",
-   "time": "2026-12-15T14:15:41+00:00",
+   "title": "Own the S&P 500 and the Nasdaq-100? You Might Be Taking More Risk Than You Realize.",
+   "link": "https://www.fool.com/investing/2026/12/16/own-sp-500-and-nasdaq-100-you-might-be-taking-more-risk-than-you-realize/?.tsrc=rss",
+   "time": "2026-12-16T16:35:02+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Tuesday Ahead of Producer Price Inflation Data Release",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-131910577.html?.tsrc=rss",
-   "time": "2026-12-15T13:19:10+00:00",
+   "title": "Broadcom Has Dropped 27%, and It\u2019s Hiding in 5 of America\u2019s Most Popular Retirement ETFs",
+   "link": "https://247wallst.com/investing/2026/12/16/broadcom-has-dropped-27-and-its-hiding-in-5-of-americas-most-popular-retirement-etfs/?.tsrc=rss",
+   "time": "2026-12-16T14:53:07+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "The Nasdaq-100 Is About to Flash a Death Cross",
-   "link": "https://247wallst.com/investing/2026/12/15/the-nasdaq-100-is-about-to-flash-a-death-cross/?.tsrc=rss",
-   "time": "2026-12-15T12:13:32+00:00",
+   "title": "2026 Market Rout: Prolonged Bear or Brief Pullback?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/2026-market-rout-prolonged-bear-144000140.html?.tsrc=rss",
+   "time": "2026-12-16T14:40:00+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "Nasdaq-100 Rebalancing: What QQQ ETF Investors Should Know",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-rebalancing-qqq-etf-120000022.html?.tsrc=rss",
-   "time": "2026-12-15T12:00:00+00:00",
+   "title": "Pre-Markets Try Again to Get Over Worries",
+   "link": "https://finance.yahoo.com/markets/articles/pre-markets-try-again-over-143700245.html?.tsrc=rss",
+   "time": "2026-12-16T14:37:00+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "QQQ",
-   "title": "You Own an S&P 500 Fund and a Nasdaq Fund. You Didn\u2019t Diversify. You Doubled Down.",
-   "link": "https://247wallst.com/investing/2026/12/15/you-own-an-sp-500-fund-and-a-nasdaq-fund-you-didnt-diversify-you-doubled-down/?.tsrc=rss",
-   "time": "2026-12-15T11:13:28+00:00",
+   "title": "Nasdaq Composite Today: What Investors Need to Know Before the Opening Bell",
+   "link": "https://247wallst.com/investing/2026/12/16/nasdaq-composite-today-what-investors-need-to-know-before-the-opening-bell-2/?.tsrc=rss",
+   "time": "2026-12-16T14:15:49+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+   "link": "https://247wallst.com/investing/2026/12/16/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-9/?.tsrc=rss",
+   "time": "2026-12-16T14:00:35+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "QQQ",
+   "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Wednesday Amid Retail Data Release",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-132937368.html?.tsrc=rss",
+   "time": "2026-12-16T13:29:37+00:00",
    "tags": []
   }
  ],
