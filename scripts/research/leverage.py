@@ -63,7 +63,7 @@ if __name__ == "__main__":
             m = run(const(L))
             print(f"{t}: real {((real[-1] / real[0]) ** (252 / (b - a - 1)) - 1) * 100:.1f}%/yr, model {stats(m, a, b)['cagr'] * 100:.1f}%/yr since {dates[a]}")
         sys.exit()
-    if mode == "page":   # the live strategy (scripts/exposure.py): 40% target, up to 3x, 63-day swing, weekly
+    if mode == "page":   # the live strategy (scripts/exposure.py): 60% target, up to 3x, GARCH swing forecast, weekly
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
         import garch   # same model as the live step, refitted each January on the 10 years before (no look-ahead)
         G, ys = [None] * len(dates), None
@@ -76,7 +76,7 @@ if __name__ == "__main__":
             G[i] = math.sqrt(sum(v0 + (a_ + b_) ** k * (h - v0) for k in range(5)) / 5 * 252)
         def live(i):
             v = G[i] if G[i] is not None else vol(i, 63)
-            return 1.0 if v is None else max(0.0, min(3.0, 0.40 / v))
+            return 1.0 if v is None else max(0.0, min(3.0, 0.60 / v))
         cv = {"new": run(live, 5), "qqq": run(const(1))}
         cv["spy"] = [1.0]
         for i in range(1, len(dates)): cv["spy"].append(cv["spy"][-1] * (1 + rs[i]))
@@ -90,13 +90,13 @@ if __name__ == "__main__":
         beat = sum(y["new"] > y["qqq"] for y in years if y["year"] >= 2003)
         json.dump({"tested": dates[-1], "name": "Nasdaq 100 with a volatility target (up to 3x)",
             "rules": ["Once a week, forecast how much the Nasdaq 100 (QQQ) will swing next week with a GARCH(1,1) model, fitted by maximum likelihood on the last 10 years of daily moves. It reacts fast to big days and fades back toward the long-run level, unlike a plain 63-day average.",
-                      "Hold 40% divided by that forecast in Nasdaq 100 exposure, never more than 3x. If QQQ swung 20%, that is 2x; if it swung 50%, 0.8x.",
+                      "Hold 60% divided by that forecast in Nasdaq 100 exposure, never more than 3x. If QQQ is expected to swing 20% or less, that is the full 3x; at 40%, 1.5x; at 60%, 1x.",
                       "Above 1x it borrows through the 2x (QLD) and 3x (TQQQ) Nasdaq 100 funds; below 1x the rest sits in Treasury bills (SGOV).",
-                      "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002. The target was raised from 30% to 40% on 2026-12-21 for higher returns with deeper crashes, and the same day the GARCH forecast replaced the 63-day swing after beating it in a test on unseen years (scripts/research/models.py)."],
-            "cols": [["new", "GARCH vol target 40% (up to 3x)"], ["qqq", "Nasdaq 100 (QQQ)"], ["spy", "S&P 500"]], "years": years,
+                      "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002. The target was raised from 30% to 40% on 2026-12-21 for higher returns with deeper crashes, and the same day the GARCH forecast replaced the 63-day swing after beating it in a test on unseen years (scripts/research/models.py). Later that day the target went to 60%, a moonshot setting chosen to aim for +100% years, which also brings much deeper crashes."],
+            "cols": [["new", "Moonshot: GARCH vol target 60% (up to 3x)"], ["qqq", "Nasdaq 100 (QQQ)"], ["spy", "S&P 500"]], "years": years,
             "summary": [span("2003 to now, per year", "2003-01-02", None), span("1999 to now, per year", "1999-03-11", None), span("2000 to 2002, per year", "2000-01-03", "2003-01-02"),
                         {"label": "Worst drop since 1999", **{k: r1(stats(c, 1, len(dates))["dd"]) for k, c in cv.items()}}],
-            "takeaway": f"Since 2003 it earned about {s3['new'] - s3['qqq']:.0f} points a year more than QQQ, but it beat QQQ in only {beat} of {len(years) - 3} years, and its worst drop since 1999 was {-dd['new']:.0f}%. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would hit hard.",
+            "takeaway": f"It made +100% or more in {sum(y['new'] >= 100 for y in years)} of {len(years) - 1} full years and lost half or more in {sum(y['new'] <= -50 for y in years)}. Since 2003 it earned about {s3['new'] - s3['qqq']:.0f} points a year more than QQQ, but it beat QQQ in only {beat} of {len(years) - 3} years, and its worst drop since 1999 was {-dd['new']:.0f}%. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would hit hard.",
             "caveats": ["Before 2002 there is not enough history to fit the model, so those years use the 63-day swing. The 2000 to 2026 figures are a model: QQQ's daily returns times the exposure, minus borrowing cost (T-bill rate + 0.5%), the 2x and 3x funds' 0.95% fee and 0.1% per dollar traded. The model matches the real QLD and TQQQ within 0.2% a year.",
                         "The settings were picked with hindsight on this same record, so expect less in the future.",
                         "Leveraged funds reset every day and lose ground in choppy markets.",

@@ -2,7 +2,7 @@
 """Weekly volatility target on the Nasdaq 100 (research: scripts/research/leverage.py, chosen 2026-12-05).
 Once a week, forecast how much QQQ will swing over the next week with a GARCH(1,1) model fitted on the last
 10 years of daily returns (scripts/garch.py; it replaced the plain 63-day swing on 2026-12-21), and hold
-    exposure = min(3, 40% / that forecast)   (30% from 2026-12-05, raised to 40% on 2026-12-21)
+    exposure = min(3, 60% / that forecast)   (30% from 2026-12-05, 40% on 2026-12-21, then 60% "moonshot" the same day)
 dollars of the Nasdaq 100 per $1 in the account. Calm markets borrow (through 2x and 3x funds), rough ones hold
 less and keep the rest in a Treasury-bill fund. The exposure is built from two neighbouring funds:
     0-1x: QQQ + SGOV (T-bills)     1-2x: QQQ + QLD (2x)     2-3x: QLD + TQQQ (3x)
@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import garch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TP = os.path.join(ROOT, "data", "seed", "targets.json")
-TARGET, MAXL, DAYS = 0.40, 3.0, 63
+TARGET, MAXL, DAYS = 0.60, 3.0, 63
 NAMES = {"QQQ": "Invesco QQQ Trust (Nasdaq 100)", "QLD": "ProShares Ultra QQQ (2x Nasdaq 100, daily)",
          "TQQQ": "ProShares UltraPro QQQ (3x Nasdaq 100, daily)", "SGOV": "iShares 0-3 Month Treasury Bond ETF (cash)"}
 
@@ -54,7 +54,7 @@ json.dump({
     "caveats": [
         "The 2x and 3x funds reset every day, so in choppy markets they lose ground even when the index ends flat.",
         "It adjusts once a week. A sudden crash in between (like 1987's one-day 23% drop) would hit the borrowed part hard.",
-        "Tested 2003 to now, with the model refitted each year on earlier data only: about 24.6% a year against QQQ's 15.6%, with a worst drop of 64%.",
+        "Moonshot setting. Tested 2000 to 2025: it made +100% or more in 6 of 26 years, but lost half or more in 4 of them, and its worst drop since 1999 was 92%. About 30% a year since 2003 against QQQ's 15.6%.",
         "Past returns do not predict future ones. Paper money only.",
     ],
 }, open(TP, "w"), indent=1)
