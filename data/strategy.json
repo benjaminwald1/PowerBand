@@ -3,14 +3,14 @@
  "name": "Nasdaq 100 with a volatility target (up to 3x)",
  "rules": [
   "Once a week, measure how much the Nasdaq 100 (QQQ) swung over the last 63 trading days, as a yearly figure.",
-  "Hold 30% divided by that swing in Nasdaq 100 exposure, never more than 3x. If QQQ swung 15%, that is 2x; if it swung 40%, 0.75x.",
+  "Hold 40% divided by that swing in Nasdaq 100 exposure, never more than 3x. If QQQ swung 20%, that is 2x; if it swung 50%, 0.8x.",
   "Above 1x it borrows through the 2x (QLD) and 3x (TQQQ) Nasdaq 100 funds; below 1x the rest sits in Treasury bills (SGOV).",
-  "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002."
+  "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002. The target was raised from 30% to 40% on 2026-12-21 for higher returns with deeper crashes."
  ],
  "cols": [
   [
    "new",
-   "Vol target (up to 3x)"
+   "Vol target 40% (up to 3x)"
   ],
   [
    "qqq",
@@ -24,163 +24,163 @@
  "years": [
   {
    "year": 2000,
-   "new": -23.9,
+   "new": -33.9,
    "qqq": -36.1,
    "spy": -9.7
   },
   {
    "year": 2001,
-   "new": -15.9,
+   "new": -22.9,
    "qqq": -33.3,
    "spy": -11.8
   },
   {
    "year": 2002,
-   "new": -28.8,
+   "new": -38.2,
    "qqq": -37.4,
    "spy": -21.6
   },
   {
    "year": 2003,
-   "new": 55.7,
+   "new": 76.7,
    "qqq": 49.7,
    "spy": 28.2
   },
   {
    "year": 2004,
-   "new": 13.0,
+   "new": 15.2,
    "qqq": 10.5,
    "spy": 10.7
   },
   {
    "year": 2005,
-   "new": -5.1,
+   "new": -8.1,
    "qqq": 1.6,
    "spy": 4.8
   },
   {
    "year": 2006,
-   "new": 0.2,
+   "new": -3.1,
    "qqq": 7.1,
    "spy": 15.8
   },
   {
    "year": 2007,
-   "new": 27.5,
+   "new": 33.5,
    "qqq": 19.0,
    "spy": 5.1
   },
   {
    "year": 2008,
-   "new": -42.0,
+   "new": -53.2,
    "qqq": -41.7,
    "spy": -36.8
   },
   {
    "year": 2009,
-   "new": 69.2,
+   "new": 98.1,
    "qqq": 54.7,
    "spy": 26.4
   },
   {
    "year": 2010,
-   "new": 27.5,
+   "new": 35.4,
    "qqq": 20.1,
    "spy": 15.1
   },
   {
    "year": 2011,
-   "new": -3.7,
+   "new": -7.4,
    "qqq": 3.5,
    "spy": 1.9
   },
   {
    "year": 2012,
-   "new": 12.7,
+   "new": 18.5,
    "qqq": 18.1,
    "spy": 16.0
   },
   {
    "year": 2013,
-   "new": 94.1,
+   "new": 132.3,
    "qqq": 36.6,
    "spy": 32.3
   },
   {
    "year": 2014,
-   "new": 33.6,
+   "new": 49.3,
    "qqq": 19.2,
    "spy": 13.5
   },
   {
    "year": 2015,
-   "new": 6.4,
+   "new": 7.1,
    "qqq": 9.4,
    "spy": 1.2
   },
   {
    "year": 2016,
-   "new": 2.5,
+   "new": 5.2,
    "qqq": 7.1,
    "spy": 12.0
   },
   {
    "year": 2017,
-   "new": 102.3,
+   "new": 117.4,
    "qqq": 32.7,
    "spy": 21.7
   },
   {
    "year": 2018,
-   "new": -3.0,
+   "new": -7.9,
    "qqq": -0.1,
    "spy": -4.6
   },
   {
    "year": 2019,
-   "new": 49.4,
+   "new": 67.8,
    "qqq": 39.0,
    "spy": 31.2
   },
   {
    "year": 2020,
-   "new": 31.0,
+   "new": 34.0,
    "qqq": 48.4,
    "spy": 18.3
   },
   {
    "year": 2021,
-   "new": 41.9,
+   "new": 58.8,
    "qqq": 27.4,
    "spy": 28.7
   },
   {
    "year": 2022,
-   "new": -37.7,
+   "new": -48.7,
    "qqq": -32.6,
    "spy": -18.2
   },
   {
    "year": 2023,
-   "new": 75.9,
+   "new": 105.5,
    "qqq": 54.9,
    "spy": 26.2
   },
   {
    "year": 2024,
-   "new": 35.1,
+   "new": 43.6,
    "qqq": 25.6,
    "spy": 24.9
   },
   {
    "year": 2025,
-   "new": 11.7,
+   "new": 12.3,
    "qqq": 20.8,
    "spy": 17.7
   },
   {
    "year": 2026,
-   "new": 0.5,
+   "new": -3.0,
    "qqq": 6.9,
    "spy": 7.6,
    "partial": true
@@ -189,30 +189,30 @@
  "summary": [
   {
    "label": "2003 to now, per year",
-   "new": 19.7,
+   "new": 23.5,
    "qqq": 15.6,
    "spy": 11.2
   },
   {
    "label": "1999 to now, per year",
-   "new": 16.0,
+   "new": 18.2,
    "qqq": 10.3,
    "spy": 8.3
   },
   {
    "label": "2000 to 2002, per year",
-   "new": -23.1,
+   "new": -32.1,
    "qqq": -35.8,
    "spy": -14.6
   },
   {
    "label": "Worst drop since 1999",
-   "new": -65.0,
+   "new": -77.5,
    "qqq": -83.0,
    "spy": -55.2
   }
  ],
- "takeaway": "Since 2003 it earned about 4 points a year more than QQQ, but it beat QQQ in only 12 of 24 years. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would still hurt.",
+ "takeaway": "Since 2003 it earned about 8 points a year more than QQQ, but it beat QQQ in only 13 of 24 years, and its worst drop since 1999 was 78%. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would hit hard.",
  "caveats": [
   "The 2000 to 2026 figures are a model: QQQ's daily returns times the exposure, minus borrowing cost (T-bill rate + 0.5%), the 2x and 3x funds' 0.95% fee and 0.1% per dollar traded. The model matches the real QLD and TQQQ within 0.2% a year.",
   "The settings were picked with hindsight on this same record, so expect less in the future.",

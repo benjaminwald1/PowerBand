@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Weekly volatility target on the Nasdaq 100 (research: scripts/research/leverage.py, chosen 2026-12-05).
 Once a week, measure how much QQQ swung over the last 63 trading days (annualised) and hold
-    exposure = min(3, 30% / that swing)
+    exposure = min(3, 40% / that swing)   (30% from 2026-12-05, raised to 40% on 2026-12-21)
 dollars of the Nasdaq 100 per $1 in the account. Calm markets borrow (through 2x and 3x funds), rough ones hold
 less and keep the rest in a Treasury-bill fund. The exposure is built from two neighbouring funds:
     0-1x: QQQ + SGOV (T-bills)     1-2x: QQQ + QLD (2x)     2-3x: QLD + TQQQ (3x)
@@ -10,7 +10,7 @@ Usage: python3 scripts/exposure.py [--force]"""
 import json, math, os, statistics, sys, datetime, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TP = os.path.join(ROOT, "data", "seed", "targets.json")
-TARGET, MAXL, DAYS = 0.30, 3.0, 63
+TARGET, MAXL, DAYS = 0.40, 3.0, 63
 NAMES = {"QQQ": "Invesco QQQ Trust (Nasdaq 100)", "QLD": "ProShares Ultra QQQ (2x Nasdaq 100, daily)",
          "TQQQ": "ProShares UltraPro QQQ (3x Nasdaq 100, daily)", "SGOV": "iShares 0-3 Month Treasury Bond ETF (cash)"}
 
@@ -48,7 +48,7 @@ json.dump({
     "caveats": [
         "The 2x and 3x funds reset every day, so in choppy markets they lose ground even when the index ends flat.",
         "It adjusts once a week. A sudden crash in between (like 1987's one-day 23% drop) would hit the borrowed part hard.",
-        "Tested 2003 to now: about 19.7% a year against QQQ's 15.6%, but it trailed QQQ in half the years and its worst drop was 53%.",
+        "Tested 2003 to now: about 23.5% a year against QQQ's 15.6%, but its worst drop since 1999 was 77% and it lost 68% from 2000 to 2002.",
         "Past returns do not predict future ones. Paper money only.",
     ],
 }, open(TP, "w"), indent=1)
