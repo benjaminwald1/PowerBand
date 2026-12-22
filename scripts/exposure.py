@@ -25,7 +25,10 @@ def closes():
         try:
             r = urllib.request.Request(f"https://{host}.finance.yahoo.com/v8/finance/chart/QQQ?range=10y&interval=1d", headers={"User-Agent": "Mozilla/5.0"})
             d = json.load(urllib.request.urlopen(r, timeout=20))["chart"]["result"][0]
-            off = d["meta"].get("gmtoffset", -18000)
+            off = d["meta"].get("gmtoffset", -18000); q = d["indicators"]["quote"][0]; m = d["meta"]
+            end = m["currentTradingPeriod"]["regular"]["end"]
+            if q["close"] and q["close"][-1] is None and m.get("regularMarketTime", 0) >= end:
+                q["close"][-1] = m["regularMarketPrice"]   # Yahoo can leave the day's close empty for hours; its final market price is the close
             return [(datetime.datetime.fromtimestamp(t + off, datetime.timezone.utc).date(), c) for t, c in zip(d["timestamp"], d["indicators"]["quote"][0]["close"]) if c]
         except Exception as e: print("fail", host, e, file=sys.stderr)
     sys.exit("no QQQ prices; targets unchanged")

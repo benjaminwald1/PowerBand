@@ -25,6 +25,8 @@ for t in tickers + ([BENCH] if restart else []):
             d = json.load(urllib.request.urlopen(r, timeout=20))["chart"]["result"][0]
             off = d["meta"].get("gmtoffset", -18000); q = d["indicators"]["quote"][0]
             end = d["meta"]["currentTradingPeriod"]["regular"]["end"]
+            if q["close"] and q["close"][-1] is None and time.time() >= end and d["meta"].get("regularMarketTime", 0) >= end:
+                q["close"][-1] = d["meta"]["regularMarketPrice"]   # Yahoo can leave the day's close empty for hours; its final market price is the close
             bars[t] = {datetime.datetime.utcfromtimestamp(ts + off).strftime("%Y-%m-%d"): (o, c)
                        for ts, o, c in zip(d["timestamp"], q["open"], q["close"]) if o and c}
             closed = time.time() >= end
