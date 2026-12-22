@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T01:54:52+00:00",
+ "generated": "2026-12-22T02:49:59+00:00",
  "source": "Nasdaq 100 with a volatility target: 0.50x exposure this week",
  "as_of_13f": "2026-12-21",
  "targets_version": "vt-2026-W52",
@@ -146,8 +146,8 @@
   "QQQ": 677.99,
   "SGOV": 100.3
  },
- "prices_as_of": "2026-12-22T01:54:53Z",
- "market": "New York 2026-12-21 20:54 (Monday): NYSE closed, after the close. Today's session: 09:30 to 16:00. Next open: 2026-12-22 09:30 New York.",
+ "prices_as_of": "2026-12-22T02:49:59Z",
+ "market": "New York 2026-12-21 21:50 (Monday): NYSE closed, after the close. Today's session: 09:30 to 16:00. Next open: 2026-12-22 09:30 New York.",
  "next_open": "2026-12-22 09:30 New York",
  "market_open_now": false,
  "entry": {
@@ -161,8 +161,8 @@
   "horizon_days": 252,
   "portfolio": {
    "vol_pct": 12.2,
-   "low": 9265.63,
-   "high": 12665.2,
+   "low": 9268.53,
+   "high": 12661.24,
    "invested": 10000.0,
    "last_year_pct": 4.6
   },
@@ -198,8 +198,8 @@
     "entry": 655.7899779533699,
     "take_profit_price": 819.74,
     "stop_price": 557.42,
-    "low": 519.34,
-    "high": 971.78
+    "low": 519.66,
+    "high": 971.17
    },
    {
     "odds": {
@@ -258,6 +258,15 @@
  "auto_exit": false,
  "analyst": [],
  "news": [
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "SGOV",
+   "title": "Buffett Named Vanguard for His 90/10 Plan. 2 iShares ETFs Do It for $180 a Year on $500,000",
+   "link": "https://247wallst.com/investing/etf/2026/12/21/buffett-named-vanguard-for-his-90-10-plan-2-ishares-etfs-do-it-for-180-a-year-on-500000/?.tsrc=rss",
+   "time": "2026-12-22T02:03:57+00:00",
+   "tags": []
+  },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
@@ -375,15 +384,6 @@
    "title": "Thinking Of Buying Anthropic? The Funds Already Moved It",
    "link": "https://www.trefis.com/stock/ant/articles/637136/thinking-of-buying-anthropic-the-funds-already-moved-it/2026-12-21?.tsrc=rss",
    "time": "2026-12-21T11:10:07+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "QQQ",
-   "title": "If I Were in My 20s, I'd Buy This Nasdaq ETF on the Dip and Hold It Forever",
-   "link": "https://www.fool.com/investing/2026/12/21/if-i-were-my-20s-buy-nasdaq-etf-on-dip-hold-forever/?.tsrc=rss",
-   "time": "2026-12-21T10:45:01+00:00",
    "tags": []
   }
  ],
