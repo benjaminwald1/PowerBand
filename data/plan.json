@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-22T01:53:38+00:00",
- "source": "Nasdaq 100 with a volatility target: 0.93x exposure this week",
- "as_of_13f": "2026-12-15",
- "targets_version": "vt-2026-W51",
+ "generated": "2026-12-22T01:54:52+00:00",
+ "source": "Nasdaq 100 with a volatility target: 0.50x exposure this week",
+ "as_of_13f": "2026-12-21",
+ "targets_version": "vt-2026-W52",
  "strategy": {
-  "method": "Each week, aim for 30% yearly swings: exposure = 30% / QQQ's last-63-day swing (32.1%), capped at 3x. Above 1x it borrows through the 2x and 3x Nasdaq 100 funds; below 1x the rest sits in Treasury bills.",
+  "method": "Each week, aim for 60% yearly swings: exposure = 60% / next week's forecast swing (32.7%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain 63-day swing is 33.1%), capped at 3x, and at 0.5x while QQQ is below its 200-day average (now below: 677.99 vs 687.53). Above 1x it borrows through the 2x and 3x Nasdaq 100 funds; below 1x the rest sits in Treasury bills.",
   "built": null,
   "berkshire": null,
   "momentum": null,
@@ -25,10 +25,10 @@
     {
      "ticker": "QQQ",
      "name": "Invesco QQQ Trust (Nasdaq 100)",
-     "dollars": 9340.0,
+     "dollars": 5000.0,
      "price": 677.99,
-     "shares": 13.776,
-     "weight": 93.4,
+     "shares": 7.3747,
+     "weight": 50.0,
      "capped": false,
      "verdict": "PASS",
      "reasons": []
@@ -36,10 +36,10 @@
     {
      "ticker": "SGOV",
      "name": "iShares 0-3 Month Treasury Bond ETF (cash)",
-     "dollars": 660.0,
+     "dollars": 5000.0,
      "price": 100.3,
-     "shares": 6.5803,
-     "weight": 6.6,
+     "shares": 49.8504,
+     "weight": 50.0,
      "capped": false,
      "verdict": "PASS",
      "reasons": []
@@ -54,25 +54,25 @@
     "rows": [
      {
       "ticker": "QQQ",
-      "shares": 14.3474,
+      "shares": 7.6806,
       "price": 677.99,
-      "value": 9727.39,
-      "current_pct": 93.66,
-      "target_pct": 93.4,
-      "drift": 0.26,
-      "target_usd": 9700.78,
+      "value": 5207.37,
+      "current_pct": 51.06,
+      "target_pct": 50.0,
+      "drift": 1.06,
+      "target_usd": 5099.45,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "SGOV",
-      "shares": 6.5691,
+      "shares": 49.7661,
       "price": 100.3,
-      "value": 658.88,
-      "current_pct": 6.34,
-      "target_pct": 6.6,
-      "drift": -0.26,
-      "target_usd": 685.49,
+      "value": 4991.54,
+      "current_pct": 48.94,
+      "target_pct": 50.0,
+      "drift": -1.06,
+      "target_usd": 5099.45,
       "tracked": true,
       "action": "hold"
      }
@@ -89,11 +89,11 @@
       "ticker": "QQQ",
       "id": "QQQ-1",
       "date": "2026-12-22",
-      "shares": 14.3474,
-      "cost": 9340.0,
+      "shares": 7.6806,
+      "cost": 5000.0,
       "price": 677.99,
-      "value": 9727.39,
-      "gain": 387.39,
+      "value": 5207.37,
+      "gain": 207.37,
       "term": "short",
       "long_term_on": "2027-12-23"
      },
@@ -101,11 +101,11 @@
       "ticker": "SGOV",
       "id": "SGOV-1",
       "date": "2026-12-22",
-      "shares": 6.5691,
-      "cost": 660.0,
+      "shares": 49.7661,
+      "cost": 5000.0,
       "price": 100.3,
-      "value": 658.88,
-      "gain": -1.12,
+      "value": 4991.54,
+      "gain": -8.46,
       "term": "short",
       "long_term_on": "2027-12-23"
      }
@@ -113,22 +113,22 @@
     "positions": [
      {
       "ticker": "QQQ",
-      "shares": 14.3474,
-      "cost": 9340.0,
-      "value": 9727.39,
-      "short": 387.39,
+      "shares": 7.6806,
+      "cost": 5000.0,
+      "value": 5207.37,
+      "short": 207.37,
       "long": 0.0,
-      "gain": 387.39,
+      "gain": 207.37,
       "pct": 4.15
      },
      {
       "ticker": "SGOV",
-      "shares": 6.5691,
-      "cost": 660.0,
-      "value": 658.88,
-      "short": -1.12,
+      "shares": 49.7661,
+      "cost": 5000.0,
+      "value": 4991.54,
+      "short": -8.46,
       "long": 0.0,
-      "gain": -1.12,
+      "gain": -8.46,
       "pct": -0.17
      }
     ],
@@ -146,8 +146,8 @@
   "QQQ": 677.99,
   "SGOV": 100.3
  },
- "prices_as_of": "2026-12-22T01:53:38Z",
- "market": "New York 2026-12-21 20:53 (Monday): NYSE closed, after the close. Today's session: 09:30 to 16:00. Next open: 2026-12-22 09:30 New York.",
+ "prices_as_of": "2026-12-22T01:54:53Z",
+ "market": "New York 2026-12-21 20:54 (Monday): NYSE closed, after the close. Today's session: 09:30 to 16:00. Next open: 2026-12-22 09:30 New York.",
  "next_open": "2026-12-22 09:30 New York",
  "market_open_now": false,
  "entry": {
@@ -160,11 +160,11 @@
  "outlook": {
   "horizon_days": 252,
   "portfolio": {
-   "vol_pct": 22.8,
-   "low": 8085.24,
-   "high": 14514.23,
+   "vol_pct": 12.2,
+   "low": 9265.63,
+   "high": 12665.2,
    "invested": 10000.0,
-   "last_year_pct": 8.8
+   "last_year_pct": 4.6
   },
   "stocks": [
    {
