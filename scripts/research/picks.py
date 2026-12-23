@@ -6,9 +6,9 @@ companies Yahoo no longer has, not skill. (Beating QQQ is a poor yardstick for t
 QQEW, the real equal-weight fund, and finds a bias of roughly 3 to 5 points a year.)"""
 import json, os, math, statistics, datetime, sys
 D = ".local/learn/ndx"; COST = 0.001
-P = {f[:-5]: json.load(open(f"{D}/px/{f}")) for f in os.listdir(f"{D}/px")}
+P = json.load(open(f"{D}/px_full.json"))   # every member incl. vanished companies (ndx_full.py, fetch_dead.py, build_px.py; since round 12)
 days = sorted(P["QQQ"]); N = len(days)
-mem = sorted((datetime.date.fromisoformat(d) + datetime.timedelta(days=60), set(v)) for d, v in json.load(open(f"{D}/tickers_by_date.json")).items())
+mem = sorted((datetime.date.fromisoformat(d) + datetime.timedelta(days=60), set(v)) for d, v in json.load(open(f"{D}/members_full.json")).items())
 def members(day):
     m = None
     for avail, v in mem:

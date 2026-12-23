@@ -24,7 +24,7 @@ def basket(score, n=10, keep=0, inv=False, lag=0, cost=0.001):
         if i in due:
             k = due[i]; o = sorted(score[k], key=lambda t: -score[k][t])
             held = [t for t in held if t in o[:keep]][:n]; held += [t for t in o if t not in held][:n - len(held)]
-            z = {t: (1 / V[k].get(t, 0.4) if inv else 1.0) for t in held}; tot = sum(z.values()); nw = {t: x / tot for t, x in z.items()}
+            z = {t: (1 / max(0.1, V[k].get(t, 0.4)) if inv else 1.0) for t in held}; tot = sum(z.values()); nw = {t: x / tot for t, x in z.items()}
             c = cost * sum(abs(nw.get(t, 0) - w.get(t, 0)) for t in set(nw) | set(w)); w = nw
         r = sum(x * R[t][i] for t, x in w.items()); out[i] = (1 + r) * (1 - c) - 1
         w = {t: x * (1 + R[t][i]) / (1 + r) for t, x in w.items()}

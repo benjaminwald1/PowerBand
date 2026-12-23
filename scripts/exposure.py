@@ -69,8 +69,8 @@ json.dump({
     "caveats": [
         "The 2x and 3x funds reset every day, so in choppy markets they lose ground even when the index ends flat.",
         "It adjusts once a week. A sudden crash in between (like 1987's one-day 23% drop) would hit the borrowed part hard.",
-        "Tested 2005 to 2026 with the Nasdaq 100 members of each year from QQQ's SEC filings: about 28% a year against QQQ's 14.6%, worst drop 76%. Companies that no longer trade are missing from the test (their prices are gone), which flatters the stock-picking part by roughly 3 to 5 points a year (checked against the equal-weight fund QQEW).",
-        "It trailed QQQ in 9 of 22 years, including 2026 so far (-2% against +10%): 10 stocks and borrowed money can both go wrong.",
+        "Tested 2005 to 2026 with the Nasdaq 100 members of each year from QQQ's SEC filings: about 26% a year against QQQ's 14.6%, worst drop 76%. The test includes companies that no longer trade: about 75% of members in 2005, 90% from 2008 and nearly all from 2013. The picks hurt this rule in 2005 to 2015 and helped in 2016 to 2026.",
+        "It trailed QQQ in 9 of 22 years, including 2026 so far (-5% against +10%): 10 stocks and borrowed money can both go wrong.",
         "Past returns do not predict future ones. Paper money only.",
     ],
 }, open(TP, "w"), indent=1)

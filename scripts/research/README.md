@@ -14,3 +14,7 @@ Round 10 (2026-12-23), stock picks inside the Nasdaq 100:
    `picks_lev.py` adds the live leverage rule (picks + TQQQ) and with `page` writes data/strategy.json.
 
 Round 11 (2026-12-23): `improve.py` tests a fixed list of upgrades on 2005-2015 and 2016-2026 separately and measures the missing-company bias (about 3 to 5 points a year on the stock-picking part, against QQEW); `improve2.py` stress-tests the winner. Chosen: a pick stays until it leaves the top 20.
+
+Round 12 (2026-12-23), complete data. Run in order: `ndx_full.py` (every member row, replaces ndx_members.py's lists), `fetch_dead.py`, `build_px.py` (needs
+Kaggle marketneutral/quandl-wiki-prices-us-equites as .local/learn/wiki/wiki.zip, or the cached wiki_part.json), then `improve.py`, `improve2.py`, `picks_wf.py`, `final_check.py`.
+All picks tests now read px_full.json. Result: rule with picks 26.3%/yr vs 24.8% on QQQ since 2005 (2005-15: 11.7 vs 14.0; 2016-26: 42.8 vs 36.8). Rule unchanged.
