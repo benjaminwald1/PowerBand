@@ -2,6 +2,8 @@
 """Daily paper-trading roll (stdlib only). After each market close:
  1. fill yesterday's queued orders at today's OPEN price: sells first, then buys with the cash there is,
  2. mark the account to today's CLOSE (cash + shares * close) and record it,
+ 1b. pay dividends: a stock held at the open of its ex-dividend date pays its dividend into cash
+     (SGOV's monthly payout is the T-bill interest), and the cash is reinvested by the next top-up,
  3. queue tomorrow's orders. When the targets in data/seed/targets.json change version, rebalance every
     stock to its new target weight (sell what is over, buy what is under), as the backtest does.
     Otherwise only top each stock up toward its target with cash above the buffer. No sells on price.
@@ -12,15 +14,15 @@ LG = json.load(open("data/ledger.json")); plan = json.load(open("data/plan.json"
 rows = {r["ticker"]: r["target_pct"] / 100 for r in plan["portfolios"][0]["rebalance"]["rows"]}
 buffer = plan["portfolios"][0]["cash_buffer_pct"] / 100
 MIN = 5   # smallest order worth placing, dollars
-LG.setdefault("lots", []); LG.setdefault("sells", [])
+LG.setdefault("lots", []); LG.setdefault("sells", []); LG.setdefault("dividends", [])
 tickers = sorted(set(rows) | set(LG["positions"]))   # include stocks still held that a new filing dropped, so they can be sold
 BENCH = LG["bench"]["symbol"]
 restart = any(o.get("why") == "new start" for o in LG["pending"])   # a fresh account: start the index comparison at its first buy
-bars = {}
+bars, divs = {}, {}
 for t in tickers + ([BENCH] if restart else []):
     for host in ("query1", "query2"):
         try:
-            r = urllib.request.Request(f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(t)}?range=1mo&interval=1d",
+            r = urllib.request.Request(f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(t)}?range=1mo&interval=1d&events=div",
                                        headers={"User-Agent": "Mozilla/5.0"})
             d = json.load(urllib.request.urlopen(r, timeout=20))["chart"]["result"][0]
             off = d["meta"].get("gmtoffset", -18000); q = d["indicators"]["quote"][0]
@@ -29,6 +31,7 @@ for t in tickers + ([BENCH] if restart else []):
                 q["close"][-1] = d["meta"]["regularMarketPrice"]   # Yahoo can leave the day's close empty for hours; its final market price is the close
             bars[t] = {datetime.datetime.utcfromtimestamp(ts + off).strftime("%Y-%m-%d"): (o, c)
                        for ts, o, c in zip(d["timestamp"], q["open"], q["close"]) if o and c}
+            divs[t] = {datetime.datetime.utcfromtimestamp(int(k) + off).strftime("%Y-%m-%d"): v["amount"] for k, v in d.get("events", {}).get("dividends", {}).items()}
             closed = time.time() >= end
             break
         except Exception as e:
@@ -62,6 +65,11 @@ def sell(t, sh, px, d):
                         "basis": round(basis, 2), "gain": round(gain, 2), "long_term_gain": round(longt, 2), "short_term_gain": round(gain - longt, 2)})
 
 for d in todo:
+    for t, h in list(LG["positions"].items()):                # 1b) dividends, to whoever held the stock before today's trades
+        amt = divs.get(t, {}).get(d)
+        if amt and not any(x["date"] == d and x["ticker"] == t for x in LG["dividends"]):
+            cash = round(h["shares"] * amt, 2); LG["cash"] += cash
+            LG["dividends"].append({"date": d, "ticker": t, "shares": round(h["shares"], 6), "per_share": amt, "dollars": cash})
     sells = [o for o in LG["pending"] if o["dollars"] < 0]; buys = [o for o in LG["pending"] if o["dollars"] > 0]
     for o in sells:                                            # 1) fill queued orders at the open, sells first
         if o["ticker"] not in LG["positions"]: continue
