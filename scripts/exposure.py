@@ -10,7 +10,7 @@ plain QQQ (1x). The exposure is built from two neighbouring funds:
 Trend guard (added 2026-12-21, research: scripts/research/losses.py): while QQQ's close is below its 200-day
 average, exposure is capped at 1x (plain QQQ; it was 0.5x with T-bills until 2026-12-23). Big crashes (2000-02, 2008, 2022) happened below that average.
 Stock picks (added 2026-12-23, research: scripts/research/picks.py, picks_lev.py): the 1x part is not QQQ but the 10
-Nasdaq 100 stocks with the biggest 6-month gain at the last month-end (scripts/ndx.py). Exposure E is built as
+Nasdaq 100 stocks with the biggest 6-month gain at the last month-end, each kept until it leaves the top 20 (scripts/ndx.py). Exposure E is built as
     (3 - E)/2 in the picks, equal weight  +  (E - 1)/2 in TQQQ (3x)      so picks + 3 x TQQQ = E, with no margin.
 Writes data/seed/targets.json with a new version each week and each new month, which makes roll.py rebalance to it.
 Usage: python3 scripts/exposure.py [--force]"""
@@ -53,14 +53,14 @@ r = [px[i][1] / px[i - 1][1] - 1 for i in range(1, len(px))][-2520:]
 vol, ga, gb, lr = garch.forecast(r)
 ma = statistics.mean(x[1] for x in px[-TREND_DAYS:]); below = px[-1][1] < ma
 e = round(max(FLOOR, min(MAXL, TARGET / vol, TREND_CAP if below else MAXL)), 3)
-pk, pk_asof, pk_n = ndx.picks(last)
+pk, pk_asof, pk_n = ndx.picks(last, [p["ticker"] for p in old.get("picks", [])])
 for t, n, _ in pk: NAMES[t] = n
 wts = {t: round(x * 100, 1) for t, x in split(e, pk).items() if x * 100 >= 0.1}
 json.dump({
     "version": ver, "as_of": last.isoformat(),
     "source": f"Top 10 Nasdaq 100 stocks by momentum, plus a volatility target: {e:.2f}x exposure this week",
     "method": f"Each week, aim for {TARGET * 100:.0f}% yearly swings: exposure = {TARGET * 100:.0f}% / next week's forecast swing ({vol * 100:.1f}%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain {DAYS}-day swing is {v63 * 100:.1f}%), never below {FLOOR:.0f}x (always fully in stocks), capped at {MAXL:.0f}x, and at {TREND_CAP:.0f}x while QQQ is below its {TREND_DAYS}-day average (now {'below' if below else 'above'}: {px[-1][1]:.2f} vs {ma:.2f}). "
-              f"The stock part is the {len(pk)} Nasdaq 100 stocks (of {pk_n} with prices) that rose most over the 6 months to {pk_asof}, equal weight; above 1x some of the money moves to the 3x Nasdaq 100 fund (TQQQ): (E-1)/2 in TQQQ and the rest in the picks.",
+              f"The stock part is the {len(pk)} Nasdaq 100 stocks (of {pk_n} with prices) that rose most over the 6 months to {pk_asof}, equal weight, each kept until it falls out of the top {ndx.KEEP}; above 1x some of the money moves to the 3x Nasdaq 100 fund (TQQQ): (E-1)/2 in TQQQ and the rest in the picks.",
     "picks": [{"ticker": t, "name": n, "gain_6m_pct": g} for t, n, g in pk], "picks_as_of": pk_asof,
     "exposure": e, "vol_pct": round(vol * 100, 1), "target_vol_pct": TARGET * 100, "max_exposure": MAXL, "lookback_days": DAYS, "swing_63d_pct": round(v63 * 100, 1),
     "trend": {"days": TREND_DAYS, "cap": TREND_CAP, "average": round(ma, 2), "close": round(px[-1][1], 2), "below": below},
@@ -69,8 +69,8 @@ json.dump({
     "caveats": [
         "The 2x and 3x funds reset every day, so in choppy markets they lose ground even when the index ends flat.",
         "It adjusts once a week. A sudden crash in between (like 1987's one-day 23% drop) would hit the borrowed part hard.",
-        "Tested 2005 to 2026 with the Nasdaq 100 members of each year from QQQ's SEC filings: about 27% a year against QQQ's 14.6%, worst drop 75%. Companies that no longer trade are missing from the test (their prices are gone), which flatters it somewhat; holding every member equally earned the same as QQQ, so the bias looks small.",
-        "It trailed QQQ in 9 of 22 years, including 2026 so far (-11% against +10%): 10 stocks and borrowed money can both go wrong.",
+        "Tested 2005 to 2026 with the Nasdaq 100 members of each year from QQQ's SEC filings: about 28% a year against QQQ's 14.6%, worst drop 76%. Companies that no longer trade are missing from the test (their prices are gone), which flatters the stock-picking part by roughly 3 to 5 points a year (checked against the equal-weight fund QQEW).",
+        "It trailed QQQ in 9 of 22 years, including 2026 so far (-2% against +10%): 10 stocks and borrowed money can both go wrong.",
         "Past returns do not predict future ones. Paper money only.",
     ],
 }, open(TP, "w"), indent=1)

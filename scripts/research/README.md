@@ -12,3 +12,5 @@ Round 10 (2026-12-23), stock picks inside the Nasdaq 100:
 3. `python3 scripts/research/fetch_px.py` caches adjusted daily closes for every member found.
 4. `picks.py` tests momentum picks against QQQ and an equal-weight control; `picks_wf.py` chooses the version walk-forward;
    `picks_lev.py` adds the live leverage rule (picks + TQQQ) and with `page` writes data/strategy.json.
+
+Round 11 (2026-12-23): `improve.py` tests a fixed list of upgrades on 2005-2015 and 2016-2026 separately and measures the missing-company bias (about 3 to 5 points a year on the stock-picking part, against QQEW); `improve2.py` stress-tests the winner. Chosen: a pick stays until it leaves the top 20.

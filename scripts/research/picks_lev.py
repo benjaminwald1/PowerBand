@@ -41,7 +41,7 @@ for start in (() if "page" in ARGS else ("2005-01-03", "2016-01-04")):
 
 if "page" in ARGS:
     import json
-    start = "2005-01-03"; b, s = sim(SIG["6-month momentum"], 10, start); eq, s = run([None] * s + b, start); lq, _ = live_rule(start)
+    start = "2005-01-03"; b, s = sim(SIG["6-month momentum"], 10, start, keep=20); eq, s = run([None] * s + b, start); lq, _ = live_rule(start)
     rs, ld = h["g"]["rs"], {d: i for i, d in enumerate(ldates)}
     qq, sp = [1.0], [1.0]
     for i in range(s + 1, N):
@@ -54,15 +54,15 @@ if "page" in ARGS:
     dd = {k: r1(stats(c, s)[1]) for k, c in cv.items()}
     full = [y for y in years if not y.get("partial")]
     json.dump({"tested": days[-1], "name": "Top 10 Nasdaq 100 stocks by momentum, with a volatility target (up to 3x)",
-        "rules": ["Stocks: once a month, rank the Nasdaq 100 members by their gain over the last 6 months (126 trading days, dividends included) and hold the top 10 in equal amounts. Momentum: stocks that have been rising tend to keep rising for a while.",
+        "rules": ["Stocks: once a month, rank the Nasdaq 100 members by their gain over the last 6 months (126 trading days, dividends included) and hold the top 10 in equal amounts. A stock already held stays until it falls out of the top 20, so winners run and there are fewer trades. Momentum: stocks that have been rising tend to keep rising for a while.",
                   "How much: once a week, forecast how much the Nasdaq 100 (QQQ) will swing next week with a GARCH(1,1) model fitted on 10 years of daily moves, and hold 60% divided by that forecast in exposure, between 1x and 3x.",
                   "Trend guard: while QQQ closes below its 200-day average, hold 1x: all of it in the 10 picks, no borrowing.",
                   "Above 1x, part of the money moves from the picks to the 3x Nasdaq 100 fund (TQQQ): (exposure - 1)/2 in TQQQ, the rest in the picks. At 3x it is all TQQQ. No margin is used.",
-                  "History: chosen on 2026-12-05 as a volatility target on QQQ; GARCH, the 60% target and the trend guard came on 2026-12-21; on 2026-12-23 the owner chose to stay fully in stocks (no Treasury bills) and to pick stocks instead of holding the whole index. The picks added about 2 points a year to the same rule in the test (scripts/research/picks_lev.py) and cut 2022's loss from 49% to 40%."],
+                  "History: chosen on 2026-12-05 as a volatility target on QQQ; GARCH, the 60% target and the trend guard came on 2026-12-21; on 2026-12-23 the owner chose to stay fully in stocks (no Treasury bills) and to pick stocks instead of holding the whole index. The same day the picks got the rule that a winner stays until it leaves the top 20, which did better in both halves of the test (scripts/research/improve.py, improve2.py)."],
         "cols": [["new", "Top 10 momentum + volatility target"], ["qqq", "Nasdaq 100 (QQQ)"], ["spy", "S&P 500"]], "years": years,
         "summary": [span("2005 to now, per year", "2005-01-03", None), span("2016 to now, per year", "2016-01-04", None), span("2008", "2008-01-02", "2009-01-02"), {"label": "Worst drop since 2005", **dd}],
-        "takeaway": f"It made +100% or more in {sum(y['new'] >= 100 for y in full)} of {len(full)} full years and lost half or more in {sum(y['new'] <= -50 for y in full)}. It beat QQQ in {sum(y['new'] > y['qqq'] for y in full)} of {len(full)} years. The gain comes from borrowing in calm years and from riding the strongest stocks; It trailed QQQ in choppy years when the borrowed part lost ground (2005, 2011, 2016, 2018) and in 2026 so far, when the stocks that had led turned down.",
-        "caveats": ["Members of each year come from QQQ's own SEC filings (yearly to 2018, quarterly since), used only 60 days after their date. Companies that no longer trade are missing because their prices are gone, which flatters the test somewhat; holding every member equally earned about the same as QQQ (14.9% vs 14.6% a year), so the effect looks small.",
-                    "TQQQ is modelled as 3x QQQ's daily return minus borrowing (T-bill rate + 0.5%) and a 0.95% fee; trades cost 0.1% per dollar. Eight versions of the stock rule were tried before this one was chosen, so expect less than the test shows.",
+        "takeaway": f"It made +100% or more in {sum(y['new'] >= 100 for y in full)} of {len(full)} full years and lost half or more in {sum(y['new'] <= -50 for y in full)}. It beat QQQ in {sum(y['new'] > y['qqq'] for y in full)} of {len(full)} years. The gain comes from borrowing in calm years and from riding the strongest stocks. Years it trailed QQQ: {', '.join(str(y['year']) + (' so far' if y.get('partial') else '') for y in years if y['new'] < y['qqq'])}.",
+        "caveats": ["Members of each year come from QQQ's own SEC filings (yearly to 2018, quarterly since), used only 60 days after their date. Companies that no longer trade are missing because their prices are gone, and that flatters the stock-picking part: holding every member we have prices for earned about 5 points a year more than the real equal-weight Nasdaq 100 fund (QQEW) up to 2015 and about 3 points more since. Trust the later years more: since 2020 about 9 in 10 members are covered.",
+                    "TQQQ is modelled as 3x QQQ's daily return minus borrowing (T-bill rate + 0.5%) and a 0.95% fee; trades cost 0.1% per dollar. About 25 versions of the stock rule were tried before this one was chosen, so expect less than the test shows.",
                     "Past returns do not predict future ones. Paper money only."]}, open("data/strategy.json", "w"), indent=1)
     print("wrote data/strategy.json")

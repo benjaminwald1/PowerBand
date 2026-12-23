@@ -2,7 +2,8 @@
 Members come from QQQ's own SEC filings (fetch_ndx.py, ndx_members.py), each used only from 60 days after its date
 (when it was public). Monthly rebalance, equal weight, 0.1% per dollar traded. Prices: adjusted closes (fetch_px.py).
 Control: equal weight of every member we have prices for - whatever it beats QQQ by is the bias from the
-companies Yahoo no longer has (mostly failures), not skill."""
+companies Yahoo no longer has, not skill. (Beating QQQ is a poor yardstick for that: improve.py compares the control with
+QQEW, the real equal-weight fund, and finds a bias of roughly 3 to 5 points a year.)"""
 import json, os, math, statistics, datetime, sys
 D = ".local/learn/ndx"; COST = 0.001
 P = {f[:-5]: json.load(open(f"{D}/px/{f}")) for f in os.listdir(f"{D}/px")}
@@ -24,15 +25,15 @@ def vol(t, i, n=126):
 SIG = {"12-1 momentum": lambda t, i: ret(t, i, 252, 21), "6-month momentum": lambda t, i: ret(t, i, 126),
        "12-1 mom / swing": lambda t, i: (lambda r, v: r / v if r is not None and v else None)(ret(t, i, 252, 21), vol(t, i)),
        "3-month momentum": lambda t, i: ret(t, i, 63)}
-def sim(sig, n, start):
-    s = next(i for i, d in enumerate(days) if d >= start); v, w, eq = 1.0, {}, [1.0]
+def sim(sig, n, start, keep=0):
+    s = next(i for i, d in enumerate(days) if d >= start); v, w, eq, pickd = 1.0, {}, [1.0], []
     for i in range(s + 1, N):
         if days[i][5:7] != days[i - 1][5:7] or i == s + 1:       # first day of each month: rebalance at yesterday's close
             m = members(days[i - 1]) or set()
             if sig is None: pickd = [t for t in m if px(t, i - 1)]
             else:
                 sc = sorted(((sig(t, i - 1), t) for t in m if px(t, i - 1)), key=lambda x: -(x[0] if x[0] is not None else -9))
-                pickd = [t for x, t in sc if x is not None][:n]
+                o = [t for x, t in sc if x is not None]; kp = [t for t in pickd if t in o[:keep]][:n]; pickd = kp + [t for t in o if t not in kp][:n - len(kp)]
             nw = {t: 1 / len(pickd) for t in pickd} if pickd else {}
             v *= 1 - COST * sum(abs(nw.get(t, 0) - w.get(t, 0)) for t in set(nw) | set(w)); w = nw
         g = 0.0; nw = {}

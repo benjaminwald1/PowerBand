@@ -2,11 +2,12 @@
 Members come from Invesco QQQ Trust's latest quarterly N-PORT filing on SEC EDGAR, matched to tickers by CUSIP through
 data/seed/nasdaq100.json (a new member's ticker is looked up on Yahoo by name). If SEC can't be reached, the saved list is used.
 Picks: the TOP stocks by 6-month gain (126 trading days, dividends included) measured at the last close of the previous
-month, so they change once a month."""
+month, so they change once a month. A stock already held stays until it falls out of the top KEEP (research:
+scripts/research/improve.py, improve2.py; added 2026-12-23), which means fewer trades and lets winners run."""
 import datetime, html, json, os, re, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MP = os.path.join(ROOT, "data", "seed", "nasdaq100.json")
-TOP, LOOKBACK = 10, 126
+TOP, KEEP, LOOKBACK = 10, 20, 126
 
 def _get(u, ua, timeout=30):
     return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua}), timeout=timeout).read()
@@ -51,8 +52,13 @@ def _closes(t):
         except Exception: time.sleep(0.5)
     return None
 
-def picks(today):
-    """[(ticker, name, 6-month gain)] for the TOP members, measured at the last close before today's month began."""
+def choose(ranked, held):
+    """ranked: tickers, best first. Keep held ones still in the top KEEP, then fill up to TOP with the best of the rest."""
+    keep = [t for t in ranked[:KEEP] if t in held][:TOP]
+    return keep + [t for t in ranked if t not in keep][:TOP - len(keep)]
+
+def picks(today, held=()):
+    """[(ticker, name, 6-month gain)] of the chosen members, measured at the last close before today's month began."""
     m = members(); month0 = today.replace(day=1); sc = []
     for t, n in sorted(m.items()):
         c = [x for x in (_closes(t) or []) if x[0] < month0]
@@ -60,4 +66,5 @@ def picks(today):
         time.sleep(0.1)
     if len(sc) < 0.8 * len(m): raise RuntimeError(f"prices for only {len(sc)} of {len(m)} members")
     sc.sort(reverse=True)
-    return [(t, n, round(g * 100, 1)) for g, t, n, _ in sc[:TOP]], sc[0][3].isoformat(), len(sc)
+    ch = set(choose([x[1] for x in sc], set(held)))
+    return [(t, n, round(g * 100, 1)) for g, t, n, _ in sc if t in ch], sc[0][3].isoformat(), len(sc)
