@@ -4,14 +4,14 @@
  "rules": [
   "Once a week, forecast how much the Nasdaq 100 (QQQ) will swing next week with a GARCH(1,1) model, fitted by maximum likelihood on the last 10 years of daily moves. It reacts fast to big days and fades back toward the long-run level, unlike a plain 63-day average.",
   "Hold 60% divided by that forecast in Nasdaq 100 exposure, never more than 3x. If QQQ is expected to swing 20% or less, that is the full 3x; at 40%, 1.5x; at 60%, 1x.",
-  "Trend guard: while QQQ closes below its 200-day average, hold at most 0.5x. The big crashes (2000 to 2002, 2008, 2022) all happened below that average.",
-  "Above 1x it borrows through the 2x (QLD) and 3x (TQQQ) Nasdaq 100 funds; below 1x the rest sits in Treasury bills (SGOV).",
-  "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002. The target was raised from 30% to 40% on 2026-12-21 for higher returns with deeper crashes, and the same day the GARCH forecast replaced the 63-day swing after beating it in a test on unseen years (scripts/research/models.py). Later that day the target went to 60%, a moonshot setting chosen to aim for +100% years, which also brings much deeper crashes. The trend guard was added the same day to cut those losses: it kept 5 of the 6 years of +100% and cut the years losing half or more from 4 to 1."
+  "Trend guard: while QQQ closes below its 200-day average, hold plain QQQ (1x), no borrowing. The big crashes (2000 to 2002, 2008, 2022) all happened below that average.",
+  "Always fully in stocks: never below 1x, never in Treasury bills. Above 1x it borrows through the 2x (QLD) and 3x (TQQQ) Nasdaq 100 funds.",
+  "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002. The target was raised from 30% to 40% on 2026-12-21 for higher returns with deeper crashes, and the same day the GARCH forecast replaced the 63-day swing after beating it in a test on unseen years (scripts/research/models.py). Later that day the target went to 60%, a moonshot setting chosen to aim for +100% years, which also brings much deeper crashes. The trend guard was added the same day to cut those losses: it kept 5 of the 6 years of +100% and cut the years losing half or more from 4 to 1. On 2026-12-23 the owner chose to stay fully in stocks: the floor went to 1x and the guard holds plain QQQ instead of half T-bills. That earns more (25% a year since 2003 instead of 23%) with deeper crashes (worst 90% instead of 81%, two years losing half instead of one); scripts/research/allstock.py."
  ],
  "cols": [
   [
    "new",
-   "Moonshot 60% + trend guard"
+   "All-stock moonshot 60% + trend guard"
   ],
   [
    "qqq",
@@ -25,43 +25,43 @@
  "years": [
   {
    "year": 2000,
-   "new": -33.7,
+   "new": -45.5,
    "qqq": -36.1,
    "spy": -9.7
   },
   {
    "year": 2001,
-   "new": -18.6,
+   "new": -34.7,
    "qqq": -33.3,
    "spy": -11.8
   },
   {
    "year": 2002,
-   "new": -24.7,
+   "new": -39.8,
    "qqq": -37.4,
    "spy": -21.6
   },
   {
    "year": 2003,
-   "new": 63.5,
+   "new": 77.0,
    "qqq": 49.7,
    "spy": 28.2
   },
   {
    "year": 2004,
-   "new": -5.1,
+   "new": -0.4,
    "qqq": 10.5,
    "spy": 10.7
   },
   {
    "year": 2005,
-   "new": -38.2,
+   "new": -33.0,
    "qqq": 1.6,
    "spy": 4.8
   },
   {
    "year": 2006,
-   "new": -0.8,
+   "new": 0.5,
    "qqq": 7.1,
    "spy": 15.8
   },
@@ -73,37 +73,37 @@
   },
   {
    "year": 2008,
-   "new": -50.9,
+   "new": -59.8,
    "qqq": -41.7,
    "spy": -36.8
   },
   {
    "year": 2009,
-   "new": 103.2,
+   "new": 119.5,
    "qqq": 54.7,
    "spy": 26.4
   },
   {
    "year": 2010,
-   "new": 18.9,
+   "new": 29.1,
    "qqq": 20.1,
    "spy": 15.1
   },
   {
    "year": 2011,
-   "new": -45.9,
+   "new": -38.4,
    "qqq": 3.5,
    "spy": 1.9
   },
   {
    "year": 2012,
-   "new": 27.2,
+   "new": 31.5,
    "qqq": 18.1,
    "spy": 16.0
   },
   {
    "year": 2013,
-   "new": 125.6,
+   "new": 128.3,
    "qqq": 36.6,
    "spy": 32.3
   },
@@ -115,13 +115,13 @@
   },
   {
    "year": 2015,
-   "new": 14.7,
+   "new": 15.4,
    "qqq": 9.4,
    "spy": 1.2
   },
   {
    "year": 2016,
-   "new": -9.4,
+   "new": -5.0,
    "qqq": 7.1,
    "spy": 12.0
   },
@@ -133,19 +133,19 @@
   },
   {
    "year": 2018,
-   "new": 1.6,
+   "new": -2.2,
    "qqq": -0.1,
    "spy": -4.6
   },
   {
    "year": 2019,
-   "new": 80.1,
+   "new": 90.2,
    "qqq": 39.0,
    "spy": 31.2
   },
   {
    "year": 2020,
-   "new": 116.3,
+   "new": 131.7,
    "qqq": 48.4,
    "spy": 18.3
   },
@@ -157,13 +157,13 @@
   },
   {
    "year": 2022,
-   "new": -44.2,
+   "new": -50.9,
    "qqq": -32.6,
    "spy": -18.2
   },
   {
    "year": 2023,
-   "new": 116.2,
+   "new": 129.4,
    "qqq": 54.9,
    "spy": 26.2
   },
@@ -175,13 +175,13 @@
   },
   {
    "year": 2025,
-   "new": 35.2,
+   "new": 36.5,
    "qqq": 20.8,
    "spy": 17.7
   },
   {
    "year": 2026,
-   "new": -9.9,
+   "new": -7.5,
    "qqq": 6.9,
    "spy": 7.6,
    "partial": true
@@ -190,30 +190,30 @@
  "summary": [
   {
    "label": "2003 to now, per year",
-   "new": 22.8,
+   "new": 25.2,
    "qqq": 15.6,
    "spy": 11.2
   },
   {
    "label": "1999 to now, per year",
-   "new": 20.1,
+   "new": 19.3,
    "qqq": 10.3,
    "spy": 8.3
   },
   {
    "label": "2000 to 2002, per year",
-   "new": -26.1,
+   "new": -40.3,
    "qqq": -35.8,
    "spy": -14.6
   },
   {
    "label": "Worst drop since 1999",
-   "new": -80.6,
+   "new": -90.3,
    "qqq": -83.0,
    "spy": -55.2
   }
  ],
- "takeaway": "It made +100% or more in 5 of 26 full years and lost half or more in 1. Since 2003 it earned about 7 points a year more than QQQ, but it beat QQQ in only 15 of 24 years, and its worst drop since 1999 was 81%. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would hit hard.",
+ "takeaway": "It made +100% or more in 5 of 26 full years and lost half or more in 2. Since 2003 it earned about 10 points a year more than QQQ, but it beat QQQ in only 15 of 24 years, and its worst drop since 1999 was 90%. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would hit hard.",
  "caveats": [
   "Before 2002 there is not enough history to fit the model, so those years use the 63-day swing. The 2000 to 2026 figures are a model: QQQ's daily returns times the exposure, minus borrowing cost (T-bill rate + 0.5%), the 2x and 3x funds' 0.95% fee and 0.1% per dollar traded. The model matches the real QLD and TQQQ within 0.2% a year.",
   "The settings were picked with hindsight on this same record, so expect less in the future.",

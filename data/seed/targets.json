@@ -1,24 +1,24 @@
 {
  "version": "vt-2026-W52",
- "as_of": "2026-12-21",
- "source": "Nasdaq 100 with a volatility target: 0.50x exposure this week",
- "method": "Each week, aim for 60% yearly swings: exposure = 60% / next week's forecast swing (32.7%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain 63-day swing is 33.1%), capped at 3x, and at 0.5x while QQQ is below its 200-day average (now below: 677.99 vs 687.53). Above 1x it borrows through the 2x and 3x Nasdaq 100 funds; below 1x the rest sits in Treasury bills.",
- "exposure": 0.5,
- "vol_pct": 32.7,
+ "as_of": "2026-12-23",
+ "source": "Nasdaq 100 with a volatility target: 1.00x exposure this week",
+ "method": "Each week, aim for 60% yearly swings: exposure = 60% / next week's forecast swing (30.8%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain 63-day swing is 33.1%), never below 1x (always fully in stocks), capped at 3x, and at 1x while QQQ is below its 200-day average (now below: 671.75 vs 687.85). Above 1x it borrows through the 2x and 3x Nasdaq 100 funds; below 1x the rest sits in Treasury bills.",
+ "exposure": 1.0,
+ "vol_pct": 30.8,
  "target_vol_pct": 60.0,
  "max_exposure": 3.0,
  "lookback_days": 63,
  "swing_63d_pct": 33.1,
  "trend": {
   "days": 200,
-  "cap": 0.5,
-  "average": 687.53,
-  "close": 677.99,
+  "cap": 1.0,
+  "average": 687.85,
+  "close": 671.75,
   "below": true
  },
  "garch": {
-  "alpha": 0.1267,
-  "beta": 0.8503,
+  "alpha": 0.1278,
+  "beta": 0.8491,
   "long_run_swing_pct": 23.1,
   "horizon_days": 5
  },
@@ -26,18 +26,13 @@
   {
    "ticker": "QQQ",
    "name": "Invesco QQQ Trust (Nasdaq 100)",
-   "weight": 50.0
-  },
-  {
-   "ticker": "SGOV",
-   "name": "iShares 0-3 Month Treasury Bond ETF (cash)",
-   "weight": 50.0
+   "weight": 100.0
   }
  ],
  "caveats": [
   "The 2x and 3x funds reset every day, so in choppy markets they lose ground even when the index ends flat.",
   "It adjusts once a week. A sudden crash in between (like 1987's one-day 23% drop) would hit the borrowed part hard.",
-  "Moonshot setting with a trend guard. Tested 2000 to 2025: +100% or more in 5 of 26 years, a loss of half or more in 1 (2008), worst drop since 1999 81%. About 23% a year since 2003 against QQQ's 15.6%, and 20% a year since 1999 against 10%.",
+  "All-stock moonshot setting with a trend guard. Tested 2000 to 2025: +100% or more in 5 of 26 years, a loss of half or more in 2 (2008 and 2022), worst drop since 1999 90%. About 25% a year since 2003 against QQQ's 15.6%, and 19% a year since 1999 against 10%.",
   "Past returns do not predict future ones. Paper money only."
  ]
 }

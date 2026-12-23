@@ -76,8 +76,8 @@ if __name__ == "__main__":
             G[i] = math.sqrt(sum(v0 + (a_ + b_) ** k * (h - v0) for k in range(5)) / 5 * 252)
         def live(i):
             v = G[i] if G[i] is not None else vol(i, 63)
-            cap = 0.5 if i >= 200 and Q[i] < ma(i, 200) else 3.0   # trend guard
-            return 1.0 if v is None else max(0.0, min(3.0, cap, 0.60 / v))
+            cap = 1.0 if i >= 200 and Q[i] < ma(i, 200) else 3.0   # trend guard
+            return 1.0 if v is None else max(1.0, min(3.0, cap, 0.60 / v))   # 1x floor: always in stocks
         cv = {"new": run(live, 5), "qqq": run(const(1))}
         cv["spy"] = [1.0]
         for i in range(1, len(dates)): cv["spy"].append(cv["spy"][-1] * (1 + rs[i]))
@@ -92,10 +92,10 @@ if __name__ == "__main__":
         json.dump({"tested": dates[-1], "name": "Nasdaq 100 with a volatility target (up to 3x)",
             "rules": ["Once a week, forecast how much the Nasdaq 100 (QQQ) will swing next week with a GARCH(1,1) model, fitted by maximum likelihood on the last 10 years of daily moves. It reacts fast to big days and fades back toward the long-run level, unlike a plain 63-day average.",
                       "Hold 60% divided by that forecast in Nasdaq 100 exposure, never more than 3x. If QQQ is expected to swing 20% or less, that is the full 3x; at 40%, 1.5x; at 60%, 1x.",
-                      "Trend guard: while QQQ closes below its 200-day average, hold at most 0.5x. The big crashes (2000 to 2002, 2008, 2022) all happened below that average.",
-                      "Above 1x it borrows through the 2x (QLD) and 3x (TQQQ) Nasdaq 100 funds; below 1x the rest sits in Treasury bills (SGOV).",
-                      "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002. The target was raised from 30% to 40% on 2026-12-21 for higher returns with deeper crashes, and the same day the GARCH forecast replaced the 63-day swing after beating it in a test on unseen years (scripts/research/models.py). Later that day the target went to 60%, a moonshot setting chosen to aim for +100% years, which also brings much deeper crashes. The trend guard was added the same day to cut those losses: it kept 5 of the 6 years of +100% and cut the years losing half or more from 4 to 1."],
-            "cols": [["new", "Moonshot 60% + trend guard"], ["qqq", "Nasdaq 100 (QQQ)"], ["spy", "S&P 500"]], "years": years,
+                      "Trend guard: while QQQ closes below its 200-day average, hold plain QQQ (1x), no borrowing. The big crashes (2000 to 2002, 2008, 2022) all happened below that average.",
+                      "Always fully in stocks: never below 1x, never in Treasury bills. Above 1x it borrows through the 2x (QLD) and 3x (TQQQ) Nasdaq 100 funds.",
+                      "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002. The target was raised from 30% to 40% on 2026-12-21 for higher returns with deeper crashes, and the same day the GARCH forecast replaced the 63-day swing after beating it in a test on unseen years (scripts/research/models.py). Later that day the target went to 60%, a moonshot setting chosen to aim for +100% years, which also brings much deeper crashes. The trend guard was added the same day to cut those losses: it kept 5 of the 6 years of +100% and cut the years losing half or more from 4 to 1. On 2026-12-23 the owner chose to stay fully in stocks: the floor went to 1x and the guard holds plain QQQ instead of half T-bills. That earns more (25% a year since 2003 instead of 23%) with deeper crashes (worst 90% instead of 81%, two years losing half instead of one); scripts/research/allstock.py."],
+            "cols": [["new", "All-stock moonshot 60% + trend guard"], ["qqq", "Nasdaq 100 (QQQ)"], ["spy", "S&P 500"]], "years": years,
             "summary": [span("2003 to now, per year", "2003-01-02", None), span("1999 to now, per year", "1999-03-11", None), span("2000 to 2002, per year", "2000-01-03", "2003-01-02"),
                         {"label": "Worst drop since 1999", **{k: r1(stats(c, 1, len(dates))["dd"]) for k, c in cv.items()}}],
             "takeaway": f"It made +100% or more in {sum(y['new'] >= 100 for y in years)} of {len(years) - 1} full years and lost half or more in {sum(y['new'] <= -50 for y in years)}. Since 2003 it earned about {s3['new'] - s3['qqq']:.0f} points a year more than QQQ, but it beat QQQ in only {beat} of {len(years) - 3} years, and its worst drop since 1999 was {-dd['new']:.0f}%. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would hit hard.",
