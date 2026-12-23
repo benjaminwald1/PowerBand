@@ -9,11 +9,14 @@ plain QQQ (1x). The exposure is built from two neighbouring funds:
     0-1x: QQQ + SGOV (T-bills)     1-2x: QQQ + QLD (2x)     2-3x: QLD + TQQQ (3x)
 Trend guard (added 2026-12-21, research: scripts/research/losses.py): while QQQ's close is below its 200-day
 average, exposure is capped at 1x (plain QQQ; it was 0.5x with T-bills until 2026-12-23). Big crashes (2000-02, 2008, 2022) happened below that average.
-Writes data/seed/targets.json with a new version each week, which makes roll.py rebalance to it.
+Stock picks (added 2026-12-23, research: scripts/research/picks.py, picks_lev.py): the 1x part is not QQQ but the 10
+Nasdaq 100 stocks with the biggest 6-month gain at the last month-end (scripts/ndx.py). Exposure E is built as
+    (3 - E)/2 in the picks, equal weight  +  (E - 1)/2 in TQQQ (3x)      so picks + 3 x TQQQ = E, with no margin.
+Writes data/seed/targets.json with a new version each week and each new month, which makes roll.py rebalance to it.
 Usage: python3 scripts/exposure.py [--force]"""
 import json, math, os, statistics, sys, datetime, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import garch
+import garch, ndx
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TP = os.path.join(ROOT, "data", "seed", "targets.json")
 TARGET, MAXL, DAYS = 0.60, 3.0, 63
@@ -34,14 +37,14 @@ def closes():
         except Exception as e: print("fail", host, e, file=sys.stderr)
     sys.exit("no QQQ prices; targets unchanged")
 
-def split(e):
-    """Exposure -> fund weights in percent that add to 100."""
-    if e <= 1: return {"QQQ": e, "SGOV": 1 - e}
-    if e <= 2: return {"QQQ": 2 - e, "QLD": e - 1}
-    return {"QLD": 3 - e, "TQQQ": e - 2}
+def split(e, pk):
+    """Exposure (1-3x) -> weights that add to 1: the picks share (3-e)/2 equally, TQQQ holds (e-1)/2."""
+    x = (e - 1) / 2; w = {t: (1 - x) / len(pk) for t, _, _ in pk}
+    if x > 0: w["TQQQ"] = x
+    return w
 
 px = closes()
-last = px[-1][0]; y, w, _ = last.isocalendar(); ver = f"vt-{y}-W{w:02d}"
+last = px[-1][0]; y, w, _ = last.isocalendar(); ver = f"vt-{y}-W{w:02d}-m{last.month:02d}"   # a week that crosses into a new month gets a second version: new picks
 old = json.load(open(TP))
 if old.get("version") == ver and "--force" not in sys.argv: sys.exit(f"{ver}: this week's targets are already set")
 c = [x[1] for x in px[-(DAYS + 1):]]
@@ -50,12 +53,15 @@ r = [px[i][1] / px[i - 1][1] - 1 for i in range(1, len(px))][-2520:]
 vol, ga, gb, lr = garch.forecast(r)
 ma = statistics.mean(x[1] for x in px[-TREND_DAYS:]); below = px[-1][1] < ma
 e = round(max(FLOOR, min(MAXL, TARGET / vol, TREND_CAP if below else MAXL)), 3)
-wts = {t: round(x * 100, 1) for t, x in split(e).items() if x * 100 >= 0.1}
+pk, pk_asof, pk_n = ndx.picks(last)
+for t, n, _ in pk: NAMES[t] = n
+wts = {t: round(x * 100, 1) for t, x in split(e, pk).items() if x * 100 >= 0.1}
 json.dump({
     "version": ver, "as_of": last.isoformat(),
-    "source": f"Nasdaq 100 with a volatility target: {e:.2f}x exposure this week",
+    "source": f"Top 10 Nasdaq 100 stocks by momentum, plus a volatility target: {e:.2f}x exposure this week",
     "method": f"Each week, aim for {TARGET * 100:.0f}% yearly swings: exposure = {TARGET * 100:.0f}% / next week's forecast swing ({vol * 100:.1f}%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain {DAYS}-day swing is {v63 * 100:.1f}%), never below {FLOOR:.0f}x (always fully in stocks), capped at {MAXL:.0f}x, and at {TREND_CAP:.0f}x while QQQ is below its {TREND_DAYS}-day average (now {'below' if below else 'above'}: {px[-1][1]:.2f} vs {ma:.2f}). "
-              "Above 1x it borrows through the 2x and 3x Nasdaq 100 funds; below 1x the rest sits in Treasury bills.",
+              f"The stock part is the {len(pk)} Nasdaq 100 stocks (of {pk_n} with prices) that rose most over the 6 months to {pk_asof}, equal weight; above 1x some of the money moves to the 3x Nasdaq 100 fund (TQQQ): (E-1)/2 in TQQQ and the rest in the picks.",
+    "picks": [{"ticker": t, "name": n, "gain_6m_pct": g} for t, n, g in pk], "picks_as_of": pk_asof,
     "exposure": e, "vol_pct": round(vol * 100, 1), "target_vol_pct": TARGET * 100, "max_exposure": MAXL, "lookback_days": DAYS, "swing_63d_pct": round(v63 * 100, 1),
     "trend": {"days": TREND_DAYS, "cap": TREND_CAP, "average": round(ma, 2), "close": round(px[-1][1], 2), "below": below},
     "garch": {"alpha": round(ga, 4), "beta": round(gb, 4), "long_run_swing_pct": round(lr * 100, 1), "horizon_days": 5},
@@ -63,7 +69,8 @@ json.dump({
     "caveats": [
         "The 2x and 3x funds reset every day, so in choppy markets they lose ground even when the index ends flat.",
         "It adjusts once a week. A sudden crash in between (like 1987's one-day 23% drop) would hit the borrowed part hard.",
-        "All-stock moonshot setting with a trend guard. Tested 2000 to 2025: +100% or more in 5 of 26 years, a loss of half or more in 2 (2008 and 2022), worst drop since 1999 90%. About 25% a year since 2003 against QQQ's 15.6%, and 19% a year since 1999 against 10%.",
+        "Tested 2005 to 2026 with the Nasdaq 100 members of each year from QQQ's SEC filings: about 27% a year against QQQ's 14.6%, worst drop 75%. Companies that no longer trade are missing from the test (their prices are gone), which flatters it somewhat; holding every member equally earned the same as QQQ, so the bias looks small.",
+        "It trailed QQQ in 9 of 22 years, including 2026 so far (-11% against +10%): 10 stocks and borrowed money can both go wrong.",
         "Past returns do not predict future ones. Paper money only.",
     ],
 }, open(TP, "w"), indent=1)

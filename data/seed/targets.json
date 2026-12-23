@@ -1,8 +1,61 @@
 {
- "version": "vt-2026-W52",
+ "version": "vt-2026-W52-m12",
  "as_of": "2026-12-23",
- "source": "Nasdaq 100 with a volatility target: 1.00x exposure this week",
- "method": "Each week, aim for 60% yearly swings: exposure = 60% / next week's forecast swing (30.8%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain 63-day swing is 33.1%), never below 1x (always fully in stocks), capped at 3x, and at 1x while QQQ is below its 200-day average (now below: 671.75 vs 687.85). Above 1x it borrows through the 2x and 3x Nasdaq 100 funds; below 1x the rest sits in Treasury bills.",
+ "source": "Top 10 Nasdaq 100 stocks by momentum, plus a volatility target: 1.00x exposure this week",
+ "method": "Each week, aim for 60% yearly swings: exposure = 60% / next week's forecast swing (30.8%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain 63-day swing is 33.1%), never below 1x (always fully in stocks), capped at 3x, and at 1x while QQQ is below its 200-day average (now below: 671.47 vs 687.85). The stock part is the 10 Nasdaq 100 stocks (of 97 with prices) that rose most over the 6 months to 2026-11-30, equal weight; above 1x some of the money moves to the 3x Nasdaq 100 fund (TQQQ): (E-1)/2 in TQQQ and the rest in the picks.",
+ "picks": [
+  {
+   "ticker": "REGN",
+   "name": "Regeneron Pharmaceuticals, Inc.",
+   "gain_6m_pct": 61.8
+  },
+  {
+   "ticker": "AMGN",
+   "name": "Amgen Inc.",
+   "gain_6m_pct": 43.4
+  },
+  {
+   "ticker": "ROP",
+   "name": "Roper Technologies, Inc.",
+   "gain_6m_pct": 40.8
+  },
+  {
+   "ticker": "ADP",
+   "name": "Automatic Data Processing, Inc.",
+   "gain_6m_pct": 36.7
+  },
+  {
+   "ticker": "GILD",
+   "name": "Gilead Sciences, Inc.",
+   "gain_6m_pct": 35.2
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "gain_6m_pct": 34.4
+  },
+  {
+   "ticker": "GEHC",
+   "name": "GE HealthCare Technologies Inc.",
+   "gain_6m_pct": 32.9
+  },
+  {
+   "ticker": "CCEP",
+   "name": "Coca-Cola Europacific Partners PLC",
+   "gain_6m_pct": 31.7
+  },
+  {
+   "ticker": "PYPL",
+   "name": "PayPal Holdings, Inc.",
+   "gain_6m_pct": 31.7
+  },
+  {
+   "ticker": "CTAS",
+   "name": "Cintas Corp.",
+   "gain_6m_pct": 31.2
+  }
+ ],
+ "picks_as_of": "2026-11-30",
  "exposure": 1.0,
  "vol_pct": 30.8,
  "target_vol_pct": 60.0,
@@ -13,7 +66,7 @@
   "days": 200,
   "cap": 1.0,
   "average": 687.85,
-  "close": 671.75,
+  "close": 671.47,
   "below": true
  },
  "garch": {
@@ -24,15 +77,61 @@
  },
  "weights": [
   {
-   "ticker": "QQQ",
-   "name": "Invesco QQQ Trust (Nasdaq 100)",
-   "weight": 100.0
+   "ticker": "REGN",
+   "name": "Regeneron Pharmaceuticals, Inc.",
+   "weight": 10.0
+  },
+  {
+   "ticker": "AMGN",
+   "name": "Amgen Inc.",
+   "weight": 10.0
+  },
+  {
+   "ticker": "ROP",
+   "name": "Roper Technologies, Inc.",
+   "weight": 10.0
+  },
+  {
+   "ticker": "ADP",
+   "name": "Automatic Data Processing, Inc.",
+   "weight": 10.0
+  },
+  {
+   "ticker": "GILD",
+   "name": "Gilead Sciences, Inc.",
+   "weight": 10.0
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "weight": 10.0
+  },
+  {
+   "ticker": "GEHC",
+   "name": "GE HealthCare Technologies Inc.",
+   "weight": 10.0
+  },
+  {
+   "ticker": "CCEP",
+   "name": "Coca-Cola Europacific Partners PLC",
+   "weight": 10.0
+  },
+  {
+   "ticker": "PYPL",
+   "name": "PayPal Holdings, Inc.",
+   "weight": 10.0
+  },
+  {
+   "ticker": "CTAS",
+   "name": "Cintas Corp.",
+   "weight": 10.0
   }
  ],
  "caveats": [
   "The 2x and 3x funds reset every day, so in choppy markets they lose ground even when the index ends flat.",
   "It adjusts once a week. A sudden crash in between (like 1987's one-day 23% drop) would hit the borrowed part hard.",
-  "All-stock moonshot setting with a trend guard. Tested 2000 to 2025: +100% or more in 5 of 26 years, a loss of half or more in 2 (2008 and 2022), worst drop since 1999 90%. About 25% a year since 2003 against QQQ's 15.6%, and 19% a year since 1999 against 10%.",
+  "Tested 2005 to 2026 with the Nasdaq 100 members of each year from QQQ's SEC filings: about 27% a year against QQQ's 14.6%, worst drop 75%. Companies that no longer trade are missing from the test (their prices are gone), which flatters it somewhat; holding every member equally earned the same as QQQ, so the bias looks small.",
+  "It trailed QQQ in 9 of 22 years, including 2026 so far (-11% against +10%): 10 stocks and borrowed money can both go wrong.",
   "Past returns do not predict future ones. Paper money only."
  ]
 }

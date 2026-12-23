@@ -1,0 +1,409 @@
+{
+ "as_of": "2026-09-30",
+ "cusips": {
+  "G25839104": {
+   "name": "Coca-Cola Europacific Partners PLC",
+   "ticker": "CCEP"
+  },
+  "05464C101": {
+   "name": "Axon Enterprise, Inc.",
+   "ticker": "AXON"
+  },
+  "05722G100": {
+   "name": "Baker Hughes Co.",
+   "ticker": "BKR"
+  },
+  "09857L108": {
+   "name": "Booking Holdings Inc.",
+   "ticker": "BKNG"
+  },
+  "311900104": {
+   "name": "Fastenal Co.",
+   "ticker": "FAST"
+  },
+  "11135F101": {
+   "name": "Broadcom Inc.",
+   "ticker": "AVGO"
+  },
+  "49271V100": {
+   "name": "Keurig Dr Pepper Inc.",
+   "ticker": "KDP"
+  },
+  "722304102": {
+   "name": "PDD Holdings Inc.",
+   "ticker": "PDD"
+  },
+  "217204106": {
+   "name": "Copart, Inc.",
+   "ticker": "CPRT"
+  },
+  "874054109": {
+   "name": "Take-Two Interactive Software, Inc.",
+   "ticker": "TTWO"
+  },
+  "776696106": {
+   "name": "Roper Technologies, Inc.",
+   "ticker": "ROP"
+  },
+  "02043Q107": {
+   "name": "Alnylam Pharmaceuticals, Inc.",
+   "ticker": "ALNY"
+  },
+  "609839105": {
+   "name": "Monolithic Power Systems, Inc.",
+   "ticker": "MPWR"
+  },
+  "22788C105": {
+   "name": "CrowdStrike Holdings, Inc.",
+   "ticker": "CRWD"
+  },
+  "23804L103": {
+   "name": "Datadog, Inc.",
+   "ticker": "DDOG"
+  },
+  "00724F101": {
+   "name": "Adobe Inc.",
+   "ticker": "ADBE"
+  },
+  "031162100": {
+   "name": "Amgen Inc.",
+   "ticker": "AMGN"
+  },
+  "032654105": {
+   "name": "Analog Devices, Inc.",
+   "ticker": "ADI"
+  },
+  "038222105": {
+   "name": "Applied Materials, Inc.",
+   "ticker": "AMAT"
+  },
+  "126408103": {
+   "name": "CSX Corp.",
+   "ticker": "CSX"
+  },
+  "22160K105": {
+   "name": "Costco Wholesale Corp.",
+   "ticker": "COST"
+  },
+  "127387108": {
+   "name": "Cadence Design Systems, Inc.",
+   "ticker": "CDNS"
+  },
+  "007903107": {
+   "name": "Advanced Micro Devices, Inc.",
+   "ticker": "AMD"
+  },
+  "17275R102": {
+   "name": "Cisco Systems, Inc.",
+   "ticker": "CSCO"
+  },
+  "571903202": {
+   "name": "Marriott International, Inc.",
+   "ticker": "MAR"
+  },
+  "594972408": {
+   "name": "Strategy Inc.",
+   "ticker": "MSTR"
+  },
+  "375558103": {
+   "name": "Gilead Sciences, Inc.",
+   "ticker": "GILD"
+  },
+  "693718108": {
+   "name": "PACCAR Inc.",
+   "ticker": "PCAR"
+  },
+  "958102105": {
+   "name": "Western Digital Corp.",
+   "ticker": "WDC"
+  },
+  "458140100": {
+   "name": "Intel Corp.",
+   "ticker": "INTC"
+  },
+  "69608A108": {
+   "name": "Palantir Technologies Inc.",
+   "ticker": "PLTR"
+  },
+  "009066101": {
+   "name": "Airbnb, Inc.",
+   "ticker": "ABNB"
+  },
+  "92532F100": {
+   "name": "Vertex Pharmaceuticals Inc.",
+   "ticker": "VRTX"
+  },
+  "595017104": {
+   "name": "Microchip Technology Inc.",
+   "ticker": "MCHP"
+  },
+  "595112103": {
+   "name": "Micron Technology, Inc.",
+   "ticker": "MU"
+  },
+  "594918104": {
+   "name": "Microsoft Corp.",
+   "ticker": "MSFT"
+  },
+  "025537101": {
+   "name": "American Electric Power Co., Inc.",
+   "ticker": "AEP"
+  },
+  "25809K105": {
+   "name": "DoorDash, Inc.",
+   "ticker": "DASH"
+  },
+  "704326107": {
+   "name": "Paychex, Inc.",
+   "ticker": "PAYX"
+  },
+  "713448108": {
+   "name": "PepsiCo, Inc.",
+   "ticker": "PEP"
+  },
+  "03831W108": {
+   "name": "AppLovin Corp.",
+   "ticker": "APP"
+  },
+  "573874104": {
+   "name": "Marvell Technology, Inc.",
+   "ticker": "MRVL"
+  },
+  "855244109": {
+   "name": "Starbucks Corp.",
+   "ticker": "SBUX"
+  },
+  "34959E109": {
+   "name": "Fortinet, Inc.",
+   "ticker": "FTNT"
+  },
+  "G7997R103": {
+   "name": "Seagate Technology Holdings PLC",
+   "ticker": "STX"
+  },
+  "880770102": {
+   "name": "Teradyne, Inc.",
+   "ticker": "TER"
+  },
+  "882508104": {
+   "name": "Texas Instruments Inc.",
+   "ticker": "TXN"
+  },
+  "46120E602": {
+   "name": "Intuitive Surgical, Inc.",
+   "ticker": "ISRG"
+  },
+  "931142103": {
+   "name": "Walmart Inc.",
+   "ticker": "WMT"
+  },
+  "30161N101": {
+   "name": "Exelon Corp.",
+   "ticker": "EXC"
+  },
+  "21037T109": {
+   "name": "Constellation Energy Corp.",
+   "ticker": "CEG"
+  },
+  "934423104": {
+   "name": "Warner Bros. Discovery, Inc.",
+   "ticker": "WBD"
+  },
+  "88160R101": {
+   "name": "Tesla, Inc.",
+   "ticker": "TSLA"
+  },
+  "N6596X109": {
+   "name": "NXP Semiconductors N.V.",
+   "ticker": "NXPI"
+  },
+  "36266G107": {
+   "name": "GE HealthCare Technologies Inc.",
+   "ticker": "GEHC"
+  },
+  "G54950103": {
+   "name": "Linde PLC",
+   "ticker": "LIN"
+  },
+  "037833100": {
+   "name": "Apple Inc.",
+   "ticker": "AAPL"
+  },
+  "042068205": {
+   "name": "ARM Holdings PLC",
+   "ticker": "ARM"
+  },
+  "45168D104": {
+   "name": "IDEXX Laboratories, Inc.",
+   "ticker": "IDXX"
+  },
+  "053015103": {
+   "name": "Automatic Data Processing, Inc.",
+   "ticker": "ADP"
+  },
+  "N97284108": {
+   "name": "Nebius Group N.V.",
+   "ticker": "NBIS"
+  },
+  "747525103": {
+   "name": "QUALCOMM Inc.",
+   "ticker": "QCOM"
+  },
+  "04626A103": {
+   "name": "Astera Labs, Inc.",
+   "ticker": "ALAB"
+  },
+  "20030N101": {
+   "name": "Comcast Corp.",
+   "ticker": "CMCSA"
+  },
+  "N3168P101": {
+   "name": "Ferrovial N.V.",
+   "ticker": "FER"
+  },
+  "58733R102": {
+   "name": "MercadoLibre, Inc.",
+   "ticker": "MELI"
+  },
+  "512807306": {
+   "name": "Lam Research Corp.",
+   "ticker": "LRCX"
+  },
+  "30303M102": {
+   "name": "Meta Platforms, Inc.",
+   "ticker": "META"
+  },
+  "80004C200": {
+   "name": "Sandisk Corp.",
+   "ticker": "SNDK"
+  },
+  "697435105": {
+   "name": "Palo Alto Networks, Inc.",
+   "ticker": "PANW"
+  },
+  "21873S108": {
+   "name": "CoreWeave, Inc.",
+   "ticker": "CRWV"
+  },
+  "773121108": {
+   "name": "Rocket Lab Corp.",
+   "ticker": "RKLB"
+  },
+  "609207105": {
+   "name": "Mondelez International, Inc.",
+   "ticker": "MDLZ"
+  },
+  "25278X109": {
+   "name": "Diamondback Energy, Inc.",
+   "ticker": "FANG"
+  },
+  "98138H101": {
+   "name": "Workday, Inc.",
+   "ticker": "WDAY"
+  },
+  "778296103": {
+   "name": "Ross Stores, Inc.",
+   "ticker": "ROST"
+  },
+  "N07059210": {
+   "name": "ASML Holding N.V.",
+   "ticker": "ASML"
+  },
+  "252131107": {
+   "name": "DexCom, Inc.",
+   "ticker": "DXCM"
+  },
+  "482480100": {
+   "name": "KLA Corp.",
+   "ticker": "KLAC"
+  },
+  "884903881": {
+   "name": "Thomson Reuters Corp.",
+   "ticker": "TRI"
+  },
+  "84615Q103": {
+   "name": "Space Exploration Technologies Corp.",
+   "ticker": "SPCX"
+  },
+  "43849R105": {
+   "name": "Honeywell Aerospace Inc.",
+   "ticker": "HONA"
+  },
+  "438516205": {
+   "name": "Honeywell International Inc.",
+   "ticker": "HON"
+  },
+  "872590104": {
+   "name": "T-Mobile US, Inc.",
+   "ticker": "TMUS"
+  },
+  "023135106": {
+   "name": "Amazon.com, Inc.",
+   "ticker": "AMZN"
+  },
+  "052769106": {
+   "name": "Autodesk, Inc.",
+   "ticker": "ADSK"
+  },
+  "461202103": {
+   "name": "Intuit Inc.",
+   "ticker": "INTU"
+  },
+  "871607107": {
+   "name": "Synopsys, Inc.",
+   "ticker": "SNPS"
+  },
+  "98389B100": {
+   "name": "Xcel Energy Inc.",
+   "ticker": "XEL"
+  },
+  "172908105": {
+   "name": "Cintas Corp.",
+   "ticker": "CTAS"
+  },
+  "67066G104": {
+   "name": "NVIDIA Corp.",
+   "ticker": "NVDA"
+  },
+  "679580100": {
+   "name": "Old Dominion Freight Line, Inc.",
+   "ticker": "ODFL"
+  },
+  "64110L106": {
+   "name": "Netflix, Inc.",
+   "ticker": "NFLX"
+  },
+  "75886F107": {
+   "name": "Regeneron Pharmaceuticals, Inc.",
+   "ticker": "REGN"
+  },
+  "82509L107": {
+   "name": "Shopify Inc.",
+   "ticker": "SHOP"
+  },
+  "61174X109": {
+   "name": "Monster Beverage Corp.",
+   "ticker": "MNST"
+  },
+  "67103H107": {
+   "name": "O'Reilly Automotive, Inc.",
+   "ticker": "ORLY"
+  },
+  "70450Y103": {
+   "name": "PayPal Holdings, Inc.",
+   "ticker": "PYPL"
+  },
+  "55024U109": {
+   "name": "Lumentum Holdings Inc.",
+   "ticker": "LITE"
+  },
+  "02079K305": {
+   "name": "Alphabet Inc.",
+   "ticker": "GOOG"
+  },
+  "02079K107": {
+   "name": "Alphabet Inc.",
+   "ticker": "GOOG"
+  }
+ }
+}

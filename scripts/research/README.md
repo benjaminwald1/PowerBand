@@ -3,3 +3,12 @@ How the strategy was chosen (2026-11-23). Run locally; needs ~/clones/trader-ski
 1. `python3 scripts/research/fetch_gurus.py` caches the top 10 holdings of every 13F since 2015 for the 23 filers in trader-copycat's filers.json, plus prices, in .local/learn/gurus.
 2. `EXCL=GME python3 scripts/research/families.py` tests every strategy family walk-forward (settings picked on the 4 years before each test year).
 3. `EXCL=GME python3 scripts/research/stress.py` (also with `Y0=2020` or `COSTV=0.003`) stress-tests the chosen strategy. Its 2021+ output is what data/strategy.json shows.
+
+Round 9 (2026-12-23), `allstock.py`: versions that never hold T-bills (1x floor). Chosen: guard holds 1x QQQ.
+
+Round 10 (2026-12-23), stock picks inside the Nasdaq 100:
+1. `python3 scripts/research/fetch_ndx.py` caches QQQ's SEC holdings filings (annual 2004-2018, quarterly N-PORT since 2019).
+2. `python3 scripts/research/ndx_members.py` turns them into members by date and tickers (Yahoo search plus a hand list).
+3. `python3 scripts/research/fetch_px.py` caches adjusted daily closes for every member found.
+4. `picks.py` tests momentum picks against QQQ and an equal-weight control; `picks_wf.py` chooses the version walk-forward;
+   `picks_lev.py` adds the live leverage rule (picks + TQQQ) and with `page` writes data/strategy.json.

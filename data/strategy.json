@@ -1,17 +1,17 @@
 {
- "tested": "2026-12-04",
- "name": "Nasdaq 100 with a volatility target (up to 3x)",
+ "tested": "2026-12-23",
+ "name": "Top 10 Nasdaq 100 stocks by momentum, with a volatility target (up to 3x)",
  "rules": [
-  "Once a week, forecast how much the Nasdaq 100 (QQQ) will swing next week with a GARCH(1,1) model, fitted by maximum likelihood on the last 10 years of daily moves. It reacts fast to big days and fades back toward the long-run level, unlike a plain 63-day average.",
-  "Hold 60% divided by that forecast in Nasdaq 100 exposure, never more than 3x. If QQQ is expected to swing 20% or less, that is the full 3x; at 40%, 1.5x; at 60%, 1x.",
-  "Trend guard: while QQQ closes below its 200-day average, hold plain QQQ (1x), no borrowing. The big crashes (2000 to 2002, 2008, 2022) all happened below that average.",
-  "Always fully in stocks: never below 1x, never in Treasury bills. Above 1x it borrows through the 2x (QLD) and 3x (TQQQ) Nasdaq 100 funds.",
-  "Chosen on 2026-12-05 after testing constant leverage, trend rules and volatility targets on the record since 1999. Constant 2x and 3x were nearly wiped out in 2000 to 2002. The target was raised from 30% to 40% on 2026-12-21 for higher returns with deeper crashes, and the same day the GARCH forecast replaced the 63-day swing after beating it in a test on unseen years (scripts/research/models.py). Later that day the target went to 60%, a moonshot setting chosen to aim for +100% years, which also brings much deeper crashes. The trend guard was added the same day to cut those losses: it kept 5 of the 6 years of +100% and cut the years losing half or more from 4 to 1. On 2026-12-23 the owner chose to stay fully in stocks: the floor went to 1x and the guard holds plain QQQ instead of half T-bills. That earns more (25% a year since 2003 instead of 23%) with deeper crashes (worst 90% instead of 81%, two years losing half instead of one); scripts/research/allstock.py."
+  "Stocks: once a month, rank the Nasdaq 100 members by their gain over the last 6 months (126 trading days, dividends included) and hold the top 10 in equal amounts. Momentum: stocks that have been rising tend to keep rising for a while.",
+  "How much: once a week, forecast how much the Nasdaq 100 (QQQ) will swing next week with a GARCH(1,1) model fitted on 10 years of daily moves, and hold 60% divided by that forecast in exposure, between 1x and 3x.",
+  "Trend guard: while QQQ closes below its 200-day average, hold 1x: all of it in the 10 picks, no borrowing.",
+  "Above 1x, part of the money moves from the picks to the 3x Nasdaq 100 fund (TQQQ): (exposure - 1)/2 in TQQQ, the rest in the picks. At 3x it is all TQQQ. No margin is used.",
+  "History: chosen on 2026-12-05 as a volatility target on QQQ; GARCH, the 60% target and the trend guard came on 2026-12-21; on 2026-12-23 the owner chose to stay fully in stocks (no Treasury bills) and to pick stocks instead of holding the whole index. The picks added about 2 points a year to the same rule in the test (scripts/research/picks_lev.py) and cut 2022's loss from 49% to 40%."
  ],
  "cols": [
   [
    "new",
-   "All-stock moonshot 60% + trend guard"
+   "Top 10 momentum + volatility target"
   ],
   [
    "qqq",
@@ -24,104 +24,74 @@
  ],
  "years": [
   {
-   "year": 2000,
-   "new": -45.5,
-   "qqq": -36.1,
-   "spy": -9.7
-  },
-  {
-   "year": 2001,
-   "new": -34.7,
-   "qqq": -33.3,
-   "spy": -11.8
-  },
-  {
-   "year": 2002,
-   "new": -39.8,
-   "qqq": -37.4,
-   "spy": -21.6
-  },
-  {
-   "year": 2003,
-   "new": 77.0,
-   "qqq": 49.7,
-   "spy": 28.2
-  },
-  {
-   "year": 2004,
-   "new": -0.4,
-   "qqq": 10.5,
-   "spy": 10.7
-  },
-  {
    "year": 2005,
-   "new": -33.0,
-   "qqq": 1.6,
-   "spy": 4.8
+   "new": -20.7,
+   "qqq": 2.6,
+   "spy": 5.3
   },
   {
    "year": 2006,
-   "new": 0.5,
+   "new": -2.6,
    "qqq": 7.1,
    "spy": 15.8
   },
   {
    "year": 2007,
-   "new": 37.8,
+   "new": 37.6,
    "qqq": 19.0,
    "spy": 5.1
   },
   {
    "year": 2008,
-   "new": -59.8,
+   "new": -61.8,
    "qqq": -41.7,
    "spy": -36.8
   },
   {
    "year": 2009,
-   "new": 119.5,
+   "new": 97.9,
    "qqq": 54.7,
    "spy": 26.4
   },
   {
    "year": 2010,
-   "new": 29.1,
+   "new": 38.1,
    "qqq": 20.1,
    "spy": 15.1
   },
   {
    "year": 2011,
-   "new": -38.4,
+   "new": -19.1,
    "qqq": 3.5,
    "spy": 1.9
   },
   {
    "year": 2012,
-   "new": 31.5,
+   "new": 23.2,
    "qqq": 18.1,
    "spy": 16.0
   },
   {
    "year": 2013,
-   "new": 128.3,
+   "new": 130.2,
    "qqq": 36.6,
    "spy": 32.3
   },
   {
    "year": 2014,
-   "new": 55.6,
+   "new": 55.3,
    "qqq": 19.2,
    "spy": 13.5
   },
   {
    "year": 2015,
-   "new": 15.4,
+   "new": 3.7,
    "qqq": 9.4,
    "spy": 1.2
   },
   {
    "year": 2016,
-   "new": -5.0,
+   "new": -5.6,
    "qqq": 7.1,
    "spy": 12.0
   },
@@ -133,91 +103,90 @@
   },
   {
    "year": 2018,
-   "new": -2.2,
+   "new": -7.6,
    "qqq": -0.1,
    "spy": -4.6
   },
   {
    "year": 2019,
-   "new": 90.2,
+   "new": 86.3,
    "qqq": 39.0,
    "spy": 31.2
   },
   {
    "year": 2020,
-   "new": 131.7,
+   "new": 165.2,
    "qqq": 48.4,
    "spy": 18.3
   },
   {
    "year": 2021,
-   "new": 76.8,
+   "new": 71.7,
    "qqq": 27.4,
    "spy": 28.7
   },
   {
    "year": 2022,
-   "new": -50.9,
+   "new": -39.8,
    "qqq": -32.6,
    "spy": -18.2
   },
   {
    "year": 2023,
-   "new": 129.4,
+   "new": 134.0,
    "qqq": 54.9,
    "spy": 26.2
   },
   {
    "year": 2024,
-   "new": 55.9,
+   "new": 47.8,
    "qqq": 25.6,
    "spy": 24.9
   },
   {
    "year": 2025,
-   "new": 36.5,
+   "new": 47.0,
    "qqq": 20.8,
    "spy": 17.7
   },
   {
    "year": 2026,
-   "new": -7.5,
-   "qqq": 6.9,
+   "new": -10.7,
+   "qqq": 10.0,
    "spy": 7.6,
    "partial": true
   }
  ],
  "summary": [
   {
-   "label": "2003 to now, per year",
-   "new": 25.2,
-   "qqq": 15.6,
-   "spy": 11.2
+   "label": "2005 to now, per year",
+   "new": 26.7,
+   "qqq": 14.6,
+   "spy": 10.5
   },
   {
-   "label": "1999 to now, per year",
-   "new": 19.3,
-   "qqq": 10.3,
-   "spy": 8.3
+   "label": "2016 to now, per year",
+   "new": 42.1,
+   "qqq": 18.9,
+   "spy": 14.3
   },
   {
-   "label": "2000 to 2002, per year",
-   "new": -40.3,
-   "qqq": -35.8,
-   "spy": -14.6
+   "label": "2008",
+   "new": -59.0,
+   "qqq": -38.1,
+   "spy": -34.2
   },
   {
-   "label": "Worst drop since 1999",
-   "new": -90.3,
-   "qqq": -83.0,
+   "label": "Worst drop since 2005",
+   "new": -74.6,
+   "qqq": -53.4,
    "spy": -55.2
   }
  ],
- "takeaway": "It made +100% or more in 5 of 26 full years and lost half or more in 2. Since 2003 it earned about 10 points a year more than QQQ, but it beat QQQ in only 15 of 24 years, and its worst drop since 1999 was 90%. The gain comes from borrowing in calm years and holding less in rough ones, not from winning every year. A crash that comes in one day, between weekly checks, would hit hard.",
+ "takeaway": "It made +100% or more in 4 of 21 full years and lost half or more in 1. It beat QQQ in 13 of 21 years. The gain comes from borrowing in calm years and from riding the strongest stocks; It trailed QQQ in choppy years when the borrowed part lost ground (2005, 2011, 2016, 2018) and in 2026 so far, when the stocks that had led turned down.",
  "caveats": [
-  "Before 2002 there is not enough history to fit the model, so those years use the 63-day swing. The 2000 to 2026 figures are a model: QQQ's daily returns times the exposure, minus borrowing cost (T-bill rate + 0.5%), the 2x and 3x funds' 0.95% fee and 0.1% per dollar traded. The model matches the real QLD and TQQQ within 0.2% a year.",
-  "The settings were picked with hindsight on this same record, so expect less in the future.",
-  "Leveraged funds reset every day and lose ground in choppy markets.",
-  "Past returns do not predict future ones."
+  "Members of each year come from QQQ's own SEC filings (yearly to 2018, quarterly since), used only 60 days after their date. Companies that no longer trade are missing because their prices are gone, which flatters the test somewhat; holding every member equally earned about the same as QQQ (14.9% vs 14.6% a year), so the effect looks small.",
+  "TQQQ is modelled as 3x QQQ's daily return minus borrowing (T-bill rate + 0.5%) and a 0.95% fee; trades cost 0.1% per dollar. Eight versions of the stock rule were tried before this one was chosen, so expect less than the test shows.",
+  "Past returns do not predict future ones. Paper money only."
  ]
 }
