@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T01:39:32+00:00",
+ "generated": "2026-12-26T01:33:01+00:00",
  "source": "Top 10 Nasdaq 100 stocks by momentum, plus a volatility target: 1.00x exposure this week",
  "as_of_13f": "2026-12-23",
  "targets_version": "vt-2026-W52-m12",
@@ -280,122 +280,122 @@
      {
       "ticker": "ADP",
       "id": "ADP-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 3.1707,
       "cost": 1000.0,
       "price": 317.59,
       "value": 1006.98,
       "gain": 6.98,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      },
      {
       "ticker": "AMGN",
       "id": "AMGN-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 2.1232,
       "cost": 1000.0,
       "price": 476.44,
       "value": 1011.58,
       "gain": 11.58,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      },
      {
       "ticker": "CCEP",
       "id": "CCEP-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 8.655,
       "cost": 1000.0,
       "price": 116.32,
       "value": 1006.75,
       "gain": 6.75,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      },
      {
       "ticker": "CTAS",
       "id": "CTAS-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 4.4361,
       "cost": 1000.0,
       "price": 228.32,
       "value": 1012.85,
       "gain": 12.85,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      },
      {
       "ticker": "GEHC",
       "id": "GEHC-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 12.6518,
       "cost": 1000.0,
       "price": 79.63,
       "value": 1007.46,
       "gain": 7.46,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      },
      {
       "ticker": "GILD",
       "id": "GILD-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 6.2048,
       "cost": 1000.0,
       "price": 163.33,
       "value": 1013.43,
       "gain": 13.43,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      },
      {
       "ticker": "PANW",
       "id": "PANW-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 2.0065,
       "cost": 1000.0,
       "price": 500.95,
       "value": 1005.16,
       "gain": 5.16,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      },
      {
       "ticker": "PYPL",
       "id": "PYPL-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 17.9824,
       "cost": 1000.0,
       "price": 57.17,
       "value": 1028.05,
       "gain": 28.05,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      },
      {
       "ticker": "REGN",
       "id": "REGN-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 0.9623,
       "cost": 1000.0,
       "price": 1049.51,
       "value": 1009.94,
       "gain": 9.94,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      },
      {
       "ticker": "ROP",
       "id": "ROP-1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "shares": 2.2223,
       "cost": 1000.0,
       "price": 452.13,
       "value": 1004.77,
       "gain": 4.77,
       "term": "short",
-      "long_term_on": "2027-12-26"
+      "long_term_on": "2027-12-27"
      }
     ],
     "positions": [
@@ -522,8 +522,8 @@
   "PYPL": 57.17,
   "CTAS": 228.32
  },
- "prices_as_of": "2026-12-25T01:39:32Z",
- "market": "New York 2026-12-24 20:39 (Thursday): NYSE closed, after the close. Today's session: 09:30 to 13:00 (early close: Christmas Eve). Next open: 2026-12-28 09:30 New York.",
+ "prices_as_of": "2026-12-26T01:33:01Z",
+ "market": "New York 2026-12-25 20:33 (Friday): NYSE closed, NYSE holiday: Christmas Day. Next open: 2026-12-28 09:30 New York.",
  "next_open": "2026-12-28 09:30 New York",
  "market_open_now": false,
  "entry": {
@@ -547,10 +547,10 @@
   "horizon_days": 252,
   "portfolio": {
    "vol_pct": 17.5,
-   "low": 8652.39,
-   "high": 13562.86,
+   "low": 8653.92,
+   "high": 13560.46,
    "invested": 10000.0,
-   "last_year_pct": 26.2
+   "last_year_pct": 27.4
   },
   "stocks": [
    {
@@ -579,13 +579,13 @@
      ]
     },
     "ticker": "REGN",
-    "vol_pct": 33.0,
-    "last_year_pct": 32.9,
+    "vol_pct": 32.9,
+    "last_year_pct": 33.7,
     "entry": 1039.29,
     "take_profit_price": 1299.11,
     "stop_price": 883.4,
-    "low": 737.65,
-    "high": 1718.35
+    "low": 738.24,
+    "high": 1716.97
    },
    {
     "odds": {
@@ -607,25 +607,25 @@
       45
      ],
      "stop": [
-      6,
+      5,
       27,
       58
      ]
     },
     "ticker": "AMGN",
-    "vol_pct": 29.4,
-    "last_year_pct": 42.3,
+    "vol_pct": 29.3,
+    "last_year_pct": 43.1,
     "entry": 470.6000000000001,
     "take_profit_price": 588.25,
     "stop_price": 400.01,
-    "low": 349.97,
-    "high": 742.61
+    "low": 350.22,
+    "high": 742.08
    },
    {
     "odds": {
      "profit": [
       1,
-      17,
+      16,
       49
      ],
      "stop": [
@@ -637,7 +637,7 @@
     "odds_raw": {
      "profit": [
       2,
-      17,
+      16,
       49
      ],
      "stop": [
@@ -647,13 +647,13 @@
      ]
     },
     "ticker": "ROP",
-    "vol_pct": 32.2,
-    "last_year_pct": -0.9,
+    "vol_pct": 32.1,
+    "last_year_pct": 0.3,
     "entry": 449.975,
     "take_profit_price": 562.47,
     "stop_price": 382.48,
-    "low": 322.79,
-    "high": 736.1
+    "low": 322.96,
+    "high": 735.72
    },
    {
     "odds": {
@@ -682,12 +682,12 @@
     },
     "ticker": "ADP",
     "vol_pct": 28.2,
-    "last_year_pct": 20.7,
+    "last_year_pct": 22.7,
     "entry": 315.435,
     "take_profit_price": 394.29,
     "stop_price": 268.12,
-    "low": 238.16,
-    "high": 490.27
+    "low": 238.2,
+    "high": 490.18
    },
    {
     "odds": {
@@ -716,19 +716,19 @@
     },
     "ticker": "GILD",
     "vol_pct": 27.9,
-    "last_year_pct": 29.9,
+    "last_year_pct": 31.0,
     "entry": 161.12,
     "take_profit_price": 201.4,
     "stop_price": 136.95,
-    "low": 122.01,
-    "high": 249.69
+    "low": 122.08,
+    "high": 249.54
    },
    {
     "odds": {
      "profit": [
       8,
       42,
-      69
+      68
      ],
      "stop": [
       9,
@@ -740,22 +740,22 @@
      "profit": [
       16,
       42,
-      69
+      68
      ],
      "stop": [
       31,
-      56,
+      55,
       77
      ]
     },
     "ticker": "PANW",
-    "vol_pct": 55.1,
-    "last_year_pct": 163.5,
+    "vol_pct": 55.0,
+    "last_year_pct": 165.8,
     "entry": 497.98,
     "take_profit_price": 622.48,
     "stop_price": 423.28,
-    "low": 266.31,
-    "high": 1092.76
+    "low": 266.68,
+    "high": 1091.25
    },
    {
     "odds": {
@@ -783,13 +783,13 @@
      ]
     },
     "ticker": "GEHC",
-    "vol_pct": 35.4,
-    "last_year_pct": -5.4,
+    "vol_pct": 35.3,
+    "last_year_pct": -4.8,
     "entry": 79.01,
     "take_profit_price": 98.76,
     "stop_price": 67.16,
-    "low": 54.4,
-    "high": 134.67
+    "low": 54.44,
+    "high": 134.56
    },
    {
     "odds": {
@@ -818,12 +818,12 @@
     },
     "ticker": "CCEP",
     "vol_pct": 24.0,
-    "last_year_pct": 26.3,
+    "last_year_pct": 26.9,
     "entry": 115.53999999999999,
     "take_profit_price": 144.42,
     "stop_price": 98.21,
-    "low": 92.0,
-    "high": 170.27
+    "low": 92.06,
+    "high": 170.17
    },
    {
     "odds": {
@@ -851,13 +851,13 @@
      ]
     },
     "ticker": "PYPL",
-    "vol_pct": 43.8,
-    "last_year_pct": -5.9,
+    "vol_pct": 43.7,
+    "last_year_pct": -4.7,
     "entry": 55.60000000000001,
     "take_profit_price": 69.5,
     "stop_price": 47.26,
-    "low": 34.37,
-    "high": 105.54
+    "low": 34.4,
+    "high": 105.45
    },
    {
     "odds": {
@@ -886,12 +886,12 @@
     },
     "ticker": "CTAS",
     "vol_pct": 24.2,
-    "last_year_pct": 17.8,
+    "last_year_pct": 19.5,
     "entry": 225.505,
     "take_profit_price": 281.88,
     "stop_price": 191.68,
-    "low": 179.15,
-    "high": 333.11
+    "low": 179.17,
+    "high": 333.07
    }
   ],
   "rules": {
@@ -1134,20 +1134,103 @@
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "PANW",
-   "title": "Palo Alto Networks (PANW) Stock Gets Fair Value Bump On AI Security Demand",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-panw-stock-231505075.html?.tsrc=rss",
-   "time": "2026-12-24T23:15:05+00:00",
+   "title": "Warning for Palo Alto: Cyber\u2019s 74% Margins Mean a Fight \u201cInto the Stone Age,\u201d per Josh Brown",
+   "link": "https://www.tikr.com/blog/warning-for-palo-alto-cybers-74-margins-mean-a-fight-into-the-stone-age-per-josh-brown?ref=yahoofinance&tlnk=yf-261225-mfc32g2m&.tsrc=rss",
+   "time": "2026-12-25T19:50:19+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "PYPL",
+   "title": "PayPal Stock at 11 Times Earnings, Below a Rejected Buyout Price: Is It a Bargain?",
+   "link": "https://247wallst.com/investing/2026/12/25/paypal-stock-at-11-times-earnings-below-a-rejected-buyout-price-is-it-a-bargain/?.tsrc=rss",
+   "time": "2026-12-25T19:02:05+00:00",
    "tags": [
-    "analyst"
+    "earnings",
+    "deal"
    ]
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "AMGN",
-   "title": "Should RNA Drug Partnership Require Action From Amgen (AMGN) Investors?",
-   "link": "https://finance.yahoo.com/healthcare/articles/rna-drug-partnership-require-action-201712482.html?.tsrc=rss",
-   "time": "2026-12-24T20:17:12+00:00",
+   "ticker": "PANW",
+   "title": "Sales, Earnings Gains Push Palo Alto Shares Higher \u2013 Up 170% YTD",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/sales-earnings-gains-push-palo-175738260.html?.tsrc=rss",
+   "time": "2026-12-25T17:57:38+00:00",
+   "tags": [
+    "earnings"
+   ]
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "PANW",
+   "title": "Fortinet Stock Is Up 70% From Its Post-Crash Low. Time to Take Profits Above $200?",
+   "link": "https://247wallst.com/investing/2026/12/25/fortinet-stock-is-up-70-from-its-post-crash-low-time-to-take-profits-above-200/?.tsrc=rss",
+   "time": "2026-12-25T16:12:06+00:00",
+   "tags": [
+    "earnings"
+   ]
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "PANW",
+   "title": "Satya Nadella: Cyber Defense Will Be \u201ca Permanent Tax on the World.\u201d Who Collects: Microsoft or Palo Alto?",
+   "link": "https://www.tikr.com/blog/satya-nadella-cyber-tax-microsoft-vs-palo-alto?ref=yahoofinance&tlnk=yf-261225-h9353r85&.tsrc=rss",
+   "time": "2026-12-25T16:07:10+00:00",
+   "tags": [
+    "people"
+   ]
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "CTAS",
+   "title": "This 1 Stock Hasn\u2019t Had a Down Year Since 2008",
+   "link": "https://247wallst.com/investing/2026/12/25/this-1-stock-hasnt-had-a-down-year-since-2008/?.tsrc=rss",
+   "time": "2026-12-25T15:23:12+00:00",
+   "tags": [
+    "legal"
+   ]
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "PANW",
+   "title": "Wall Street Bulls Look Optimistic About Palo Alto (PANW): Should You Buy?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-bulls-look-optimistic-133002064.html?.tsrc=rss",
+   "time": "2026-12-25T13:30:02+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "PANW",
+   "title": "Palo Alto Stock Closes Above $500 for the First Time, Up 172% in 2026. Buy or Sell?",
+   "link": "https://247wallst.com/investing/2026/12/25/palo-alto-stock-closes-above-500-for-the-first-time-up-172-in-2026-buy-or-sell/?.tsrc=rss",
+   "time": "2026-12-25T12:32:17+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "GILD",
+   "title": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
+   "link": "https://www.fool.com/investing/2026/12/25/meet-dividend-stock-delivering-best-growth-more-than-decade-gilead/?.tsrc=rss",
+   "time": "2026-12-25T11:20:03+00:00",
+   "tags": [
+    "capital"
+   ]
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "PANW",
+   "title": "\u201cLike Y2K Every Single Day\u201d: Cloudflare Gained 38% in a Month to a New High. Take Profits, or Buy More?",
+   "link": "https://www.tikr.com/blog/like-y2k-every-single-day-cloudflare-gained-38-in-a-month-to-a-new-high-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261225-458jgjh9&.tsrc=rss",
+   "time": "2026-12-25T11:11:15+00:00",
    "tags": [
     "deal"
    ]
@@ -1156,56 +1239,18 @@
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "PANW",
-   "title": "Yorkville Ives Spots a $1 Trillion Opening for Palo Alto Networks",
-   "link": "https://finance.yahoo.com/technology/ai/articles/yorkville-ives-spots-1-trillion-173756003.html?.tsrc=rss",
-   "time": "2026-12-24T17:37:56+00:00",
+   "title": "1 Analyst Says Cybersecurity Is an \"AI Winner in Nearly Every Scenario.\"  Here Are 2 Top Picks for 2027.",
+   "link": "https://www.fool.com/investing/2026/12/25/1-analyst-says-cybersecurity-is-an-ai-winner-in-nearly-every-scenario-here-are-2-top-picks-for-2027/?.tsrc=rss",
+   "time": "2026-12-25T10:05:01+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "PANW",
-   "title": "CIBR, HACK, BUG Hit Record Highs As Cybersecurity Rally Gains Steam \u2014 FTNT, PANW Scale New Peaks",
-   "link": "https://stocktwits.com/news-articles/markets/equity/cibr-hack-bug-hit-record-highs-as-cybersecurity-rally-gains-steam-ftnt-panw-scale-new-peaks/cNdlGNvRaJN?.tsrc=rss",
-   "time": "2026-12-24T17:33:07+00:00",
-   "tags": [
-    "risk"
-   ]
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "PANW",
-   "title": "Palo Alto Networks Takes AI Cybersecurity in New Direction",
-   "link": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-takes-ai-170327789.html?.tsrc=rss",
-   "time": "2026-12-24T17:03:27+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "GEHC",
-   "title": "Is Edwards Lifesciences Stock Worth Keeping in Your Portfolio Now?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/edwards-lifesciences-stock-worth-keeping-163500303.html?.tsrc=rss",
-   "time": "2026-12-24T16:35:00+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "PANW",
-   "title": "How Rare Is BlackBerry's Record Operating Margin?",
-   "link": "https://www.trefis.com/stock/bb/articles/638299/how-rare-is-blackberry-s-record-operating-margin/2026-12-24?.tsrc=rss",
-   "time": "2026-12-24T15:25:04+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "CTAS",
-   "title": "Cintas Corporation (CTAS) Positioned to Benefit from In-House Uniform Management Market",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/cintas-corporation-ctas-positioned-benefit-143646949.html?.tsrc=rss",
-   "time": "2026-12-24T14:36:46+00:00",
+   "ticker": "REGN",
+   "title": "Airbnb (ABNB) Could Become More Than a Booking Platform. Here\u2019s Why Wall Street Sees Upside",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/airbnb-abnb-could-become-more-021455724.html?.tsrc=rss",
+   "time": "2026-12-25T02:14:55+00:00",
    "tags": [
     "earnings"
    ]
@@ -1213,10 +1258,10 @@
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "GEHC",
-   "title": "Is This the Right Time to Add NVST Stock to Your Portfolio?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/time-add-nvst-stock-portfolio-140000684.html?.tsrc=rss",
-   "time": "2026-12-24T14:00:00+00:00",
+   "ticker": "REGN",
+   "title": "Why Regeneron (REGN)\u2019s Drug Pipeline Could Deliver Massive Returns Over the Next 5 Years",
+   "link": "https://finance.yahoo.com/healthcare/articles/why-regeneron-regn-drug-pipeline-021348846.html?.tsrc=rss",
+   "time": "2026-12-25T02:13:48+00:00",
    "tags": [
     "earnings"
    ]
@@ -1225,46 +1270,12 @@
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "PANW",
-   "title": "Governments Warn of AI-Driven Disruption - Code Blue Urges Organizations to Prepare for the First 72 Minutes",
-   "link": "https://finance.yahoo.com/technology/ai/articles/governments-warn-ai-driven-disruption-133600101.html?.tsrc=rss",
-   "time": "2026-12-24T13:36:00+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "GEHC",
-   "title": "A $10 Billion Hedge Fund Has 49% of Its Stock Portfolio in GE Aerospace. It\u2019s Up 14% Since Sept. 30",
-   "link": "https://www.tikr.com/blog/a-10-billion-hedge-fund-has-49-of-its-stock-portfolio-in-ge-aerospace-its-up-12-since-sept-30?ref=yahoofinance&tlnk=yf-261224-fm38f25m&.tsrc=rss",
-   "time": "2026-12-24T13:07:26+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "AMGN",
-   "title": "5 Big Pharma Stocks Poised to Sustain Their Momentum in 2027",
-   "link": "https://finance.yahoo.com/healthcare/articles/5-big-pharma-stocks-poised-130500969.html?.tsrc=rss",
-   "time": "2026-12-24T13:05:00+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "PANW",
-   "title": "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years",
-   "link": "https://finance.yahoo.com/markets/article/modernas-700-moonshot-and-nvidias-12-trillion-free-fall-are-making-2026-the-stock-markets-wildest-ride-in-years-130000242.html?.tsrc=rss",
-   "time": "2026-12-24T13:00:00+00:00",
-   "tags": []
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "PYPL",
-   "title": "PayPal Turned Down $60.50 From Stripe. Its Stock Is Still Down 4.3% in 2026",
-   "link": "https://www.tikr.com/blog/paypal-turned-down-60-50-from-stripe-its-stock-is-still-down-4-3-in-2026?ref=yahoofinance&tlnk=yf-261224-qhjrf45j&.tsrc=rss",
-   "time": "2026-12-24T12:21:44+00:00",
-   "tags": []
+   "title": "Palo Alto Networks (PANW) Stock Gets Fair Value Bump On AI Security Demand",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-panw-stock-231505075.html?.tsrc=rss",
+   "time": "2026-12-24T23:15:05+00:00",
+   "tags": [
+    "analyst"
+   ]
   }
  ],
  "sec_skills": true,

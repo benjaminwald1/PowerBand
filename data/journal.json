@@ -2525,5 +2525,195 @@
     50
    ]
   }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "REGN",
+  "price": 1049.51,
+  "profit_level": 1299.11,
+  "stop_level": 883.4,
+  "odds": {
+   "profit": [
+    1,
+    18,
+    50
+   ],
+   "stop": [
+    7,
+    19,
+    62
+   ]
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "AMGN",
+  "price": 476.44,
+  "profit_level": 588.25,
+  "stop_level": 400.01,
+  "odds": {
+   "profit": [
+    1,
+    13,
+    45
+   ],
+   "stop": [
+    6,
+    18,
+    58
+   ]
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "ROP",
+  "price": 452.13,
+  "profit_level": 562.47,
+  "stop_level": 382.48,
+  "odds": {
+   "profit": [
+    1,
+    16,
+    49
+   ],
+   "stop": [
+    6,
+    19,
+    61
+   ]
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "ADP",
+  "price": 317.59,
+  "profit_level": 394.29,
+  "stop_level": 268.12,
+  "odds": {
+   "profit": [
+    1,
+    11,
+    43
+   ],
+   "stop": [
+    6,
+    18,
+    56
+   ]
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "GILD",
+  "price": 163.33,
+  "profit_level": 201.4,
+  "stop_level": 136.95,
+  "odds": {
+   "profit": [
+    1,
+    11,
+    42
+   ],
+   "stop": [
+    5,
+    17,
+    56
+   ]
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "PANW",
+  "price": 500.95,
+  "profit_level": 622.48,
+  "stop_level": 423.28,
+  "odds": {
+   "profit": [
+    8,
+    42,
+    68
+   ],
+   "stop": [
+    9,
+    23,
+    77
+   ]
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "GEHC",
+  "price": 79.63,
+  "profit_level": 98.76,
+  "stop_level": 67.16,
+  "odds": {
+   "profit": [
+    2,
+    21,
+    53
+   ],
+   "stop": [
+    7,
+    20,
+    65
+   ]
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "CCEP",
+  "price": 116.32,
+  "profit_level": 144.42,
+  "stop_level": 98.21,
+  "odds": {
+   "profit": [
+    0,
+    6,
+    35
+   ],
+   "stop": [
+    5,
+    16,
+    50
+   ]
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "PYPL",
+  "price": 57.17,
+  "profit_level": 69.5,
+  "stop_level": 47.26,
+  "odds": {
+   "profit": [
+    4,
+    31,
+    61
+   ],
+   "stop": [
+    8,
+    21,
+    71
+   ]
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "ticker": "CTAS",
+  "price": 228.32,
+  "profit_level": 281.88,
+  "stop_level": 191.68,
+  "odds": {
+   "profit": [
+    0,
+    7,
+    36
+   ],
+   "stop": [
+    5,
+    16,
+    50
+   ]
+  }
  }
 ]
