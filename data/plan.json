@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-26T01:33:01+00:00",
+ "generated": "2026-12-29T03:56:41+00:00",
  "source": "Top 10 Nasdaq 100 stocks by momentum, plus a volatility target: 1.00x exposure this week",
- "as_of_13f": "2026-12-23",
- "targets_version": "vt-2026-W52-m12",
+ "as_of_13f": "2026-12-28",
+ "targets_version": "vt-2026-W53-m12",
  "strategy": {
-  "method": "Each week, aim for 60% yearly swings: exposure = 60% / next week's forecast swing (30.8%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain 63-day swing is 33.1%), never below 1x (always fully in stocks), capped at 3x, and at 1x while QQQ is below its 200-day average (now below: 671.66 vs 687.85). The stock part is the 10 Nasdaq 100 stocks (of 97 with prices) that rose most over the 6 months to 2026-11-30, equal weight, each kept until it falls out of the top 20; above 1x some of the money moves to the 3x Nasdaq 100 fund (TQQQ): (E-1)/2 in TQQQ and the rest in the picks.",
+  "method": "Each week, aim for 60% yearly swings: exposure = 60% / next week's forecast swing (26.1%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain 63-day swing is 33.2%), never below 1x (always fully in stocks), capped at 3x, and at 1x while QQQ is below its 200-day average (now below: 678.67 vs 688.96). The stock part is the 10 Nasdaq 100 stocks (of 97 with prices) that rose most over the 6 months to 2026-11-30, equal weight, each kept until it falls out of the top 20; above 1x some of the money moves to the 3x Nasdaq 100 fund (TQQQ): (E-1)/2 in TQQQ and the rest in the picks.",
   "built": null,
   "berkshire": null,
   "momentum": null,
@@ -34,8 +34,8 @@
      "ticker": "REGN",
      "name": "Regeneron Pharmaceuticals, Inc.",
      "dollars": 1000.0,
-     "price": 1049.51,
-     "shares": 0.9528,
+     "price": 1040.0,
+     "shares": 0.9615,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -45,8 +45,8 @@
      "ticker": "AMGN",
      "name": "Amgen Inc.",
      "dollars": 1000.0,
-     "price": 476.44,
-     "shares": 2.0989,
+     "price": 474.83,
+     "shares": 2.106,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -56,8 +56,8 @@
      "ticker": "ROP",
      "name": "Roper Technologies, Inc.",
      "dollars": 1000.0,
-     "price": 452.13,
-     "shares": 2.2118,
+     "price": 454.75,
+     "shares": 2.199,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -67,8 +67,8 @@
      "ticker": "ADP",
      "name": "Automatic Data Processing, Inc.",
      "dollars": 1000.0,
-     "price": 317.59,
-     "shares": 3.1487,
+     "price": 319.25,
+     "shares": 3.1323,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -78,8 +78,8 @@
      "ticker": "GILD",
      "name": "Gilead Sciences, Inc.",
      "dollars": 1000.0,
-     "price": 163.33,
-     "shares": 6.1226,
+     "price": 165.6,
+     "shares": 6.0386,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -89,8 +89,8 @@
      "ticker": "PANW",
      "name": "Palo Alto Networks, Inc.",
      "dollars": 1000.0,
-     "price": 500.95,
-     "shares": 1.9962,
+     "price": 500.11,
+     "shares": 1.9996,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -100,8 +100,8 @@
      "ticker": "GEHC",
      "name": "GE HealthCare Technologies Inc.",
      "dollars": 1000.0,
-     "price": 79.63,
-     "shares": 12.5581,
+     "price": 80.4,
+     "shares": 12.4378,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -111,8 +111,8 @@
      "ticker": "CCEP",
      "name": "Coca-Cola Europacific Partners PLC",
      "dollars": 1000.0,
-     "price": 116.32,
-     "shares": 8.597,
+     "price": 116.6,
+     "shares": 8.5763,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -122,8 +122,8 @@
      "ticker": "PYPL",
      "name": "PayPal Holdings, Inc.",
      "dollars": 1000.0,
-     "price": 57.17,
-     "shares": 17.4917,
+     "price": 56.81,
+     "shares": 17.6025,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -133,8 +133,8 @@
      "ticker": "CTAS",
      "name": "Cintas Corp.",
      "dollars": 1000.0,
-     "price": 228.32,
-     "shares": 4.3798,
+     "price": 229.5,
+     "shares": 4.3573,
      "weight": 10.0,
      "capped": false,
      "verdict": "PASS",
@@ -151,120 +151,120 @@
      {
       "ticker": "ADP",
       "shares": 3.1707,
-      "price": 317.59,
-      "value": 1006.98,
-      "current_pct": 9.96,
+      "price": 319.25,
+      "value": 1012.25,
+      "current_pct": 9.99,
       "target_pct": 10.0,
-      "drift": -0.04,
-      "target_usd": 1010.7,
+      "drift": -0.01,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "AMGN",
       "shares": 2.1232,
-      "price": 476.44,
-      "value": 1011.58,
-      "current_pct": 10.01,
+      "price": 474.83,
+      "value": 1008.16,
+      "current_pct": 9.95,
       "target_pct": 10.0,
-      "drift": 0.01,
-      "target_usd": 1010.7,
+      "drift": -0.05,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "CCEP",
       "shares": 8.655,
-      "price": 116.32,
-      "value": 1006.75,
+      "price": 116.6,
+      "value": 1009.17,
       "current_pct": 9.96,
       "target_pct": 10.0,
       "drift": -0.04,
-      "target_usd": 1010.7,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "CTAS",
       "shares": 4.4361,
-      "price": 228.32,
-      "value": 1012.85,
-      "current_pct": 10.02,
+      "price": 229.5,
+      "value": 1018.08,
+      "current_pct": 10.05,
       "target_pct": 10.0,
-      "drift": 0.02,
-      "target_usd": 1010.7,
+      "drift": 0.05,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "GEHC",
       "shares": 12.6518,
-      "price": 79.63,
-      "value": 1007.46,
-      "current_pct": 9.97,
+      "price": 80.4,
+      "value": 1017.2,
+      "current_pct": 10.04,
       "target_pct": 10.0,
-      "drift": -0.03,
-      "target_usd": 1010.7,
+      "drift": 0.04,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "GILD",
       "shares": 6.2048,
-      "price": 163.33,
-      "value": 1013.43,
-      "current_pct": 10.03,
+      "price": 165.6,
+      "value": 1027.51,
+      "current_pct": 10.14,
       "target_pct": 10.0,
-      "drift": 0.03,
-      "target_usd": 1010.7,
+      "drift": 0.14,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "PANW",
       "shares": 2.0065,
-      "price": 500.95,
-      "value": 1005.16,
-      "current_pct": 9.95,
+      "price": 500.11,
+      "value": 1003.47,
+      "current_pct": 9.91,
       "target_pct": 10.0,
-      "drift": -0.05,
-      "target_usd": 1010.7,
+      "drift": -0.09,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "PYPL",
       "shares": 17.9824,
-      "price": 57.17,
-      "value": 1028.05,
-      "current_pct": 10.17,
+      "price": 56.81,
+      "value": 1021.58,
+      "current_pct": 10.09,
       "target_pct": 10.0,
-      "drift": 0.17,
-      "target_usd": 1010.7,
+      "drift": 0.09,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "REGN",
       "shares": 0.9623,
-      "price": 1049.51,
-      "value": 1009.94,
-      "current_pct": 9.99,
+      "price": 1040.0,
+      "value": 1000.79,
+      "current_pct": 9.88,
       "target_pct": 10.0,
-      "drift": -0.01,
-      "target_usd": 1010.7,
+      "drift": -0.12,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      },
      {
       "ticker": "ROP",
       "shares": 2.2223,
-      "price": 452.13,
-      "value": 1004.77,
-      "current_pct": 9.94,
+      "price": 454.75,
+      "value": 1010.59,
+      "current_pct": 9.98,
       "target_pct": 10.0,
-      "drift": -0.06,
-      "target_usd": 1010.7,
+      "drift": -0.02,
+      "target_usd": 1012.88,
       "tracked": true,
       "action": "hold"
      }
@@ -280,122 +280,122 @@
      {
       "ticker": "ADP",
       "id": "ADP-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 3.1707,
       "cost": 1000.0,
-      "price": 317.59,
-      "value": 1006.98,
-      "gain": 6.98,
+      "price": 319.25,
+      "value": 1012.25,
+      "gain": 12.25,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      },
      {
       "ticker": "AMGN",
       "id": "AMGN-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 2.1232,
       "cost": 1000.0,
-      "price": 476.44,
-      "value": 1011.58,
-      "gain": 11.58,
+      "price": 474.83,
+      "value": 1008.16,
+      "gain": 8.16,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      },
      {
       "ticker": "CCEP",
       "id": "CCEP-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 8.655,
       "cost": 1000.0,
-      "price": 116.32,
-      "value": 1006.75,
-      "gain": 6.75,
+      "price": 116.6,
+      "value": 1009.17,
+      "gain": 9.17,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      },
      {
       "ticker": "CTAS",
       "id": "CTAS-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 4.4361,
       "cost": 1000.0,
-      "price": 228.32,
-      "value": 1012.85,
-      "gain": 12.85,
+      "price": 229.5,
+      "value": 1018.08,
+      "gain": 18.08,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      },
      {
       "ticker": "GEHC",
       "id": "GEHC-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 12.6518,
       "cost": 1000.0,
-      "price": 79.63,
-      "value": 1007.46,
-      "gain": 7.46,
+      "price": 80.4,
+      "value": 1017.2,
+      "gain": 17.2,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      },
      {
       "ticker": "GILD",
       "id": "GILD-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 6.2048,
       "cost": 1000.0,
-      "price": 163.33,
-      "value": 1013.43,
-      "gain": 13.43,
+      "price": 165.6,
+      "value": 1027.51,
+      "gain": 27.51,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      },
      {
       "ticker": "PANW",
       "id": "PANW-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 2.0065,
       "cost": 1000.0,
-      "price": 500.95,
-      "value": 1005.16,
-      "gain": 5.16,
+      "price": 500.11,
+      "value": 1003.47,
+      "gain": 3.47,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      },
      {
       "ticker": "PYPL",
       "id": "PYPL-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 17.9824,
       "cost": 1000.0,
-      "price": 57.17,
-      "value": 1028.05,
-      "gain": 28.05,
+      "price": 56.81,
+      "value": 1021.58,
+      "gain": 21.58,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      },
      {
       "ticker": "REGN",
       "id": "REGN-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 0.9623,
       "cost": 1000.0,
-      "price": 1049.51,
-      "value": 1009.94,
-      "gain": 9.94,
+      "price": 1040.0,
+      "value": 1000.79,
+      "gain": 0.79,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      },
      {
       "ticker": "ROP",
       "id": "ROP-1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "shares": 2.2223,
       "cost": 1000.0,
-      "price": 452.13,
-      "value": 1004.77,
-      "gain": 4.77,
+      "price": 454.75,
+      "value": 1010.59,
+      "gain": 10.59,
       "term": "short",
-      "long_term_on": "2027-12-27"
+      "long_term_on": "2027-12-30"
      }
     ],
     "positions": [
@@ -403,101 +403,101 @@
       "ticker": "ADP",
       "shares": 3.1707,
       "cost": 1000.0,
-      "value": 1006.98,
-      "short": 6.98,
+      "value": 1012.25,
+      "short": 12.25,
       "long": 0.0,
-      "gain": 6.98,
-      "pct": 0.7
+      "gain": 12.25,
+      "pct": 1.23
      },
      {
       "ticker": "AMGN",
       "shares": 2.1232,
       "cost": 1000.0,
-      "value": 1011.58,
-      "short": 11.58,
+      "value": 1008.16,
+      "short": 8.16,
       "long": 0.0,
-      "gain": 11.58,
-      "pct": 1.16
+      "gain": 8.16,
+      "pct": 0.82
      },
      {
       "ticker": "CCEP",
       "shares": 8.655,
       "cost": 1000.0,
-      "value": 1006.75,
-      "short": 6.75,
+      "value": 1009.17,
+      "short": 9.17,
       "long": 0.0,
-      "gain": 6.75,
-      "pct": 0.68
+      "gain": 9.17,
+      "pct": 0.92
      },
      {
       "ticker": "CTAS",
       "shares": 4.4361,
       "cost": 1000.0,
-      "value": 1012.85,
-      "short": 12.85,
+      "value": 1018.08,
+      "short": 18.08,
       "long": 0.0,
-      "gain": 12.85,
-      "pct": 1.28
+      "gain": 18.08,
+      "pct": 1.81
      },
      {
       "ticker": "GEHC",
       "shares": 12.6518,
       "cost": 1000.0,
-      "value": 1007.46,
-      "short": 7.46,
+      "value": 1017.2,
+      "short": 17.2,
       "long": 0.0,
-      "gain": 7.46,
-      "pct": 0.75
+      "gain": 17.2,
+      "pct": 1.72
      },
      {
       "ticker": "GILD",
       "shares": 6.2048,
       "cost": 1000.0,
-      "value": 1013.43,
-      "short": 13.43,
+      "value": 1027.51,
+      "short": 27.51,
       "long": 0.0,
-      "gain": 13.43,
-      "pct": 1.34
+      "gain": 27.51,
+      "pct": 2.75
      },
      {
       "ticker": "PANW",
       "shares": 2.0065,
       "cost": 1000.0,
-      "value": 1005.16,
-      "short": 5.16,
+      "value": 1003.47,
+      "short": 3.47,
       "long": 0.0,
-      "gain": 5.16,
-      "pct": 0.52
+      "gain": 3.47,
+      "pct": 0.35
      },
      {
       "ticker": "PYPL",
       "shares": 17.9824,
       "cost": 1000.0,
-      "value": 1028.05,
-      "short": 28.05,
+      "value": 1021.58,
+      "short": 21.58,
       "long": 0.0,
-      "gain": 28.05,
-      "pct": 2.81
+      "gain": 21.58,
+      "pct": 2.16
      },
      {
       "ticker": "REGN",
       "shares": 0.9623,
       "cost": 1000.0,
-      "value": 1009.94,
-      "short": 9.94,
+      "value": 1000.79,
+      "short": 0.79,
       "long": 0.0,
-      "gain": 9.94,
-      "pct": 0.99
+      "gain": 0.79,
+      "pct": 0.08
      },
      {
       "ticker": "ROP",
       "shares": 2.2223,
       "cost": 1000.0,
-      "value": 1004.77,
-      "short": 4.77,
+      "value": 1010.59,
+      "short": 10.59,
       "long": 0.0,
-      "gain": 4.77,
-      "pct": 0.48
+      "gain": 10.59,
+      "pct": 1.06
      }
     ],
     "missing_prices": [],
@@ -511,20 +511,20 @@
   }
  ],
  "prices": {
-  "REGN": 1049.51,
-  "AMGN": 476.44,
-  "ROP": 452.13,
-  "ADP": 317.59,
-  "GILD": 163.33,
-  "PANW": 500.95,
-  "GEHC": 79.63,
-  "CCEP": 116.32,
-  "PYPL": 57.17,
-  "CTAS": 228.32
+  "REGN": 1040.0,
+  "AMGN": 474.83,
+  "ROP": 454.75,
+  "ADP": 319.25,
+  "GILD": 165.6,
+  "PANW": 500.11,
+  "GEHC": 80.4,
+  "CCEP": 116.6,
+  "PYPL": 56.81,
+  "CTAS": 229.5
  },
- "prices_as_of": "2026-12-26T01:33:01Z",
- "market": "New York 2026-12-25 20:33 (Friday): NYSE closed, NYSE holiday: Christmas Day. Next open: 2026-12-28 09:30 New York.",
- "next_open": "2026-12-28 09:30 New York",
+ "prices_as_of": "2026-12-29T03:56:41Z",
+ "market": "New York 2026-12-28 22:56 (Monday): NYSE closed, after the close. Today's session: 09:30 to 16:00. Next open: 2026-12-29 09:30 New York.",
+ "next_open": "2026-12-29 09:30 New York",
  "market_open_now": false,
  "entry": {
   "REGN": 1039.215,
@@ -547,10 +547,10 @@
   "horizon_days": 252,
   "portfolio": {
    "vol_pct": 17.5,
-   "low": 8653.92,
-   "high": 13560.46,
+   "low": 8654.46,
+   "high": 13559.6,
    "invested": 10000.0,
-   "last_year_pct": 27.4
+   "last_year_pct": 28.1
   },
   "stocks": [
    {
@@ -580,12 +580,12 @@
     },
     "ticker": "REGN",
     "vol_pct": 32.9,
-    "last_year_pct": 33.7,
+    "last_year_pct": 33.2,
     "entry": 1039.29,
     "take_profit_price": 1299.11,
     "stop_price": 883.4,
-    "low": 738.24,
-    "high": 1716.97
+    "low": 738.16,
+    "high": 1717.16
    },
    {
     "odds": {
@@ -614,12 +614,12 @@
     },
     "ticker": "AMGN",
     "vol_pct": 29.3,
-    "last_year_pct": 43.1,
+    "last_year_pct": 44.0,
     "entry": 470.6000000000001,
     "take_profit_price": 588.25,
     "stop_price": 400.01,
-    "low": 350.22,
-    "high": 742.08
+    "low": 350.3,
+    "high": 741.91
    },
    {
     "odds": {
@@ -648,12 +648,12 @@
     },
     "ticker": "ROP",
     "vol_pct": 32.1,
-    "last_year_pct": 0.3,
+    "last_year_pct": 0.9,
     "entry": 449.975,
     "take_profit_price": 562.47,
     "stop_price": 382.48,
-    "low": 322.96,
-    "high": 735.72
+    "low": 322.94,
+    "high": 735.77
    },
    {
     "odds": {
@@ -682,12 +682,12 @@
     },
     "ticker": "ADP",
     "vol_pct": 28.2,
-    "last_year_pct": 22.7,
+    "last_year_pct": 23.0,
     "entry": 315.435,
     "take_profit_price": 394.29,
     "stop_price": 268.12,
     "low": 238.2,
-    "high": 490.18
+    "high": 490.2
    },
    {
     "odds": {
@@ -716,12 +716,12 @@
     },
     "ticker": "GILD",
     "vol_pct": 27.9,
-    "last_year_pct": 31.0,
+    "last_year_pct": 32.6,
     "entry": 161.12,
     "take_profit_price": 201.4,
     "stop_price": 136.95,
-    "low": 122.08,
-    "high": 249.54
+    "low": 122.04,
+    "high": 249.63
    },
    {
     "odds": {
@@ -750,12 +750,12 @@
     },
     "ticker": "PANW",
     "vol_pct": 55.0,
-    "last_year_pct": 165.8,
+    "last_year_pct": 167.7,
     "entry": 497.98,
     "take_profit_price": 622.48,
     "stop_price": 423.28,
-    "low": 266.68,
-    "high": 1091.25
+    "low": 266.72,
+    "high": 1091.09
    },
    {
     "odds": {
@@ -784,12 +784,12 @@
     },
     "ticker": "GEHC",
     "vol_pct": 35.3,
-    "last_year_pct": -4.8,
+    "last_year_pct": -3.3,
     "entry": 79.01,
     "take_profit_price": 98.76,
     "stop_price": 67.16,
     "low": 54.44,
-    "high": 134.56
+    "high": 134.57
    },
    {
     "odds": {
@@ -818,7 +818,7 @@
     },
     "ticker": "CCEP",
     "vol_pct": 24.0,
-    "last_year_pct": 26.9,
+    "last_year_pct": 27.1,
     "entry": 115.53999999999999,
     "take_profit_price": 144.42,
     "stop_price": 98.21,
@@ -852,7 +852,7 @@
     },
     "ticker": "PYPL",
     "vol_pct": 43.7,
-    "last_year_pct": -4.7,
+    "last_year_pct": -4.5,
     "entry": 55.60000000000001,
     "take_profit_price": 69.5,
     "stop_price": 47.26,
@@ -886,12 +886,12 @@
     },
     "ticker": "CTAS",
     "vol_pct": 24.2,
-    "last_year_pct": 19.5,
+    "last_year_pct": 20.1,
     "entry": 225.505,
     "take_profit_price": 281.88,
     "stop_price": 191.68,
-    "low": 179.17,
-    "high": 333.07
+    "low": 179.16,
+    "high": 333.08
    }
   ],
   "rules": {
@@ -1066,7 +1066,7 @@
      "revenue_growth_yoy 36.3 >= 10",
      "operating_margin 40 >= 25",
      "eps_ttm 45.21 > 0",
-     "pe 23.2 <= 35"
+     "pe 23 <= 35"
     ],
     "skipped": []
    }
@@ -1095,7 +1095,7 @@
     "ticker": "CTAS",
     "why": [
      "operating_margin 23.6, needs >= 25",
-     "pe 45, needs <= 35"
+     "pe 45.3, needs <= 35"
     ]
    },
    {
@@ -1109,7 +1109,7 @@
     "ticker": "PANW",
     "why": [
      "operating_margin 2.8, needs >= 25",
-     "pe 1001.9, needs <= 35"
+     "pe 1000.2, needs <= 35"
     ]
    },
    {
@@ -1133,31 +1133,48 @@
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "PANW",
-   "title": "Warning for Palo Alto: Cyber\u2019s 74% Margins Mean a Fight \u201cInto the Stone Age,\u201d per Josh Brown",
-   "link": "https://www.tikr.com/blog/warning-for-palo-alto-cybers-74-margins-mean-a-fight-into-the-stone-age-per-josh-brown?ref=yahoofinance&tlnk=yf-261225-mfc32g2m&.tsrc=rss",
-   "time": "2026-12-25T19:50:19+00:00",
+   "ticker": "PYPL",
+   "title": "3 Digital Payments Stocks in Focus as Stablecoin Rules Reach Mainstream Finance",
+   "link": "https://finance.yahoo.com/markets/crypto/articles/3-digital-payments-stocks-focus-020751876.html?.tsrc=rss",
+   "time": "2026-12-29T02:07:51+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
+   "ticker": "PANW",
+   "title": "Google's Gemini Crackdown Reveals a Bigger Threat",
+   "link": "https://finance.yahoo.com/technology/ai/articles/googles-gemini-crackdown-reveals-bigger-203255324.html?.tsrc=rss",
+   "time": "2026-12-28T20:32:55+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "PANW",
+   "title": "Palo Alto Networks\u2019 (PANW) Accelerating Growth Could Push the Stock Higher in 2027",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-panw-accelerating-202300864.html?.tsrc=rss",
+   "time": "2026-12-28T20:23:00+00:00",
+   "tags": [
+    "earnings"
+   ]
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
    "ticker": "PYPL",
-   "title": "PayPal Stock at 11 Times Earnings, Below a Rejected Buyout Price: Is It a Bargain?",
-   "link": "https://247wallst.com/investing/2026/12/25/paypal-stock-at-11-times-earnings-below-a-rejected-buyout-price-is-it-a-bargain/?.tsrc=rss",
-   "time": "2026-12-25T19:02:05+00:00",
-   "tags": [
-    "earnings",
-    "deal"
-   ]
+   "title": "PayPal Stock Looks Cheap, But Its Checkout Is Stuck",
+   "link": "https://www.trefis.com/stock/pypl/articles/639147/paypal-stock-looks-cheap-but-its-checkout-is-stuck/2026-12-28?.tsrc=rss",
+   "time": "2026-12-28T16:30:04+00:00",
+   "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "PANW",
-   "title": "Sales, Earnings Gains Push Palo Alto Shares Higher \u2013 Up 170% YTD",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/sales-earnings-gains-push-palo-175738260.html?.tsrc=rss",
-   "time": "2026-12-25T17:57:38+00:00",
+   "title": "SentinelOne Is Up 130% in 2026 and Still Below Its 2021 IPO Price",
+   "link": "https://247wallst.com/investing/2026/12/28/sentinelone-is-up-130-in-2026-and-still-below-its-2021-ipo-price/?.tsrc=rss",
+   "time": "2026-12-28T15:53:27+00:00",
    "tags": [
     "earnings"
    ]
@@ -1165,117 +1182,85 @@
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "PANW",
-   "title": "Fortinet Stock Is Up 70% From Its Post-Crash Low. Time to Take Profits Above $200?",
-   "link": "https://247wallst.com/investing/2026/12/25/fortinet-stock-is-up-70-from-its-post-crash-low-time-to-take-profits-above-200/?.tsrc=rss",
-   "time": "2026-12-25T16:12:06+00:00",
-   "tags": [
-    "earnings"
-   ]
+   "ticker": "AMGN",
+   "title": "AI model picks top 6 stocks to own in 2027",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/ai-model-picks-top-6-152932072.html?.tsrc=rss",
+   "time": "2026-12-28T15:29:32+00:00",
+   "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "PANW",
-   "title": "Satya Nadella: Cyber Defense Will Be \u201ca Permanent Tax on the World.\u201d Who Collects: Microsoft or Palo Alto?",
-   "link": "https://www.tikr.com/blog/satya-nadella-cyber-tax-microsoft-vs-palo-alto?ref=yahoofinance&tlnk=yf-261225-h9353r85&.tsrc=rss",
-   "time": "2026-12-25T16:07:10+00:00",
+   "title": "Cognizant Enhances Security Partnership With Palo Alto. What This Means for CTSH\u2019s Security Apparatus.",
+   "link": "https://www.barchart.com/story/news/9453448/cognizant-enhances-security-partnership-with-palo-alto-what-this-means-for-ctshs-security-apparatus?.tsrc=rss",
+   "time": "2026-12-28T14:30:03+00:00",
+   "tags": []
+  },
+  {
+   "source": "Yahoo Finance",
+   "kind": "headline",
+   "ticker": "ADP",
+   "title": "Buy 3 Women-Led Companies With Stocks Poised to Soar in 2027",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/buy-3-women-led-companies-140000501.html?.tsrc=rss",
+   "time": "2026-12-28T14:00:00+00:00",
    "tags": [
-    "people"
+    "earnings"
    ]
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "CTAS",
-   "title": "This 1 Stock Hasn\u2019t Had a Down Year Since 2008",
-   "link": "https://247wallst.com/investing/2026/12/25/this-1-stock-hasnt-had-a-down-year-since-2008/?.tsrc=rss",
-   "time": "2026-12-25T15:23:12+00:00",
-   "tags": [
-    "legal"
-   ]
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "PANW",
-   "title": "Wall Street Bulls Look Optimistic About Palo Alto (PANW): Should You Buy?",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-bulls-look-optimistic-133002064.html?.tsrc=rss",
-   "time": "2026-12-25T13:30:02+00:00",
+   "title": "RL Targets Women and Younger Shoppers: Can Lifetime Value Rise?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/rl-targets-women-younger-shoppers-133000604.html?.tsrc=rss",
+   "time": "2026-12-28T13:30:00+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "PANW",
-   "title": "Palo Alto Stock Closes Above $500 for the First Time, Up 172% in 2026. Buy or Sell?",
-   "link": "https://247wallst.com/investing/2026/12/25/palo-alto-stock-closes-above-500-for-the-first-time-up-172-in-2026-buy-or-sell/?.tsrc=rss",
-   "time": "2026-12-25T12:32:17+00:00",
+   "title": "Cybersecurity ETFs to Buy Before 2027 as AI Chaos Reshapes Threat Landscape",
+   "link": "https://finance.yahoo.com/technology/ai/articles/cybersecurity-etfs-buy-2027-ai-132100408.html?.tsrc=rss",
+   "time": "2026-12-28T13:21:00+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "GILD",
-   "title": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
-   "link": "https://www.fool.com/investing/2026/12/25/meet-dividend-stock-delivering-best-growth-more-than-decade-gilead/?.tsrc=rss",
-   "time": "2026-12-25T11:20:03+00:00",
-   "tags": [
-    "capital"
-   ]
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "PANW",
-   "title": "\u201cLike Y2K Every Single Day\u201d: Cloudflare Gained 38% in a Month to a New High. Take Profits, or Buy More?",
-   "link": "https://www.tikr.com/blog/like-y2k-every-single-day-cloudflare-gained-38-in-a-month-to-a-new-high-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261225-458jgjh9&.tsrc=rss",
-   "time": "2026-12-25T11:11:15+00:00",
-   "tags": [
-    "deal"
-   ]
-  },
-  {
-   "source": "Yahoo Finance",
-   "kind": "headline",
-   "ticker": "PANW",
-   "title": "1 Analyst Says Cybersecurity Is an \"AI Winner in Nearly Every Scenario.\"  Here Are 2 Top Picks for 2027.",
-   "link": "https://www.fool.com/investing/2026/12/25/1-analyst-says-cybersecurity-is-an-ai-winner-in-nearly-every-scenario-here-are-2-top-picks-for-2027/?.tsrc=rss",
-   "time": "2026-12-25T10:05:01+00:00",
+   "ticker": "GEHC",
+   "title": "ISRG Faces ASC Competition: Can Its Ecosystem Protect Market Leadership?",
+   "link": "https://finance.yahoo.com/healthcare/articles/isrg-faces-asc-competition-ecosystem-131200522.html?.tsrc=rss",
+   "time": "2026-12-28T13:12:00+00:00",
    "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "REGN",
-   "title": "Airbnb (ABNB) Could Become More Than a Booking Platform. Here\u2019s Why Wall Street Sees Upside",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/airbnb-abnb-could-become-more-021455724.html?.tsrc=rss",
-   "time": "2026-12-25T02:14:55+00:00",
-   "tags": [
-    "earnings"
-   ]
+   "ticker": "AMGN",
+   "title": "Weight-Loss Wars Heat Up Ahead Of 2027 \u2014 NVO, LLY, GPCR, ABBV And AMGN Lead Biotech\u2019s Year-End Watchlist",
+   "link": "https://stocktwits.com/news-articles/markets/equity/weight-loss-wars-2027-nvo-lly-gpcr-abbv-amgn-biotech-year-end-watchlist/cNdMVdlRa9D?.tsrc=rss",
+   "time": "2026-12-28T13:08:10+00:00",
+   "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
-   "ticker": "REGN",
-   "title": "Why Regeneron (REGN)\u2019s Drug Pipeline Could Deliver Massive Returns Over the Next 5 Years",
-   "link": "https://finance.yahoo.com/healthcare/articles/why-regeneron-regn-drug-pipeline-021348846.html?.tsrc=rss",
-   "time": "2026-12-25T02:13:48+00:00",
-   "tags": [
-    "earnings"
-   ]
+   "ticker": "AMGN",
+   "title": "Here is What to Know Beyond Why Amgen Inc. (AMGN) is a Trending Stock",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-amgen-inc-130002659.html?.tsrc=rss",
+   "time": "2026-12-28T13:00:02+00:00",
+   "tags": []
   },
   {
    "source": "Yahoo Finance",
    "kind": "headline",
    "ticker": "PANW",
-   "title": "Palo Alto Networks (PANW) Stock Gets Fair Value Bump On AI Security Demand",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-panw-stock-231505075.html?.tsrc=rss",
-   "time": "2026-12-24T23:15:05+00:00",
-   "tags": [
-    "analyst"
-   ]
+   "title": "Here is What to Know Beyond Why Palo Alto Networks, Inc. (PANW) is a Trending Stock",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-palo-alto-130002553.html?.tsrc=rss",
+   "time": "2026-12-28T13:00:02+00:00",
+   "tags": []
   }
  ],
  "sec_skills": true,

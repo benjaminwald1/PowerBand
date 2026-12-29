@@ -1,8 +1,8 @@
 {
- "version": "vt-2026-W52-m12",
- "as_of": "2026-12-23",
+ "version": "vt-2026-W53-m12",
+ "as_of": "2026-12-28",
  "source": "Top 10 Nasdaq 100 stocks by momentum, plus a volatility target: 1.00x exposure this week",
- "method": "Each week, aim for 60% yearly swings: exposure = 60% / next week's forecast swing (30.8%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain 63-day swing is 33.1%), never below 1x (always fully in stocks), capped at 3x, and at 1x while QQQ is below its 200-day average (now below: 671.66 vs 687.85). The stock part is the 10 Nasdaq 100 stocks (of 97 with prices) that rose most over the 6 months to 2026-11-30, equal weight, each kept until it falls out of the top 20; above 1x some of the money moves to the 3x Nasdaq 100 fund (TQQQ): (E-1)/2 in TQQQ and the rest in the picks.",
+ "method": "Each week, aim for 60% yearly swings: exposure = 60% / next week's forecast swing (26.1%, from a GARCH model fitted on 10 years of QQQ's daily moves; the plain 63-day swing is 33.2%), never below 1x (always fully in stocks), capped at 3x, and at 1x while QQQ is below its 200-day average (now below: 678.67 vs 688.96). The stock part is the 10 Nasdaq 100 stocks (of 97 with prices) that rose most over the 6 months to 2026-11-30, equal weight, each kept until it falls out of the top 20; above 1x some of the money moves to the 3x Nasdaq 100 fund (TQQQ): (E-1)/2 in TQQQ and the rest in the picks.",
  "picks": [
   {
    "ticker": "REGN",
@@ -57,21 +57,21 @@
  ],
  "picks_as_of": "2026-11-30",
  "exposure": 1.0,
- "vol_pct": 30.8,
+ "vol_pct": 26.1,
  "target_vol_pct": 60.0,
  "max_exposure": 3.0,
  "lookback_days": 63,
- "swing_63d_pct": 33.1,
+ "swing_63d_pct": 33.2,
  "trend": {
   "days": 200,
   "cap": 1.0,
-  "average": 687.85,
-  "close": 671.66,
+  "average": 688.96,
+  "close": 678.67,
   "below": true
  },
  "garch": {
-  "alpha": 0.1278,
-  "beta": 0.8491,
+  "alpha": 0.1272,
+  "beta": 0.8494,
   "long_run_swing_pct": 23.1,
   "horizon_days": 5
  },
