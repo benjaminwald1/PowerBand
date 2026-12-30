@@ -1,10 +1,10 @@
 {
  "start": 10000,
- "cash": 0.09,
+ "cash": 2.36,
  "positions": {
   "REGN": {
-   "shares": 0.9837677645315552,
-   "cost": 1022.42
+   "shares": 0.9959789894666211,
+   "cost": 1035.09
   },
   "AMGN": {
    "shares": 2.1725881852953672,
@@ -19,12 +19,12 @@
    "cost": 1022.42
   },
   "GILD": {
-   "shares": 6.345705064548162,
-   "cost": 1022.42
+   "shares": 6.25459247085394,
+   "cost": 1007.7399388934654
   },
   "PANW": {
-   "shares": 2.0531346640427324,
-   "cost": 1022.42
+   "shares": 2.07102926458342,
+   "cost": 1031.42
   },
   "GEHC": {
    "shares": 12.940387292747753,
@@ -35,8 +35,8 @@
    "cost": 1022.42
   },
   "PYPL": {
-   "shares": 18.388848920863307,
-   "cost": 1022.42
+   "shares": 18.23152763380492,
+   "cost": 1013.672936439143
   },
   "CTAS": {
    "shares": 4.533912773552693,
@@ -159,6 +159,20 @@
    "price": 225.505,
    "dollars": 1022.42,
    "why": "switched to the top-10 momentum picks mid-day at the live price (owner's request, 2026-12-23)"
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "PANW",
+   "shares": 0.017895,
+   "price": 502.945,
+   "dollars": 9.0
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "REGN",
+   "shares": 0.012211,
+   "price": 1037.5699,
+   "dollars": 12.67
   }
  ],
  "sells": [
@@ -218,6 +232,28 @@
    "long_term_gain": 0.0,
    "short_term_gain": 121.75,
    "why": "switched to the top-10 momentum picks mid-day at the live price (owner's request, 2026-12-23)"
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "GILD",
+   "shares": 0.091113,
+   "price": 165.29,
+   "dollars": 15.06,
+   "basis": 14.68,
+   "gain": 0.38,
+   "long_term_gain": 0.0,
+   "short_term_gain": 0.38
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "PYPL",
+   "shares": 0.157321,
+   "price": 56.445,
+   "dollars": 8.88,
+   "basis": 8.75,
+   "gain": 0.13,
+   "long_term_gain": 0.0,
+   "short_term_gain": 0.13
   }
  ],
  "lots": [
@@ -248,8 +284,8 @@
   {
    "ticker": "GILD",
    "date": "2026-12-23",
-   "shares": 6.34570506,
-   "cost": 1022.42
+   "shares": 6.25459247,
+   "cost": 1007.7399
   },
   {
    "ticker": "PANW",
@@ -272,44 +308,29 @@
   {
    "ticker": "PYPL",
    "date": "2026-12-23",
-   "shares": 18.38884892,
-   "cost": 1022.42
+   "shares": 18.23152763,
+   "cost": 1013.6729
   },
   {
    "ticker": "CTAS",
    "date": "2026-12-23",
    "shares": 4.53391277,
    "cost": 1022.42
-  }
- ],
- "pending": [
-  {
-   "ticker": "GILD",
-   "dollars": -15.06,
-   "all": false,
-   "queued": "2026-12-28",
-   "why": "new targets"
-  },
-  {
-   "ticker": "PYPL",
-   "dollars": -8.88,
-   "all": false,
-   "queued": "2026-12-28",
-   "why": "new targets"
   },
   {
    "ticker": "PANW",
-   "dollars": 9.0,
-   "queued": "2026-12-28",
-   "why": "new targets"
+   "date": "2026-12-29",
+   "shares": 0.0178946,
+   "cost": 9.0
   },
   {
    "ticker": "REGN",
-   "dollars": 12.67,
-   "queued": "2026-12-28",
-   "why": "new targets"
+   "date": "2026-12-29",
+   "shares": 0.01221122,
+   "cost": 12.67
   }
  ],
+ "pending": [],
  "history": [
   {
    "date": "2026-11-27",
@@ -415,9 +436,14 @@
    "date": "2026-12-28",
    "equity": 10357.93,
    "cash": 0.09
+  },
+  {
+   "date": "2026-12-29",
+   "equity": 10405.08,
+   "cash": 2.36
   }
  ],
- "last_roll": "2026-12-28",
+ "last_roll": "2026-12-29",
  "note": "Paper money. Rolled daily by scripts/roll.py. Restarted with $10,000 on 2026-11-28 for the Nasdaq 100 strategy; the earlier account is in git history.",
  "bench": {
   "symbol": "^GSPC",
